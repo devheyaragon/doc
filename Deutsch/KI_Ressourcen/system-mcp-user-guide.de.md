@@ -1,6 +1,7 @@
 # Aragon System MCP: Deinen Maestro von einem KI-Assistenten prüfen lassen
 
-Mit dem Aragon System MCP kann ein KI-Assistent wie Claude in Deinen Aragon
+Mit dem Aragon System MCP kann ein KI-Assistent, der Aragon-Chat auf Deinem Maestro oder einer wie
+Claude, in Deinen Aragon
 Maestro hineinschauen und herausfinden, warum etwas nicht funktioniert: ein
 Satellit, der nicht reagiert, Sprachbefehle, die nichts bewirken, ein
 langsames System nach einem Update. Du beschreibst das Problem in Deinen
@@ -8,8 +9,17 @@ eigenen Worten; der Assistent prüft den Maestro selbst und erklärt, was er
 findet.
 
 Er liest nur. Er ändert nie eine Einstellung, startet nichts neu und schaltet
-kein Gerät. Er ist aus, bis Du ihn einschaltest, und schaltet sich nach
-48 Stunden selbst wieder aus.
+kein Gerät.
+
+Es gibt zwei Wege, ihn zu nutzen:
+
+1. **Der Aragon-Chat auf Deinem Maestro** (empfohlen). Die eigene Chat-Seite
+   des Maestro, betrieben mit der Cloud-KI, hat den System MCP eingebaut. Er
+   ist dort immer an und eingeschaltet und braucht kein zusätzliches Konto.
+2. **Dein eigener KI-Assistent**, etwa Claude oder ChatGPT, über einen
+   Connector. Dafür brauchst Du Remote Connect und ein Konto bei diesem
+   Assistenten. Dieser Zugang ist aus, bis Du ihn einschaltest, und schaltet
+   sich nach 48 Stunden selbst wieder aus.
 
 ## Was er prüfen kann
 
@@ -28,9 +38,9 @@ kein Gerät. Er ist aus, bis Du ihn einschaltest, und schaltet sich nach
 ## Was geteilt wird, und was nie
 
 Der Assistent sieht Systeminformationen: Zustände, Versionen, Einstellungen
-ohne ihre geheimen Werte, und Protokollzeilen. Über Claude gehen diese
-Informationen an Anthropic; über einen anderen Assistenten an dessen
-Anbieter; im Aragon-Chat an den Cloud-KI-Dienst.
+ohne ihre geheimen Werte, und Protokollzeilen. Im Aragon-Chat gehen diese
+Informationen an den Cloud-KI-Dienst; über Claude an Anthropic; über einen
+anderen Assistenten an dessen Anbieter.
 
 Nie geteilt werden:
 
@@ -40,7 +50,51 @@ Nie geteilt werden:
   gemeldet, nie als Text.
 - **Aufnahmen.** Der Connector hat keinen Zugriff auf Audio.
 
-## Was Du vor dem Start brauchst
+## Weg 1: Der Aragon-Chat auf Deinem Maestro (empfohlen)
+
+Der schnellste Weg. Auf der eigenen Chat-Seite des Maestro, betrieben mit
+der Cloud-KI, ist der System MCP immer an und eingeschaltet. Du brauchst kein
+zusätzliches Konto: kein Claude- oder ChatGPT-Konto, kein Remote Connect und
+keinen Schalter Support-Zugang.
+
+**Was Du brauchst:** Die Cloud-KI ist auf Deinem Maestro eingerichtet und
+eingeschaltet. Falls noch nicht, lies [Einrichtung des
+Cloud-KI-Servers](cloud-ai-server-setup-guide.de.md).
+
+1. Öffne den Chat über das Maestro-Menü. **Aragon System** ist in jedem neuen
+   Gespräch bereits eingeschaltet.
+2. Beschreibe das Problem so, wie Du es einem Menschen erklären würdest. Zum
+   Beispiel:
+
+   - "Mein Maestro reagiert nicht mehr auf Sprachbefehle. Finde heraus, warum,
+     und sag mir, was Du geprüft hast."
+   - "Der Satellit im Wohnzimmer reagiert nicht. Was ist los?"
+   - "Sprachbefehle schalten kein Licht. Ist mein KNX-Gateway verbunden?"
+   - "Seit dem letzten Update ist etwas kaputt. Was hat sich geändert?"
+   - "War gestern zwischen 18:00 und 22:00 Uhr etwas Ungewöhnliches auf meinem
+     Maestro?"
+   - "Wie ändere ich das Aktivierungswort eines Satelliten?"
+   - "Hilf mir, das Aragon-System einzurichten: Welche Schritte gibt es, und was
+     ist noch zu tun?"
+
+Der Assistent wählt selbst, welche Prüfungen er ausführt. Gute Antworten
+sagen, was geprüft wurde, was normal ist und was nicht, und verweisen auf die
+passende Aragon-Anleitung.
+
+Weil die Beschreibungen der Prüfungen mit jeder Nachricht mitgehen, kostet
+jede Nachricht an die Cloud-KI etwas mehr. Solange die Prüfungen angeboten
+werden, kann der Chat keine Webseiten öffnen. Für ein Gespräch ohne sie öffne
+**MCP-Server**, schalte **Aragon System** aus und starte ein **Neues
+Gespräch**. Wenn Du den Chat über das Maestro-Menü öffnest, ist es wieder
+eingeschaltet.
+
+## Weg 2: Claude, ChatGPT oder ein anderer KI-Assistent
+
+Dein eigener KI-Assistent kann dieselben Prüfungen über einen Connector
+ausführen. Dieser Zugang ist aus, bis Du ihn einschaltest, und schaltet sich
+nach 48 Stunden selbst wieder aus.
+
+### Was Du vor dem Start brauchst
 
 - **Remote Connect eingerichtet** auf Deinem Maestro, mit einem
   Eigentümer-Passwort. Es ist dasselbe Passwort wie für Aragon Control MCP.
@@ -50,7 +104,7 @@ Nie geteilt werden:
   zum Beispiel Claude (claude.ai oder Claude Desktop) oder ChatGPT mit
   eingeschaltetem Developer mode.
 
-## Schritt 1: Einschalten
+### Schritt 1: Einschalten
 
 1. Öffne die Maestro-Seite und wähle im Menü **System → Support-Zugang**
    (der Abschnitt steht unter Fernverbindung).
@@ -65,7 +119,7 @@ verliert dann sofort den Zugriff. Erneutes Einschalten startet ein neues
 sich neu anmelden. Eine Änderung des Eigentümer-Passworts im Abschnitt
 Aragon Control MCP bewirkt dasselbe.
 
-## Schritt 2: Deinen Assistenten verbinden
+### Schritt 2: Deinen Assistenten verbinden
 
 Deine Connector-Adresse endet auf `/aragon-system/mcp`:
 
@@ -96,49 +150,16 @@ Aragon Control MCP und der System MCP sind zwei getrennte Connectors mit zwei
 Adressen. Du kannst beide haben: Der eine steuert Dein Zuhause, der andere
 prüft es.
 
-## Schritt 3: Deine Frage stellen
+### Schritt 3: Deine Frage stellen
 
 Starte einen neuen Chat, achte darauf, dass der Connector in diesem Chat
-eingeschaltet ist, und beschreibe das Problem so, wie Du es einem Menschen
-erklären würdest. Zum Beispiel:
-
-- "Mein Maestro reagiert nicht mehr auf Sprachbefehle. Finde heraus, warum,
-  und sag mir, was Du geprüft hast."
-- "Der Satellit im Wohnzimmer reagiert nicht. Was ist los?"
-- "Sprachbefehle schalten kein Licht. Ist mein KNX-Gateway verbunden?"
-- "Seit dem letzten Update ist etwas kaputt. Was hat sich geändert?"
-- "War gestern zwischen 18:00 und 22:00 Uhr etwas Ungewöhnliches auf meinem
-  Maestro?"
-- "Wie ändere ich das Aktivierungswort eines Satelliten?"
-- "Hilf mir, das Aragon-System einzurichten: Welche Schritte gibt es, und was
-  ist noch zu tun?"
-
-Der Assistent wählt selbst, welche Prüfungen er ausführt. Gute Antworten
-sagen, was geprüft wurde, was normal ist und was nicht, und verweisen auf die
-passende Aragon-Anleitung.
+eingeschaltet ist, und stelle Deine Frage wie bei Weg 1.
 
 **Jede Prüfung vor dem Ausführen sehen:** Weil die Prüfungen nur lesen, darf
 Claude sie ohne Nachfrage ausführen. Wenn Du jede einzeln freigeben möchtest,
 öffne die Einstellungen des Connectors in Claude und stelle die gewünschten
 Werkzeuge, zum Beispiel **Recent errors** und **Support report**, auf
 **Genehmigung erforderlich** (in der englischen Oberfläche **Needs approval**).
-
-## Im Aragon-Chat (mit Cloud-KI)
-
-Dieselben Prüfungen funktionieren auch auf der Chat-Seite des Maestro, ohne
-Claude, wenn die Cloud-KI eingeschaltet ist. Das hängt nicht vom Schalter
-Support-Zugang ab und braucht kein Remote Connect.
-
-1. Öffne den Chat über das Maestro-Menü. **Aragon System** ist in jedem neuen
-   Gespräch bereits eingeschaltet.
-2. Stelle Deine Frage wie in Schritt 3.
-
-Weil die Beschreibungen der Prüfungen mit jeder Nachricht mitgehen, kostet
-jede Nachricht an die Cloud-KI etwas mehr. Solange die Prüfungen angeboten
-werden, kann der Chat keine Webseiten öffnen. Für ein Gespräch ohne sie öffne
-**MCP-Server**, schalte **Aragon System** aus und starte ein **Neues
-Gespräch**. Wenn Du den Chat über das Maestro-Menü öffnest, ist es wieder
-eingeschaltet.
 
 ## Einen Bericht an den Aragon-Support senden
 
@@ -148,7 +169,7 @@ die der Assistent gesehen hat, mit Datum und Uhrzeit, sodass der Support genau
 sieht, was geprüft wurde. Erstelle nach einer Korrektur einen zweiten Bericht,
 um zu zeigen, was sich geändert hat.
 
-## Wenn die Verbindung nicht klappt
+## Wenn Claude oder ChatGPT keine Verbindung bekommt
 
 - **"Verbindung nicht möglich" oder "Dienst nicht verfügbar":** Der
   Support-Zugang ist aus, oder seine 48 Stunden sind abgelaufen. Schalte ihn

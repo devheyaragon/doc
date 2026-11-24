@@ -1,14 +1,24 @@
 # Aragon System MCP: Letting an AI Assistant Check Your Maestro
 
-The Aragon System MCP lets an AI assistant such as Claude look inside your
+The Aragon System MCP lets an AI assistant, the Aragon chat on your Maestro or one such as Claude,
+look inside your
 Aragon Maestro and find out why something does not work: a satellite that
 does not react, voice commands that do nothing, a slow system after an
 update. You describe the problem in your own words; the assistant checks the
 Maestro itself and explains what it finds.
 
 It only reads. It never changes a setting, restarts anything or switches a
-device. It is off until you switch it on, and it switches itself off after
-48 hours.
+device.
+
+There are two ways to use it:
+
+1. **The Aragon chat on your Maestro** (recommended). The Maestro's own chat
+   page, powered by Cloud AI, has the System MCP built in. It is always on
+   and enabled, and it needs no additional account.
+2. **Your own AI assistant**, such as Claude or ChatGPT, through a
+   connector. This needs Remote Connect and an account with that assistant.
+   It is off until you switch it on, and it switches itself off after 48
+   hours.
 
 ## What it can check
 
@@ -27,9 +37,9 @@ device. It is off until you switch it on, and it switches itself off after
 ## What is shared, and what never is
 
 The assistant sees system information: states, versions, settings without
-their secret values, and log lines. Through Claude this information goes to
-Anthropic; through another assistant, to that assistant's company; in the
-Aragon chat, to the cloud AI service.
+their secret values, and log lines. In the Aragon chat this information goes
+to the Cloud AI service; through Claude, to Anthropic; through another
+assistant, to that assistant's company.
 
 Never shared:
 
@@ -39,7 +49,46 @@ Never shared:
   never as text.
 - **Recordings.** The connector has no access to audio.
 
-## What you need before you start
+## Option 1: The Aragon chat on your Maestro (recommended)
+
+The quickest way. The System MCP is always on and enabled in the Maestro's
+own chat page, powered by Cloud AI. No additional account is needed: no
+Claude or ChatGPT account, no Remote Connect and no Support access switch.
+
+**What you need:** Cloud AI set up and turned on on your Maestro. If you have
+not set it up yet, see [Setting Up the Cloud AI
+Server](cloud-ai-server-setup-guide.md).
+
+1. Open the chat from the Maestro menu. **Aragon System** is already on in
+   every new chat.
+2. Describe the problem as you would to a person. For example:
+
+   - "My Maestro no longer reacts to voice commands. Find out why and tell me
+     what you checked."
+   - "The satellite in the living room doesn't react. What is wrong?"
+   - "Voice commands don't switch any lights. Is my KNX gateway connected?"
+   - "Since the last update something is broken. What changed?"
+   - "Was anything unusual on my Maestro yesterday between 18:00 and 22:00?"
+   - "How do I change the wake word of a satellite?"
+   - "Help me set up the Aragon system: what are the steps, and what is still to
+     do?"
+
+The assistant chooses which checks to run. Good answers say what was
+checked, what is normal and what is not, and link to the right Aragon guide.
+
+Because the descriptions of the checks go with every message, each message to
+the cloud AI costs a little more. While the checks are offered, the chat
+cannot open web pages. To use a chat without them, open **MCP Servers**, turn
+**Aragon System** off and start a **New chat**. Opening the chat from the
+Maestro menu turns it on again.
+
+## Option 2: Claude, ChatGPT or another AI assistant
+
+Your own AI assistant can run the same checks through a connector. This
+access is off until you switch it on, and it switches itself off after 48
+hours.
+
+### What you need before you start
 
 - **Remote Connect set up** on your Maestro, with an owner password. This is
   the same password you use for Aragon Control MCP. If you have not set it
@@ -48,7 +97,7 @@ Never shared:
 - **An AI assistant that supports custom connectors**, for example Claude
   (claude.ai or Claude Desktop) or ChatGPT with Developer mode on.
 
-## Step 1: Switch it on
+### Step 1: Switch it on
 
 1. Open the Maestro page and choose **System → Support access** in the menu
    (the section sits under Remote Connection).
@@ -61,7 +110,7 @@ at once. Turning it on again starts a new 48-hour window and signs out any
 assistant that was connected before: it has to sign in again. Changing the
 owner password in the Aragon Control MCP section does the same.
 
-## Step 2: Connect your assistant
+### Step 2: Connect your assistant
 
 Your connector address ends in `/aragon-system/mcp`:
 
@@ -89,44 +138,15 @@ then add a connector with the same address and automatic OAuth registration.
 Aragon Control MCP and the System MCP are two separate connectors with two
 addresses. You can have both: one controls your home, the other checks it.
 
-## Step 3: Ask your question
+### Step 3: Ask your question
 
 Start a new chat, make sure the connector is turned on in that chat, and
-describe the problem as you would to a person. For example:
-
-- "My Maestro no longer reacts to voice commands. Find out why and tell me
-  what you checked."
-- "The satellite in the living room doesn't react. What is wrong?"
-- "Voice commands don't switch any lights. Is my KNX gateway connected?"
-- "Since the last update something is broken. What changed?"
-- "Was anything unusual on my Maestro yesterday between 18:00 and 22:00?"
-- "How do I change the wake word of a satellite?"
-- "Help me set up the Aragon system: what are the steps, and what is still to
-  do?"
-
-The assistant chooses which checks to run. Good answers say what was
-checked, what is normal and what is not, and link to the right Aragon guide.
+ask your question as in Option 1.
 
 **Seeing each check before it runs:** because the checks only read, Claude
 may run them without asking. To approve each one, open the connector's
 settings in Claude and set the tools you want to see, for example
 **Recent errors** and **Support report**, to **Needs approval**.
-
-## In the Aragon chat (with Cloud AI)
-
-The same checks also work in the Maestro's own chat page, without Claude,
-when Cloud AI is on. This does not depend on the Support access switch and
-does not need Remote Connect.
-
-1. Open the chat from the Maestro menu. **Aragon System** is already on in
-   every new chat.
-2. Ask your question as in Step 3.
-
-Because the descriptions of the checks go with every message, each message to
-the cloud AI costs a little more. While the checks are offered, the chat
-cannot open web pages. To use a chat without them, open **MCP Servers**, turn
-**Aragon System** off and start a **New chat**. Opening the chat from the
-Maestro menu turns it on again.
 
 ## Sending a report to Aragon support
 
@@ -135,7 +155,7 @@ to Aragon support."* The report holds the same facts the assistant saw, with
 the date and time, so support sees exactly what was checked. Make a second
 report after a fix to show what changed.
 
-## If it does not connect
+## If Claude or ChatGPT does not connect
 
 - **"Couldn't connect" or "service unavailable":** Support access is off, or
   its 48 hours have ended. Turn it on again on the Maestro page and

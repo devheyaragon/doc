@@ -1,14 +1,24 @@
 # Aragon System MCP : faire vérifier votre Maestro par un assistant IA
 
-Avec l'Aragon System MCP, un assistant IA comme Claude peut examiner votre
+Avec l'Aragon System MCP, un assistant IA, le chat Aragon de votre Maestro ou un assistant comme
+Claude, peut examiner votre
 Aragon Maestro et trouver pourquoi quelque chose ne fonctionne pas : un
 satellite qui ne réagit pas, des commandes vocales sans effet, un système
 lent après une mise à jour. Vous décrivez le problème avec vos propres mots ;
 l'assistant vérifie lui-même le Maestro et explique ce qu'il trouve.
 
 Il ne fait que lire. Il ne modifie jamais un réglage, ne redémarre rien et
-n'actionne aucun appareil. Il reste désactivé tant que vous ne l'activez pas,
-et se désactive de lui-même au bout de 48 heures.
+n'actionne aucun appareil.
+
+Il y a deux façons de l'utiliser :
+
+1. **Le chat Aragon de votre Maestro** (recommandé). La page de chat du
+   Maestro, propulsée par l'IA cloud, intègre le System MCP. Il y est
+   toujours actif et activé, et ne nécessite aucun compte supplémentaire.
+2. **Votre propre assistant IA**, comme Claude ou ChatGPT, via un
+   connecteur. Il faut Remote Connect et un compte chez cet assistant. Cet
+   accès reste désactivé tant que vous ne l'activez pas, et se désactive de
+   lui-même au bout de 48 heures.
 
 ## Ce qu'il peut vérifier
 
@@ -27,9 +37,9 @@ et se désactive de lui-même au bout de 48 heures.
 ## Ce qui est partagé, et ce qui ne l'est jamais
 
 L'assistant voit des informations système : états, versions, réglages sans
-leurs valeurs secrètes, et lignes de journal. Avec Claude, ces informations
-vont à Anthropic ; avec un autre assistant, à l'entreprise qui le fournit ;
-dans le chat Aragon, au service d'IA cloud.
+leurs valeurs secrètes, et lignes de journal. Dans le chat Aragon, ces
+informations vont au service d'IA cloud ; avec Claude, à Anthropic ; avec un
+autre assistant, à l'entreprise qui le fournit.
 
 Jamais partagés :
 
@@ -40,7 +50,51 @@ Jamais partagés :
   et en durées, jamais en texte.
 - **Les enregistrements.** Le connecteur n'a aucun accès à l'audio.
 
-## Ce dont vous avez besoin avant de commencer
+## Option 1 : le chat Aragon de votre Maestro (recommandé)
+
+La façon la plus rapide. Dans la page de chat du Maestro, propulsée par l'IA
+cloud, le System MCP est toujours actif et activé. Aucun compte
+supplémentaire n'est nécessaire : ni compte Claude ou ChatGPT, ni Remote
+Connect, ni interrupteur Accès support.
+
+**Ce qu'il vous faut :** l'IA cloud configurée et activée sur votre Maestro.
+Si ce n'est pas encore fait, consultez [Configuration du serveur IA
+cloud](cloud-ai-server-setup-guide.fr.md).
+
+1. Ouvrez le chat depuis le menu du Maestro. **Aragon System** est déjà activé
+   dans chaque nouvelle conversation.
+2. Décrivez le problème comme vous le feriez à une personne. Par exemple :
+
+   - « Mon Maestro ne réagit plus aux commandes vocales. Trouve pourquoi et
+     dis-moi ce que tu as vérifié. »
+   - « Le satellite du salon ne réagit pas. Qu'est-ce qui ne va pas ? »
+   - « Les commandes vocales n'allument aucune lumière. Ma passerelle KNX
+     est-elle connectée ? »
+   - « Depuis la dernière mise à jour, quelque chose ne marche plus. Qu'est-ce
+     qui a changé ? »
+   - « Y a-t-il eu quelque chose d'inhabituel sur mon Maestro hier entre 18 h et
+     22 h ? »
+   - « Comment changer le mot d'activation d'un satellite ? »
+   - « Aide-moi à mettre en service le système Aragon : quelles sont les étapes,
+     et que reste-t-il à faire ? »
+
+L'assistant choisit lui-même les vérifications à lancer. Une bonne réponse
+indique ce qui a été vérifié, ce qui est normal et ce qui ne l'est pas, et
+renvoie au guide Aragon adapté.
+
+Comme les descriptions des vérifications accompagnent chaque message, chaque
+message envoyé à l'IA cloud coûte un peu plus. Tant que les vérifications sont
+proposées, le chat ne peut pas ouvrir de pages web. Pour une conversation sans
+elles, ouvrez **Serveurs MCP**, désactivez **Aragon System** et démarrez une
+**Nouvelle conversation**. Ouvrir le chat depuis le menu du Maestro le réactive.
+
+## Option 2 : Claude, ChatGPT ou un autre assistant IA
+
+Votre propre assistant IA peut lancer les mêmes vérifications via un
+connecteur. Cet accès reste désactivé tant que vous ne l'activez pas, et se
+désactive de lui-même au bout de 48 heures.
+
+### Ce dont vous avez besoin avant de commencer
 
 - **Remote Connect configuré** sur votre Maestro, avec un mot de passe
   propriétaire. C'est le même mot de passe que pour Aragon Control MCP. Si ce
@@ -50,7 +104,7 @@ Jamais partagés :
   exemple Claude (claude.ai ou Claude Desktop) ou ChatGPT avec le Developer
   mode activé.
 
-## Étape 1 : l'activer
+### Étape 1 : l'activer
 
 1. Ouvrez la page du Maestro et choisissez **Système → Accès support** dans le
    menu (la section se trouve sous Connexion à distance).
@@ -65,7 +119,7 @@ perd alors immédiatement l'accès. Le réactiver ouvre une nouvelle période de
 reconnecter. Changer le mot de passe propriétaire dans la section Aragon
 Control MCP a le même effet.
 
-## Étape 2 : connecter votre assistant
+### Étape 2 : connecter votre assistant
 
 L'adresse de votre connecteur se termine par `/aragon-system/mcp` :
 
@@ -97,49 +151,16 @@ Aragon Control MCP et le System MCP sont deux connecteurs distincts, avec deux
 adresses. Vous pouvez avoir les deux : l'un pilote votre maison, l'autre la
 vérifie.
 
-## Étape 3 : poser votre question
+### Étape 3 : poser votre question
 
 Ouvrez une nouvelle conversation, vérifiez que le connecteur y est activé, et
-décrivez le problème comme vous le feriez à une personne. Par exemple :
-
-- « Mon Maestro ne réagit plus aux commandes vocales. Trouve pourquoi et
-  dis-moi ce que tu as vérifié. »
-- « Le satellite du salon ne réagit pas. Qu'est-ce qui ne va pas ? »
-- « Les commandes vocales n'allument aucune lumière. Ma passerelle KNX
-  est-elle connectée ? »
-- « Depuis la dernière mise à jour, quelque chose ne marche plus. Qu'est-ce
-  qui a changé ? »
-- « Y a-t-il eu quelque chose d'inhabituel sur mon Maestro hier entre 18 h et
-  22 h ? »
-- « Comment changer le mot d'activation d'un satellite ? »
-- « Aide-moi à mettre en service le système Aragon : quelles sont les étapes,
-  et que reste-t-il à faire ? »
-
-L'assistant choisit lui-même les vérifications à lancer. Une bonne réponse
-indique ce qui a été vérifié, ce qui est normal et ce qui ne l'est pas, et
-renvoie au guide Aragon adapté.
+posez votre question comme dans l'option 1.
 
 **Voir chaque vérification avant qu'elle ne s'exécute :** comme les
 vérifications ne font que lire, Claude peut les lancer sans demander. Pour
 approuver chacune, ouvrez les paramètres du connecteur dans Claude et réglez
 les outils voulus, par exemple **Recent errors** et **Support report**, sur
 **Approbation requise** (dans l'interface anglaise **Needs approval**).
-
-## Dans le chat Aragon (avec l'IA cloud)
-
-Les mêmes vérifications fonctionnent aussi dans la page de chat du Maestro,
-sans Claude, lorsque l'IA cloud est activée. Cela ne dépend pas de
-l'interrupteur Accès support et ne nécessite pas Remote Connect.
-
-1. Ouvrez le chat depuis le menu du Maestro. **Aragon System** est déjà activé
-   dans chaque nouvelle conversation.
-2. Posez votre question comme à l'étape 3.
-
-Comme les descriptions des vérifications accompagnent chaque message, chaque
-message envoyé à l'IA cloud coûte un peu plus. Tant que les vérifications sont
-proposées, le chat ne peut pas ouvrir de pages web. Pour une conversation sans
-elles, ouvrez **Serveurs MCP**, désactivez **Aragon System** et démarrez une
-**Nouvelle conversation**. Ouvrir le chat depuis le menu du Maestro le réactive.
 
 ## Envoyer un rapport au support Aragon
 
@@ -149,7 +170,7 @@ faits que ceux vus par l'assistant, avec la date et l'heure, pour que le
 support voie exactement ce qui a été vérifié. Faites un second rapport après
 une correction pour montrer ce qui a changé.
 
-## Si la connexion échoue
+## Si Claude ou ChatGPT ne se connecte pas
 
 - **« Connexion impossible » ou « service indisponible » :** l'accès support
   est désactivé, ou ses 48 heures sont écoulées. Réactivez-le sur la page du
