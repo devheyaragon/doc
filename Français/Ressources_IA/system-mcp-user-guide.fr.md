@@ -15,8 +15,8 @@ Il y a deux façons de l'utiliser :
 1. **Le chat Aragon de votre Maestro** (recommandé). La page de chat du
    Maestro, propulsée par l'IA cloud, intègre le System MCP. Il y est
    toujours actif et activé, et ne nécessite aucun compte supplémentaire.
-2. **Votre propre assistant IA**, comme Claude ou ChatGPT, via un
-   connecteur. Il faut Remote Connect et un compte chez cet assistant. Cet
+2. **Votre propre assistant IA**, comme Mistral Vibe, Claude ou ChatGPT,
+   via un connecteur. Il faut Remote Connect et un compte chez cet assistant. Cet
    accès reste désactivé tant que vous ne l'activez pas, et se désactive de
    lui-même au bout de 48 heures.
 
@@ -38,8 +38,10 @@ Il y a deux façons de l'utiliser :
 
 L'assistant voit des informations système : états, versions, réglages sans
 leurs valeurs secrètes, et lignes de journal. Dans le chat Aragon, ces
-informations vont au service d'IA cloud ; avec Claude, à Anthropic ; avec un
-autre assistant, à l'entreprise qui le fournit.
+informations vont au service d'IA cloud ; avec Mistral Vibe, à Mistral AI
+(une entreprise établie dans l'UE, qui héberge les données dans l'UE par
+défaut) ; avec Claude, à Anthropic ; avec un autre assistant, à l'entreprise
+qui le fournit.
 
 Jamais partagés :
 
@@ -54,7 +56,7 @@ Jamais partagés :
 
 La façon la plus rapide. Dans la page de chat du Maestro, propulsée par l'IA
 cloud, le System MCP est toujours actif et activé. Aucun compte
-supplémentaire n'est nécessaire : ni compte Claude ou ChatGPT, ni Remote
+supplémentaire n'est nécessaire : ni compte Mistral, Claude ou ChatGPT, ni Remote
 Connect, ni interrupteur Accès support.
 
 **Ce qu'il vous faut :** l'IA cloud configurée et activée sur votre Maestro.
@@ -88,7 +90,7 @@ proposées, le chat ne peut pas ouvrir de pages web. Pour une conversation sans
 elles, ouvrez **Serveurs MCP**, désactivez **Aragon System** et démarrez une
 **Nouvelle conversation**. Ouvrir le chat depuis le menu du Maestro le réactive.
 
-## Option 2 : Claude, ChatGPT ou un autre assistant IA
+## Option 2 : Mistral Vibe, Claude, ChatGPT ou un autre assistant IA
 
 Votre propre assistant IA peut lancer les mêmes vérifications via un
 connecteur. Cet accès reste désactivé tant que vous ne l'activez pas, et se
@@ -98,11 +100,11 @@ désactive de lui-même au bout de 48 heures.
 
 - **Remote Connect configuré** sur votre Maestro, avec un mot de passe
   propriétaire. C'est le même mot de passe que pour Aragon Control MCP. Si ce
-  n'est pas encore fait, consultez [Connecter votre assistant IA à Aragon
-  Control MCP](mcp-client-setup-guide.fr.md).
+  n'est pas encore fait, consultez [Aragon Control MCP : faire piloter votre
+  maison par un assistant IA](mcp-client-setup-guide.fr.md).
 - **Un assistant IA qui prend en charge les connecteurs personnalisés**, par
-  exemple Claude (claude.ai ou Claude Desktop) ou ChatGPT avec le Developer
-  mode activé.
+  exemple Mistral Vibe (tout forfait, y compris Free), Claude (claude.ai ou
+  Claude Desktop) ou ChatGPT avec le Developer mode activé.
 
 ### Étape 1 : l'activer
 
@@ -129,6 +131,36 @@ https://nom-de-votre-appareil.votre-tailnet.ts.net/aragon-system/mcp
 
 Copiez-la depuis la section Accès support. Oublier `/mcp` à la fin est
 l'erreur de configuration la plus fréquente.
+
+**Mistral Vibe (anciennement Le Chat)**
+
+**Testé :** fonctionnement confirmé avec un Aragon Maestro et le forfait
+Mistral **Free** (décembre 2026).
+
+Mistral AI est une entreprise européenne basée à Paris. Elle est directement
+soumise au droit de l'UE, y compris le RGPD, et héberge vos données dans l'UE
+par défaut. Un simple navigateur web suffit, et le forfait Free est suffisant.
+(Les libellés de menu sont indiqués en anglais, leur traduction dans
+l'interface française n'étant pas confirmée.)
+
+1. Allez sur [chat.mistral.ai](https://chat.mistral.ai), connectez-vous et
+   ouvrez **Connectors** dans la barre latérale gauche (sur certains comptes :
+   **Context → Connectors**, ou **avatar de compte → Settings →
+   Connectors**).
+2. Cliquez sur **+ Add Connector** et passez à l'onglet **Custom MCP
+   Connector**.
+3. **Connector name :** un nom sans espaces ni caractères spéciaux, par
+   exemple `AragonSystem`.
+4. **Server URL :** votre adresse, avec `/mcp` à la fin. Cliquez sur
+   **Connect**.
+5. Sur la page de connexion **Aragon Maestro**, saisissez votre **mot de
+   passe propriétaire** (pas votre mot de passe Mistral). Vous êtes renvoyé
+   vers Vibe, connecté.
+
+Avec un forfait Team ou Enterprise, un administrateur ajoute le connecteur
+dans [console.mistral.ai](https://console.mistral.ai). Pour plus de détails,
+voir la section Mistral Vibe de [Aragon Control MCP : faire piloter votre
+maison par un assistant IA](mcp-client-setup-guide.fr.md).
 
 **Claude (claude.ai et Claude Desktop)**
 
@@ -157,9 +189,11 @@ Ouvrez une nouvelle conversation, vérifiez que le connecteur y est activé, et
 posez votre question comme dans l'option 1.
 
 **Voir chaque vérification avant qu'elle ne s'exécute :** comme les
-vérifications ne font que lire, Claude peut les lancer sans demander. Pour
-approuver chacune, ouvrez les paramètres du connecteur dans Claude et réglez
-les outils voulus, par exemple **Recent errors** et **Support report**, sur
+vérifications ne font que lire, votre assistant peut les lancer sans demander.
+Dans Mistral Vibe, ouvrez **Connectors → My Connectors**, cliquez sur le
+connecteur et, dans l'onglet **Functions**, laissez **Always allow** désactivé
+pour les vérifications que vous voulez approuver. Dans Claude, ouvrez les
+paramètres du connecteur et réglez les outils voulus, par exemple **Recent errors** et **Support report**, sur
 **Approbation requise** (dans l'interface anglaise **Needs approval**).
 
 ## Envoyer un rapport au support Aragon
@@ -170,7 +204,7 @@ faits que ceux vus par l'assistant, avec la date et l'heure, pour que le
 support voie exactement ce qui a été vérifié. Faites un second rapport après
 une correction pour montrer ce qui a changé.
 
-## Si Claude ou ChatGPT ne se connecte pas
+## Si votre assistant ne se connecte pas
 
 - **« Connexion impossible » ou « service indisponible » :** l'accès support
   est désactivé, ou ses 48 heures sont écoulées. Réactivez-le sur la page du
@@ -179,8 +213,11 @@ une correction pour montrer ce qui a changé.
   l'accès support a été réactivé ou le mot de passe propriétaire a été
   changé, ce qui déconnecte les connexions précédentes. Connectez-vous avec
   votre mot de passe propriétaire.
-- **Se reconnecter ne suffit pas :** supprimez le connecteur dans Claude et
-  ajoutez-le à nouveau.
+- **Se reconnecter ne suffit pas :** supprimez le connecteur dans votre
+  assistant et ajoutez-le à nouveau.
+- **Mistral Vibe : les outils n'apparaissent pas :** ouvrez une nouvelle
+  conversation ; Vibe charge les outils du connecteur au début d'une
+  conversation.
 - **La section indique « Remote Connect n'est pas connecté » :** le Maestro
   n'est pas connecté à Tailscale pour le moment. L'accès support refonctionne
   de lui-même dès que Remote Connect est connecté ; inutile de le désactiver

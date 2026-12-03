@@ -1,7 +1,8 @@
-# Ihren KI-Assistenten mit Aragon Control MCP verbinden
+# Aragon Control MCP: Ihr Zuhause von einem KI-Assistenten steuern lassen
 
-Diese Anleitung führt Sie durch das Verbinden eines KI-Assistenten — Claude,
-ChatGPT oder eine andere kompatible App — mit Ihrem Aragon-Control-MCP-Server,
+Diese Anleitung führt Sie durch das Verbinden eines KI-Assistenten — Mistral
+Vibe, Claude, ChatGPT oder eine andere kompatible App — mit Ihrem
+Aragon-Control-MCP-Server,
 sodass Sie Ihr Zuhause per Sprache oder Text steuern können ("Schalte das
 Licht im Wohnzimmer ein", "Schließe die Rollläden im Büro").
 
@@ -14,7 +15,7 @@ Licht im Wohnzimmer ein", "Schließe die Rollläden im Büro").
   finden Sie im Bereich Aragon Control MCP Ihrer Aragon-Maestro-App — dort
   wird die Adresse Ihres Servers angezeigt, und Sie können dort das
   Passwort festlegen, mit dem Sie sich anmelden, wenn ein Assistent eine
-  Verbindung anfragt. Dies ist nicht Ihr Claude-/ChatGPT-/etc.-Kontopasswort.
+  Verbindung anfragt. Dies ist nicht Ihr Mistral-/Claude-/ChatGPT-/etc.-Kontopasswort.
 
 ## Die eine Regel, die überall gilt
 
@@ -31,6 +32,100 @@ so aussieht, als wäre etwas kaputt, obwohl nur das letzte Stück der Adresse
 fehlt. Prüfen Sie das zuerst, falls eine Verbindung jemals fehlschlägt.
 
 ---
+
+## Mistral Vibe (früher Le Chat)
+
+Mistral Vibe ist der Assistent von Mistral AI, einem französischen
+Unternehmen mit Sitz in Paris. Bis Mai 2026 hieß er Le Chat und ist weiterhin
+unter derselben Adresse erreichbar:
+[chat.mistral.ai](https://chat.mistral.ai).
+
+**Getestet:** Mit einem Aragon Maestro im Mistral-**Free**-Plan bestätigt funktionierend (Dezember 2026).
+
+**Warum Mistral an erster Stelle steht:**
+
+- **Ein europäisches Unternehmen unter EU-Recht.** Mistral AI hat seinen
+  Sitz in der EU und unterliegt damit direkt dem EU-Recht, einschließlich der
+  DSGVO (dem EU-Datenschutzrecht).
+- **Daten in der EU gehostet.** Laut Mistral werden Ihre Daten
+  standardmäßig in der Europäischen Union gehostet. Wo Mistral Dienstleister
+  außerhalb der EU einsetzt, haben diese Verträge laut Mistral die
+  Schutzmaßnahmen, die die DSGVO verlangt.
+- **Kein kostenpflichtiger Plan nötig.** Benutzerdefinierte Connectors
+  lassen sich in den Plänen Free, Pro und Student hinzufügen.
+- **Nur ein Webbrowser.** Eine Mistral-Desktop-App ist nicht nötig.
+
+(Die Menüpunkte von Mistral sind hier auf Englisch angegeben, da nicht
+bestätigt ist, wie sie in der deutschen Oberfläche beschriftet sind.)
+
+### Schritt 1: Bei Mistral Vibe anmelden
+
+1. Öffnen Sie in Ihrem Browser [chat.mistral.ai](https://chat.mistral.ai).
+2. Melden Sie sich an, oder klicken Sie auf **Sign up** und legen Sie ein
+   kostenloses Konto an.
+
+### Schritt 2: Die Connectors-Seite öffnen
+
+Öffnen Sie in der **linken Seitenleiste** **Connectors**. Je nach Konto
+finden Sie es stattdessen unter **Context → Connectors** oder unter Ihrem
+**Konto-Avatar → Settings → Connectors**.
+
+In den Plänen Free, Pro und Student sind Sie der Administrator Ihres Kontos
+und können Connectors selbst hinzufügen. In einem **Team**- oder
+**Enterprise**-Plan muss ein Administrator den Connector hinzufügen (siehe
+"Für Administratoren" weiter unten).
+
+### Schritt 3: Den Connector hinzufügen
+
+1. Klicken Sie auf **+ Add Connector** und wechseln Sie zum Reiter **Custom
+   MCP Connector** (nicht zur Liste der fertigen Connectors).
+2. **Connector name:** Geben Sie einen Namen **ohne Leerzeichen und
+   Sonderzeichen** ein, zum Beispiel `AragonControl`.
+3. **Server URL:** Geben Sie Ihre Adresse mit `/mcp` am Ende ein, wie oben.
+4. **Description** ist optional.
+5. Klicken Sie auf **Connect** (bei manchen Konten **Add connector**).
+
+### Schritt 4: Mit Ihrem Besitzer-Passwort anmelden
+
+Vibe erkennt die Anmeldemethode selbst. Sie werden zu einer
+**Aragon-Maestro**-Anmeldeseite weitergeleitet: Geben Sie dort Ihr
+**Besitzer-Passwort** ein (nicht Ihr Mistral-Passwort). Nach der Anmeldung
+werden Sie zurück zu Vibe geleitet und sind verbunden.
+
+### Schritt 5: Prüfen, ob es funktioniert
+
+Starten Sie einen **neuen Chat** und fragen Sie: *"Liste die Werkzeuge des
+Connectors AragonControl auf."* Sie sollten die Aragon-Werkzeuge sehen. Danach
+fragen Sie einfach in normaler Sprache, zum Beispiel *"Schalte das Licht im
+Wohnzimmer ein."* Vibe wählt den Connector selbst.
+
+**Aktionen freigeben (optional):** Öffnen Sie **Connectors → My
+Connectors**, klicken Sie auf Ihre Aragon-Karte und öffnen Sie den Reiter
+**Functions**. Dort können Sie für einzelne Werkzeuge **Always allow**
+einschalten, damit Vibe nicht jedes Mal nachfragt. Schalten Sie es nur für
+Aktionen ein, bei denen Sie sich damit wohlfühlen.
+
+### Wenn Mistral Vibe keine Verbindung bekommt
+
+| Problem | Was tun |
+|---|---|
+| "Connection failed" oder es passiert nichts | Geben Sie die Server-URL neu ein: Sie muss mit `https://` beginnen, auf `/mcp` enden und darf davor und danach keine Leerzeichen haben |
+| Der Name wird abgelehnt | Entfernen Sie Leerzeichen und Sonderzeichen aus dem Connector-Namen |
+| Kein Menüpunkt Connectors | Sie haben einen Team- oder Enterprise-Plan: Bitten Sie Ihren Administrator, den Connector hinzuzufügen |
+| Die Werkzeuge erscheinen nicht im Chat | Starten Sie einen **neuen** Chat; die Werkzeuge des Connectors werden beim Start eines Chats geladen |
+| Die Anmeldeseite schlägt fehl | Schließen Sie sie und klicken Sie erneut auf **Connect** |
+| Später trennen | **Connectors → My Connectors** → Verbindung trennen |
+
+### Für Administratoren (nur Team- und Enterprise-Pläne)
+
+1. Öffnen Sie [console.mistral.ai](https://console.mistral.ai) (Mistral
+   Studio) und melden Sie sich als Administrator an.
+2. Öffnen Sie **Connectors** und klicken Sie auf **+ Add Connector**.
+3. Wählen Sie **Custom MCP Connector**, geben Sie den Namen und die
+   Server-URL mit `/mcp` ein und speichern Sie.
+4. Der Connector steht dann den Mitgliedern Ihres Workspace zur Verfügung.
+   Jedes Mitglied meldet sich beim ersten Mal mit dem
+   Aragon-Besitzer-Passwort an.
 
 ## Claude (claude.ai und Claude Desktop)
 
@@ -117,17 +212,6 @@ Art von Verbindung wie oben (OAuth mit automatischer Client-Registrierung).
 **Plan-Anforderung:** Das Einrichten eines *benutzerdefinierten*
 MCP-Connectors in Perplexity erfordert ein **kostenpflichtiges
 Perplexity-Konto** — auf der kostenlosen Stufe ist dies nicht verfügbar.
-
-## Mistral Le Chat
-
-Derzeit wird die Verbindung zu Mistral Le Chat **nicht unterstützt** — das
-Hinzufügen des Connectors schlägt bei der Einrichtung mit einem Fehler
-"Verbindung zum Server nicht möglich" fehl. Es wurde bestätigt, dass dies
-ein Problem auf Seiten von Mistral ist, nicht bei Ihrem
-Aragon-Control-MCP-Server (der Server funktioniert gleichzeitig einwandfrei
-mit anderen Assistenten). Falls Sie Mistral Le Chat verwenden, schauen Sie
-bitte erneut vorbei, sobald Mistral dies behoben hat, oder nutzen Sie in
-der Zwischenzeit einen der oben unterstützten Assistenten.
 
 ## Grok
 

@@ -15,8 +15,8 @@ There are two ways to use it:
 1. **The Aragon chat on your Maestro** (recommended). The Maestro's own chat
    page, powered by Cloud AI, has the System MCP built in. It is always on
    and enabled, and it needs no additional account.
-2. **Your own AI assistant**, such as Claude or ChatGPT, through a
-   connector. This needs Remote Connect and an account with that assistant.
+2. **Your own AI assistant**, such as Mistral Vibe, Claude or ChatGPT,
+   through a connector. This needs Remote Connect and an account with that assistant.
    It is off until you switch it on, and it switches itself off after 48
    hours.
 
@@ -38,8 +38,9 @@ There are two ways to use it:
 
 The assistant sees system information: states, versions, settings without
 their secret values, and log lines. In the Aragon chat this information goes
-to the Cloud AI service; through Claude, to Anthropic; through another
-assistant, to that assistant's company.
+to the Cloud AI service; through Mistral Vibe, to Mistral AI (a company
+based in the EU, which hosts data in the EU by default); through Claude, to
+Anthropic; through another assistant, to that assistant's company.
 
 Never shared:
 
@@ -53,7 +54,7 @@ Never shared:
 
 The quickest way. The System MCP is always on and enabled in the Maestro's
 own chat page, powered by Cloud AI. No additional account is needed: no
-Claude or ChatGPT account, no Remote Connect and no Support access switch.
+Mistral, Claude or ChatGPT account, no Remote Connect and no Support access switch.
 
 **What you need:** Cloud AI set up and turned on on your Maestro. If you have
 not set it up yet, see [Setting Up the Cloud AI
@@ -82,7 +83,7 @@ cannot open web pages. To use a chat without them, open **MCP Servers**, turn
 **Aragon System** off and start a **New chat**. Opening the chat from the
 Maestro menu turns it on again.
 
-## Option 2: Claude, ChatGPT or another AI assistant
+## Option 2: Mistral Vibe, Claude, ChatGPT or another AI assistant
 
 Your own AI assistant can run the same checks through a connector. This
 access is off until you switch it on, and it switches itself off after 48
@@ -92,10 +93,11 @@ hours.
 
 - **Remote Connect set up** on your Maestro, with an owner password. This is
   the same password you use for Aragon Control MCP. If you have not set it
-  up yet, see [Connecting Your AI Assistant to Aragon Control
-  MCP](mcp-client-setup-guide.md).
-- **An AI assistant that supports custom connectors**, for example Claude
-  (claude.ai or Claude Desktop) or ChatGPT with Developer mode on.
+  up yet, see [Aragon Control MCP: Letting an AI Assistant Control Your
+  Home](mcp-client-setup-guide.md).
+- **An AI assistant that supports custom connectors**, for example Mistral
+  Vibe (any plan, including Free), Claude (claude.ai or Claude Desktop) or
+  ChatGPT with Developer mode on.
 
 ### Step 1: Switch it on
 
@@ -121,6 +123,30 @@ https://your-device-name.your-tailnet.ts.net/aragon-system/mcp
 Copy it from the Support access card. Leaving off `/mcp` is the most common
 setup mistake.
 
+**Mistral Vibe (formerly Le Chat)**
+
+**Tested:** confirmed working with an Aragon Maestro on the Mistral
+**Free** plan (December 2026).
+
+Mistral AI is a European company based in Paris. It is directly subject to
+EU law, including the GDPR, and hosts your data in the EU by default. Only a
+web browser is needed, and the Free plan is enough.
+
+1. Go to [chat.mistral.ai](https://chat.mistral.ai), sign in and open
+   **Connectors** in the left sidebar (on some accounts: **Context →
+   Connectors**, or **account avatar → Settings → Connectors**).
+2. Click **+ Add Connector** and switch to the **Custom MCP Connector** tab.
+3. **Connector name:** a name without spaces or special characters, for
+   example `AragonSystem`.
+4. **Server URL:** your address, ending in `/mcp`. Click **Connect**.
+5. On the **Aragon Maestro** sign-in page, enter your **owner password**
+   (not your Mistral password). You are sent back to Vibe, connected.
+
+On a Team or Enterprise plan, an administrator adds the connector in
+[console.mistral.ai](https://console.mistral.ai). For more detail, see the
+Mistral Vibe section of [Aragon Control MCP: Letting an AI Assistant
+Control Your Home](mcp-client-setup-guide.md).
+
 **Claude (claude.ai and Claude Desktop)**
 
 1. Open **Settings → Connectors → Add custom connector** and give it a name,
@@ -143,10 +169,12 @@ addresses. You can have both: one controls your home, the other checks it.
 Start a new chat, make sure the connector is turned on in that chat, and
 ask your question as in Option 1.
 
-**Seeing each check before it runs:** because the checks only read, Claude
-may run them without asking. To approve each one, open the connector's
-settings in Claude and set the tools you want to see, for example
-**Recent errors** and **Support report**, to **Needs approval**.
+**Seeing each check before it runs:** because the checks only read, your
+assistant may run them without asking. In Mistral Vibe, open **Connectors →
+My Connectors**, click the connector and, in the **Functions** tab, leave
+**Always allow** off for the checks you want to approve. In Claude, open the
+connector's settings and set the tools you want to see, for example **Recent
+errors** and **Support report**, to **Needs approval**.
 
 ## Sending a report to Aragon support
 
@@ -155,7 +183,7 @@ to Aragon support."* The report holds the same facts the assistant saw, with
 the date and time, so support sees exactly what was checked. Make a second
 report after a fix to show what changed.
 
-## If Claude or ChatGPT does not connect
+## If your assistant does not connect
 
 - **"Couldn't connect" or "service unavailable":** Support access is off, or
   its 48 hours have ended. Turn it on again on the Maestro page and
@@ -163,8 +191,10 @@ report after a fix to show what changed.
 - **The connection worked before and now asks you to sign in again:** Support
   access was turned on again, which signs out earlier connections. Sign in
   with your owner password.
-- **Reconnect does not help:** remove the connector in Claude and add it
-  again.
+- **Reconnect does not help:** remove the connector in your assistant and
+  add it again.
+- **Mistral Vibe: the tools do not appear:** start a new chat; Vibe loads the
+  connector's tools when a chat starts.
 - **The card says "Remote Connect is not connected":** the Maestro is not
   connected to Tailscale right now. Support access works again by itself as
   soon as Remote Connect is connected; there is no need to turn it off and on.
