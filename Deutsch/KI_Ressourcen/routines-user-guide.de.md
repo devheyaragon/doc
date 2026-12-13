@@ -137,8 +137,13 @@ lange über der Schwelle bleiben muss.
   ein.“
 - „Wenn 3/1/10 über 800 steigt, schließe alle Rollläden.“
 
-Ein Wert braucht den Datenpunkttyp der Adresse. Der Chat fragt danach, wenn er
-nicht klar ist.
+Eine Gruppenadresse brauchst du nur für etwas, das kein Gerät des Hauses ist,
+zum Beispiel einen Taster an der Wand oder eine Zentraladresse. Für eine Lampe,
+einen Rollladen oder ein anderes Gerät beschreibst du stattdessen das Gerät
+(„Wenn das Licht Sofa eingeschaltet wird, …“): Der Chat beobachtet das Gerät
+selbst und braucht keine Adresse. Der Chat fragt nach der Gruppenadresse und
+ihrem Datenpunkttyp; der Installateur findet beide im ETS-Projekt. Eine
+Ein/Aus-Adresse braucht aragon-ai 2.3.8 oder neuer.
 
 ### 6. Auf einen eigenen gesprochenen Satz
 

@@ -137,8 +137,13 @@ valeur doit d'abord rester au-delà du seuil aussi longtemps.
 - « Quand l'adresse de groupe 1/5/4 reçoit 1, allume la lumière du bureau. »
 - « Quand 3/1/10 dépasse 800, ferme tous les volets. »
 
-Une valeur nécessite le type de point de données (DPT) de l'adresse. Le chat
-le demande s'il n'est pas clair.
+N'utilisez une adresse de groupe que pour ce qui n'est pas un appareil de la
+maison, par exemple un bouton mural ou une adresse centrale. Pour une lampe, un
+volet ou un autre appareil, décrivez plutôt l'appareil (« Quand la lumière Sofa
+est allumée, … ») : le chat surveille l'appareil lui-même et n'a pas besoin
+d'adresse. Le chat demande l'adresse de groupe et son type de point de données
+(DPT) ; l'installateur les trouve dans le projet ETS. Une adresse marche/arrêt
+nécessite aragon-ai 2.3.8 ou plus récent.
 
 ### 6. Sur une phrase prononcée de votre choix
 

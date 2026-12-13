@@ -128,8 +128,12 @@ minutes" means the value must stay over the level that long first.
 - "When group address 1/5/4 receives 1, turn on the light in the office."
 - "When 3/1/10 goes above 800, close all the shutters."
 
-A value needs the data point type of the address. The chat asks for it if it
-is not clear.
+Use a group address only for something that is not a device of the house, such
+as a wall button or a central address. For a lamp, a blind or another device,
+describe the device instead ("When the Sofa light is turned on, ..."): the chat
+watches the device itself and does not need an address. The chat asks for the
+group address and its data point type; the installer finds them in the ETS
+project. An on/off address needs aragon-ai 2.3.8 or later.
 
 ### 6. On a spoken phrase of your own
 
