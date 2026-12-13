@@ -1,0 +1,266 @@
+# Aragon Routines : créer des automatisations dans le chat
+
+Avec Aragon Routines, vous créez des automatisations pour votre maison en les
+décrivant avec vos propres mots dans le chat Aragon de votre Maestro :
+
+- « Chaque jour de semaine à 6h45, allume la lumière de la cuisine. »
+- « Au coucher du soleil, ferme les volets du salon. »
+- « Quand la porte d'entrée s'ouvre après 22h, dis "La porte d'entrée est
+  ouverte" dans la chambre. »
+
+Le chat transforme votre demande en routine, la vérifie, vous montre ce
+qu'elle fera, et ne l'enregistre qu'avec votre accord. La routine s'exécute
+ensuite sur le Maestro lui-même, jour et nuit, que le chat soit ouvert ou non.
+Pour s'exécuter, une routine n'a pas besoin de l'IA cloud.
+
+Cette première version du guide couvre le chat Aragon de votre Maestro avec
+l'IA cloud. Les routines nécessitent aragon-ai 2.3.6 ou plus récent.
+
+## Ce dont vous avez besoin
+
+- **L'IA cloud configurée et activée** sur votre Maestro. Si ce n'est pas
+  encore fait, voir [Configurer le serveur IA
+  cloud](cloud-ai-server-setup-guide.fr.md).
+- **Vos pièces, appareils et satellites configurés** sur la page du Maestro.
+  Une routine ne peut utiliser que ce que le Maestro connaît.
+- Pour les routines qui réagissent à des **appareils ou à des valeurs KNX**
+  (une lumière allumée, une température, un contact de fenêtre) : une
+  passerelle tout-KNX (all-KNX) avec le service KNX d'Aragon. Les routines qui
+  s'exécutent à une heure, au lever ou au coucher du soleil, ou sur une phrase
+  prononcée fonctionnent avec toutes les passerelles.
+
+## Créer une routine
+
+1. Ouvrez le chat depuis le menu du Maestro. **Aragon Routines** est déjà
+   activé dans chaque nouvelle conversation.
+2. Décrivez ce qui doit se passer, quand et où. Nommez la pièce, l'appareil
+   et le satellite comme sur la page du Maestro.
+3. Le chat consulte vos pièces, appareils et satellites, vérifie chaque
+   commande auprès du Maestro et vous montre un **aperçu** : quand la routine
+   s'exécute, ce qu'elle fait, et d'éventuels avertissements.
+4. Lisez l'aperçu. Si quelque chose ne va pas, dites-le (« mets plutôt 7h »,
+   « seulement en semaine »). Le chat modifie la routine et montre un nouvel
+   aperçu.
+5. Quand tout est juste, répondez **oui**, dans n'importe quelle langue
+   (« oui », « yes », « ja », « sí »...). Ce n'est qu'alors que la routine est
+   enregistrée, et elle est active immédiatement.
+
+Le chat n'enregistre jamais une routine dans la même réponse que son aperçu :
+vous voyez toujours l'aperçu d'abord.
+
+### Votre langue
+
+Vous pouvez écrire dans toutes les langues prises en charge par l'IA cloud. Le
+chat répond dans votre langue. Les commandes que la routine envoie au Maestro
+sont traduites dans la langue du Maestro et vérifiées avant l'enregistrement
+de la routine.
+
+Les textes que la routine **prononce** gardent vos propres mots. Ils sont dits
+avec la voix de cette langue, si le Maestro en a une : les voix propres du
+Maestro (anglais, allemand, français) et la voix de la langue parlée à la
+maison (réglée sur la page IA cloud). S'il n'y a pas de voix pour la langue du
+texte, l'aperçu vous en avertit, et le texte serait lu avec la voix anglaise.
+Vous pouvez alors écrire le texte dans une langue qui a une voix, ou choisir
+cette langue comme langue parlée à la maison.
+
+## De quoi se compose une routine
+
+Chaque routine a :
+
+| Partie | Ce que c'est | Exemples |
+| --- | --- | --- |
+| **Un déclencheur** | Ce qui la lance | une heure, le lever ou le coucher du soleil, un appareil qui change, une valeur qui franchit un seuil, une phrase prononcée |
+| **Conditions** (facultatif) | Ce qui doit aussi être vrai au lancement | seulement entre 22h et 6h ; seulement si le volet est ouvert |
+| **Options** (facultatif) | Comment elle s'exécute | attendre d'abord 10 minutes ; au plus une fois par jour ; au moins une heure entre deux exécutions |
+| **Actions** (une ou plusieurs) | Ce qu'elle fait | une commande du Maestro, un message parlé, une valeur KNX |
+
+## Exemples par cas d'usage
+
+Les exemples utilisent des pièces et appareils comme « Salon » ou « Sofa ».
+Utilisez vos propres noms.
+
+### 1. À une heure de la journée
+
+- « Chaque jour à 7h, ouvre les volets de la chambre. »
+- « Chaque jour de semaine à 6h45, allume la lumière de la cuisine. »
+- « Le samedi et le dimanche à 9h, ouvre tous les volets. »
+- « Chaque jour à 23h, éteins les lumières partout. »
+
+Les jours peuvent être tous les jours, les jours de semaine (du lundi au
+vendredi) ou les jours de la semaine que vous nommez.
+
+### 2. Au lever ou au coucher du soleil, à l'aube, à midi ou au crépuscule
+
+- « Chaque jour au coucher du soleil, ferme les volets du salon. »
+- « 30 minutes après le lever du soleil, dis "Bonjour, il est l'heure de se
+  lever" sur le satellite de la chambre. »
+- « 15 minutes avant le coucher du soleil, allume la lumière du jardin. »
+- « Les jours de semaine au lever du soleil, ouvre les volets de la cuisine,
+  mais pas avant 6h et pas après 7h30. »
+
+Les heures du soleil sont calculées chaque jour pour le lieu enregistré sur
+votre Maestro. « Pas avant » et « pas après » gardent une routine solaire dans
+les heures que vous voulez, par exemple en été et en hiver.
+
+### 3. Quand un appareil change
+
+- « Quand la lumière Sofa du salon est allumée, dis "Lumière allumée" sur le
+  satellite du salon. »
+- « Quand le volet du bureau descend, éteins la lampe du bureau. »
+- « Quand la lumière du couloir est allumée à l'interrupteur, allume la
+  lumière de l'escalier. »
+
+« À l'interrupteur » (actionné à la main) signifie que la routine ne réagit
+qu'au bouton-poussoir ou à l'interrupteur, pas aux commandes vocales, aux
+applications ou aux autres automatisations. Sans cette précision, la routine
+réagit à chaque changement.
+
+### 4. Quand une valeur franchit un seuil
+
+Pour les capteurs et les variateurs : température, luminosité, vent, niveau
+d'un variateur.
+
+- « Quand la température du salon dépasse 26 degrés, ferme les volets du
+  salon. »
+- « Quand la luminosité extérieure reste sous 50 lux pendant 5 minutes,
+  allume la lumière du couloir. »
+- « Quand la vitesse du vent dépasse 10 m/s, remonte le store. »
+
+Une routine de seuil s'exécute une fois quand la valeur franchit le seuil, et
+est de nouveau prête après le retour de la valeur (vous pouvez nommer le
+niveau auquel elle se réarme, par exemple « et seulement de nouveau après
+être redescendue sous 24 degrés »). « Pendant 5 minutes » signifie que la
+valeur doit d'abord rester au-delà du seuil aussi longtemps.
+
+### 5. Quand une adresse de groupe KNX reçoit une valeur (pour les installateurs)
+
+- « Quand l'adresse de groupe 1/5/4 reçoit 1, allume la lumière du bureau. »
+- « Quand 3/1/10 dépasse 800, ferme tous les volets. »
+
+Une valeur nécessite le type de point de données (DPT) de l'adresse. Le chat
+le demande s'il n'est pas clair.
+
+### 6. Sur une phrase prononcée de votre choix
+
+- « Quand je dis "soirée cinéma", ferme les volets du salon et règle la
+  lumière Sofa à 20 pour cent. »
+- « Quand quelqu'un dit "bonne nuit", éteins toutes les lumières et dis "Dors
+  bien" sur le satellite qui l'a entendu. »
+
+Dites la phrase en entier, telle que vous l'avez écrite. Si la phrase est
+aussi une commande ordinaire du Maestro, le Maestro exécute la commande et la
+routine s'exécute en plus. Une réponse parlée peut aller au satellite qui a
+entendu la phrase.
+
+### 7. Seulement si une condition est remplie
+
+- « Quand la porte d'entrée s'ouvre entre 22h et 6h, allume la lumière du
+  couloir. »
+- « À 8h, ouvre les volets de la chambre, mais seulement si le contact de
+  fenêtre est fermé. »
+
+Toutes les conditions doivent être remplies au moment du déclenchement.
+
+### 8. Avec un délai, une fois par jour, ou pas trop souvent
+
+- « Si la lumière Sofa est allumée entre 22h et 6h, éteins-la de nouveau après
+  10 minutes. »
+- « Quand la lumière de la salle de bain s'allume, allume la ventilation 2
+  minutes plus tard, mais pas si la lumière a été éteinte entre-temps. »
+- « Quand le détecteur de mouvement du couloir se déclenche, allume la
+  lumière du couloir, au plus une fois par jour. »
+- « Quand on sonne à la porte, dis "Quelqu'un est à la porte" sur tous les
+  satellites, au plus une fois toutes les 5 minutes. »
+
+Après un délai, les conditions sont vérifiées de nouveau avant que la routine
+n'agisse.
+
+### 9. Ce qu'une routine peut faire
+
+- **Toute commande du Maestro** : lumières, variateurs, volets, scènes,
+  chauffage, musique, comme vous le diriez au Maestro. « Éteins les lumières
+  partout », « Règle le chauffage du bureau à 21 degrés », « Lance la scène
+  Soirée ».
+- **Plusieurs actions dans l'ordre** : « ferme les volets, puis baisse la
+  lumière à 30 pour cent ».
+- **Toutes les pièces sauf certaines** : « Ferme les volets dans toutes les
+  pièces sauf la chambre. »
+- **Dire un message** : sur un satellite, sur le satellite qui a entendu une
+  phrase prononcée, ou sur tous les satellites.
+- **Écrire une valeur KNX** sur un appareil, par appareil et commande. Écrire
+  directement sur une adresse de groupe n'est possible que dans ce chat, pour
+  les installateurs.
+
+## Gérer vos routines
+
+Demandez au chat avec vos propres mots :
+
+- « Quelles routines ai-je ? »
+- « Montre-moi la routine "Volets du matin". »
+- « Passe la routine du matin à 7h15. »
+- « Mets en pause la routine du coucher du soleil pendant nos vacances. » /
+  « Reprends-la. »
+- « Supprime la routine "Soirée cinéma". »
+
+Une modification passe par le même aperçu et le même « oui » qu'une nouvelle
+routine.
+
+## Avertissements dans l'aperçu
+
+- **D'autres automatisations sur les mêmes appareils** : par exemple une
+  Super Scene qui commande aussi ces lumières. Les deux continuent de
+  fonctionner ; l'avertissement vous signale qu'elles peuvent se croiser.
+- **Pas de voix pour la langue d'un texte parlé** : voir « Votre langue »
+  ci-dessus.
+- **« Tous les satellites »** : la routine parle sur les satellites connus au
+  moment de l'enregistrement ; un satellite ajouté plus tard n'est pas inclus
+  tant que vous ne modifiez pas la routine.
+- **Un satellite ou un appareil que le Maestro ne connaît pas** : la routine
+  n'est pas enregistrée tant que ce n'est pas corrigé. Vérifiez le nom sur la
+  page du Maestro.
+- **Une commande que le Maestro ne comprend qu'en partie** : le chat la
+  reformule et la vérifie de nouveau. Il n'enregistre que des commandes que
+  le Maestro comprend entièrement.
+
+## Sécurité intégrée
+
+- **Aperçu et oui** : rien n'est enregistré sans votre réponse à l'aperçu.
+- **Pas d'écho** : pendant 10 secondes après avoir agi, une routine ignore
+  les changements des appareils qu'elle a elle-même commandés, pour ne pas se
+  relancer elle-même.
+- **Fusible** : une routine qui s'exécute plus de 10 fois en 10 minutes (par
+  exemple deux routines qui se lancent l'une l'autre) est mise en pause. Le
+  chat l'affiche comme en pause ; « Reprends la routine ... » la relance une
+  fois la cause corrigée.
+- **Uniquement ce que le Maestro connaît** : les routines utilisent vos
+  pièces, appareils et satellites configurés, et des commandes que le Maestro
+  comprend.
+
+## Pas encore possible
+
+- Plusieurs déclencheurs dans une même routine : créez deux routines.
+- Une action unique à une date (« demain à 8h », « les 15 et 17 décembre ») :
+  les routines se répètent selon les jours de la semaine.
+- Les prévisions météo et les jours fériés comme déclencheurs ou conditions.
+- Modifier les Super Scenes ou les anciennes règles créées avec ha-rules. Une
+  routine peut lancer une Super Scene par sa commande vocale.
+- Envoyer des e-mails ou des messages vers des téléphones.
+
+Le chat vous le dit quand vous demandez quelque chose qu'une routine ne peut
+pas faire, au lieu de construire quelque chose d'approchant.
+
+## Bon à savoir
+
+- **Où se trouvent les routines** : chaque routine est un onglet nommé
+  « Routine: ... » dans le Node-RED du Maestro. Modifiez les routines par le
+  chat, pas dans Node-RED : un onglet modifié à la main n'est plus mis à jour
+  par le chat. Si l'éditeur Node-RED est ouvert pendant l'enregistrement d'une
+  routine, rechargez-le avant de déployer vous-même quoi que ce soit.
+- **Mises à jour** : quand une mise à jour d'Aragon améliore les briques des
+  routines, vos routines sont reconstruites automatiquement à partir de ce que
+  vous avez accepté.
+- **Coûts** : créer et modifier des routines utilise l'IA cloud, comme chaque
+  message du chat. Exécuter une routine n'utilise pas l'IA cloud.
+- **Le chat sans les routines** : ouvrez **Serveurs MCP**, désactivez **Aragon
+  Routines** et démarrez une **Nouvelle conversation**. Ouvrir le chat depuis
+  le menu du Maestro le réactive.

@@ -1,0 +1,244 @@
+# Aragon Routines: Automations Made in the Chat
+
+Aragon Routines let you set up automations for your home by describing them in
+the Aragon chat on your Maestro, in your own words:
+
+- "Every workday at 6:45, turn on the light in the kitchen."
+- "At sunset, close the shutters in the living room."
+- "When the front door opens after 22:00, say 'The front door is open' in the bedroom."
+
+The chat turns your request into a routine, checks it, shows you what it will
+do, and saves it only after you agree. The routine then runs on the Maestro
+itself, day and night, whether the chat is open or not. Running a routine needs
+no Cloud AI.
+
+This first version of the guide covers the Aragon chat on your Maestro with
+Cloud AI. Routines need aragon-ai 2.3.6 or later.
+
+## What you need
+
+- **Cloud AI set up and turned on** on your Maestro. If you have not set it up
+  yet, see [Setting Up the Cloud AI Server](cloud-ai-server-setup-guide.md).
+- **Your rooms, devices and satellites configured** on the Maestro page. A
+  routine can only use what the Maestro knows.
+- For routines that react to **devices or KNX values** (a light being switched,
+  a temperature, a window contact): an all-KNX gateway with the Aragon KNX
+  service. Routines that run at a time, at sunrise or sunset, or on a spoken
+  phrase work with every gateway.
+
+## Making a routine
+
+1. Open the chat from the Maestro menu (**AI → Aragon AI Chat**). **Aragon
+   Routines** is already on in every new chat.
+2. Describe what should happen, when, and where. Name the room, the device and
+   the satellite the way they are named on the Maestro page.
+3. The chat looks up your rooms, devices and satellites, checks every command
+   with the Maestro, and shows you a **preview**: when the routine runs, what it
+   does, and any warnings.
+4. Read the preview. If something is not right, say so ("make it 7:00 instead",
+   "only on weekdays"). The chat changes the routine and shows a new preview.
+5. When it is right, answer **yes**, in any language ("yes", "ja", "oui",
+   "sí"...). Only then is the routine saved, and it is active at once.
+
+The chat never saves a routine in the same answer as its preview: you always
+see the preview first.
+
+### Your language
+
+You can write in any language that Cloud AI supports. The chat answers in your
+language. Commands that the routine sends to the Maestro are translated into
+the Maestro's own language and checked before the routine is saved.
+
+Texts that the routine **speaks** keep your own words. They are spoken with the
+voice for that language, when the Maestro has one: the Maestro's own voices
+(English, German, French) and the voice of the language spoken at home (set on
+the Cloud AI page). If there is no voice for the language of the text, the
+preview warns you, and the text would be read with the English voice. You can
+then write the text in a language that has a voice, or set that language as
+the language spoken at home.
+
+## What a routine is made of
+
+Each routine has:
+
+| Part | What it is | Examples |
+| --- | --- | --- |
+| **One trigger** | What starts it | a time, sunrise or sunset, a device changing, a value crossing a level, a spoken phrase |
+| **Conditions** (optional) | What must also be true when it starts | only between 22:00 and 06:00; only if the shutter is open |
+| **Options** (optional) | How it runs | wait 10 minutes first; at most once a day; at least an hour between runs |
+| **Actions** (one or more) | What it does | a Maestro command, a spoken message, a KNX value |
+
+## Examples by use case
+
+The examples use rooms and devices such as "Living Room" or "Sofa". Use your
+own names.
+
+### 1. At a time of day
+
+- "Every day at 7:00, open the shutters in the bedroom."
+- "Every workday at 6:45, turn on the light in the kitchen."
+- "On Saturday and Sunday at 9:00, open all the shutters."
+- "Every day at 23:00, turn off the lights everywhere."
+
+Days can be every day, workdays (Monday to Friday) or any days of the week you
+name.
+
+### 2. At sunrise, sunset, dawn, noon or dusk
+
+- "Every day at sunset, close the shutters in the living room."
+- "30 minutes after sunrise, say 'Good morning, time to get up' on the bedroom
+  satellite."
+- "15 minutes before sunset, turn on the garden light."
+- "On workdays at sunrise, open the shutters in the kitchen, but not before
+  6:00 and not after 7:30."
+
+The times of the sun are worked out each day for the location stored on your
+Maestro. "Not before" and "not after" keep a sun routine inside the hours you
+want, for example in summer and winter.
+
+### 3. When a device changes
+
+- "When the Sofa light in the living room is turned on, say 'Light on' on the
+  living room satellite."
+- "When the shutter in the office goes down, turn off the desk light."
+- "When the light in the hallway is switched on at the wall, turn on the light
+  on the stairs."
+
+"At the wall" (switched by hand) means the routine reacts only to the push
+button or switch, not to voice commands, apps or other automations. Without it,
+the routine reacts to every change.
+
+### 4. When a value crosses a level
+
+For sensors and dimmers: temperature, brightness, wind, a dimmer's level.
+
+- "When the living room temperature goes above 26 degrees, close the shutters
+  in the living room."
+- "When the outdoor brightness drops below 50 lux for 5 minutes, turn on the
+  light in the hallway."
+- "When the wind speed goes above 10 m/s, raise the awning."
+
+A level routine runs once when the value crosses the level, and is ready again
+after the value has gone back (you can name the level at which it re-arms, for
+example "and again only after it has dropped below 24 degrees"). "For 5
+minutes" means the value must stay over the level that long first.
+
+### 5. When a KNX group address receives a value (for installers)
+
+- "When group address 1/5/4 receives 1, turn on the light in the office."
+- "When 3/1/10 goes above 800, close all the shutters."
+
+A value needs the data point type of the address. The chat asks for it if it
+is not clear.
+
+### 6. On a spoken phrase of your own
+
+- "When I say 'movie night', close the shutters in the living room and set
+  the Sofa light to 20 percent."
+- "When someone says 'good night', turn off all the lights and say 'Sleep well'
+  on the satellite that heard it."
+
+Say the phrase as a whole sentence, the way you wrote it. If the phrase is
+also an ordinary Maestro command, the Maestro carries out the command and the
+routine runs as well. A spoken reply can go to the satellite that heard the
+phrase.
+
+### 7. Only when a condition holds
+
+- "When the front door opens between 22:00 and 6:00, turn on the light in the
+  hallway."
+- "At 8:00, open the shutters in the bedroom, but only if the window contact
+  is closed."
+
+All conditions must hold when the trigger happens.
+
+### 8. With a delay, once a day, or not too often
+
+- "If the Sofa light is turned on between 22:00 and 6:00, turn it off again
+  after 10 minutes."
+- "When the bathroom light goes on, turn on the fan 2 minutes later, but not if
+  the light has been turned off again by then."
+- "When the hallway motion sensor triggers, turn on the hallway light, at most
+  once a day."
+- "When the doorbell is pressed, say 'Someone is at the door' on all
+  satellites, at most once every 5 minutes."
+
+After a delay, the conditions are checked again before the routine acts.
+
+### 9. What a routine can do
+
+- **Any Maestro command**: lights, dimmers, shutters, scenes, heating, music,
+  as you would say it to the Maestro. "Turn off the lights everywhere", "Set
+  the heating in the office to 21 degrees", "Start the scene Evening".
+- **Several actions in order**: "close the shutters, then dim the light to 30
+  percent".
+- **All rooms except some**: "Close the shutters in every room except the
+  bedroom."
+- **Speak a message**: on one satellite, on the satellite that heard a spoken
+  phrase, or on all satellites.
+- **Write a KNX value** to a device, by device and command. Writing to a
+  group address directly is possible in this chat only, for installers.
+
+## Managing your routines
+
+Ask the chat in your own words:
+
+- "Which routines do I have?"
+- "Show me the routine 'Morning shutters'."
+- "Change the morning routine to 7:15."
+- "Pause the sunset routine while we are on holiday." / "Resume it."
+- "Delete the routine 'Movie night'."
+
+A change goes through the same preview and "yes" as a new routine.
+
+## Warnings in the preview
+
+- **Other automations on the same devices**: for example a Super Scene that
+  also switches these lights. Both keep running; the warning tells you they may
+  meet.
+- **No voice for the language of a spoken text**: see "Your language" above.
+- **"Every satellite"**: the routine speaks on the satellites known when it is
+  saved; a satellite added later is not included until you change the routine.
+- **A satellite or device the Maestro does not know**: the routine is not saved
+  until this is fixed. Check the name on the Maestro page.
+- **A command the Maestro only partly understands**: the chat rephrases it and
+  checks again. It saves only commands the Maestro understands completely.
+
+## Built-in safety
+
+- **Preview and yes**: nothing is saved without your answer to the preview.
+- **No echo**: for 10 seconds after acting, a routine ignores changes to the
+  devices it switched itself, so it does not start itself again.
+- **Fuse**: a routine that runs more than 10 times within 10 minutes (for
+  example two routines starting each other) is paused. The chat shows it as
+  paused; "Resume the routine ..." starts it again after you fixed the cause.
+- **Only what the Maestro knows**: routines use your configured rooms,
+  devices and satellites, and commands the Maestro understands.
+
+## Not possible yet
+
+- More than one trigger in one routine: make two routines.
+- A one-off action on a date ("tomorrow at 8:00", "on December 15 and 17"):
+  routines repeat on days of the week.
+- Weather forecasts and public holidays as triggers or conditions.
+- Changing Super Scenes or older rules made with ha-rules. A routine can start a
+  Super Scene by its voice command.
+- Sending e-mails or messages to phones.
+
+The chat says so when you ask for something a routine cannot do, instead of
+building something close.
+
+## Good to know
+
+- **Where routines live**: each routine is a tab named "Routine: ..." in the
+  Maestro's Node-RED. Make changes through the chat, not in Node-RED: a tab
+  changed by hand is no longer updated by the chat. If you have the Node-RED
+  editor open while a routine is saved, reload it before you deploy anything
+  yourself.
+- **Updates**: when an Aragon update improves the routine building blocks,
+  your routines are rebuilt automatically from what you agreed to.
+- **Costs**: making and changing routines uses Cloud AI, like every chat
+  message. Running a routine uses no Cloud AI.
+- **The chat without routines**: open **MCP Servers**, turn **Aragon Routines**
+  off and start a **New chat**. Opening the chat from the Maestro menu turns it
+  on again.
