@@ -12,7 +12,7 @@ do, and saves it only after you agree. The routine then runs on the Maestro
 itself, day and night, whether the chat is open or not. Running a routine does not use AI Boost.
 
 This first version of the guide covers the Aragon chat on your Maestro with
-AI Boost. Routines need aragon-ai 2.3.6 or later.
+AI Boost. Routines need aragon-ai 2.3.6 or later; dates and waits between actions need 2.3.14 or later.
 
 ## What you need
 
@@ -62,10 +62,10 @@ Each routine has:
 
 | Part | What it is | Examples |
 | --- | --- | --- |
-| **One trigger** | What starts it | a time, sunrise or sunset, a device changing, a value crossing a level, a spoken phrase |
+| **One trigger** | What starts it | a time (every week, or on dates you name), sunrise or sunset, a device changing, a value crossing a level, a spoken phrase |
 | **Conditions** (optional) | What must also be true when it starts | only between 22:00 and 06:00; only if the shutter is open |
 | **Options** (optional) | How it runs | wait 10 minutes first; at most once a day; at least an hour between runs |
-| **Actions** (one or more) | What it does | a Maestro command, a spoken message, a KNX value |
+| **Actions** (one or more) | What it does | a Maestro command, a spoken message, a KNX value, a wait between actions |
 
 ## Examples by use case
 
@@ -81,6 +81,16 @@ own names.
 
 Days can be every day, workdays (Monday to Friday) or any days of the week you
 name.
+
+- "Tomorrow at 8:00, open the shutters in the bedroom."
+- "On 22 and 24 December at 17:00, turn on the garden lights."
+- "In 10 minutes, turn off the light in the office."
+
+Instead of days of the week, a routine can run on dates you name (up to 31,
+within the next year): once, or on a few dates. This works with sunrise and
+sunset too. For "on at 17:00 and off at 23:00" the chat makes two routines with
+the same dates. After its last date the routine is finished: it is paused and
+shown as finished in the list. Give it new dates to use it again, or delete it.
 
 ### 2. At sunrise, sunset, dawn, noon or dusk
 
@@ -181,6 +191,11 @@ After a delay, the conditions are checked again before the routine acts.
   phrase, or on all satellites.
 - **Write a KNX value** to a device, by device and command. Writing to a
   group address directly is possible in this chat only, for installers.
+- **Wait between actions**: "turn on the light in the hallway, wait 5 minutes,
+  turn it off". All waits of a routine together last at most one hour. If the
+  Maestro restarts during a wait, the routine goes on afterwards. The chat
+  itself cannot wait: for "turn on the light, wait 5 seconds, turn it off" it
+  turns the light on and offers a routine for the rest.
 
 ## Managing your routines
 
@@ -191,6 +206,9 @@ Ask the chat in your own words:
 - "Change the morning routine to 7:15."
 - "Pause the sunset routine while we are on holiday." / "Resume it."
 - "Delete the routine 'Movie night'."
+
+A delete is final: the Maestro keeps no copy. To have the routine again,
+describe it once more.
 
 A change goes through the same preview and "yes" as a new routine.
 
@@ -221,8 +239,6 @@ A change goes through the same preview and "yes" as a new routine.
 ## Not possible yet
 
 - More than one trigger in one routine: make two routines.
-- A one-off action on a date ("tomorrow at 8:00", "on December 15 and 17"):
-  routines repeat on days of the week.
 - Weather forecasts and public holidays as triggers or conditions.
 - Changing Super Scenes or older rules made with ha-rules. A routine can start a
   Super Scene by its voice command.

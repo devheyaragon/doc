@@ -13,7 +13,7 @@ qu'elle fera, et ne l'enregistre qu'avec votre accord. La routine s'exécute
 ensuite sur le Maestro lui-même, jour et nuit, que le chat soit ouvert ou non.
 Pour s'exécuter, une routine n'a pas besoin d'AI Boost.
 
-Cette première version du guide couvre le chat Aragon de votre Maestro avec AI Boost. Les routines nécessitent aragon-ai 2.3.6 ou plus récent.
+Cette première version du guide couvre le chat Aragon de votre Maestro avec AI Boost. Les routines nécessitent aragon-ai 2.3.6 ou plus récent ; les dates et les attentes entre deux actions nécessitent 2.3.14 ou plus récent.
 
 ## Ce dont vous avez besoin
 
@@ -67,10 +67,10 @@ Chaque routine a :
 
 | Partie | Ce que c'est | Exemples |
 | --- | --- | --- |
-| **Un déclencheur** | Ce qui la lance | une heure, le lever ou le coucher du soleil, un appareil qui change, une valeur qui franchit un seuil, une phrase prononcée |
+| **Un déclencheur** | Ce qui la lance | une heure (chaque semaine ou aux dates que vous indiquez), le lever ou le coucher du soleil, un appareil qui change, une valeur qui franchit un seuil, une phrase prononcée |
 | **Conditions** (facultatif) | Ce qui doit aussi être vrai au lancement | seulement entre 22h et 6h ; seulement si le volet est ouvert |
 | **Options** (facultatif) | Comment elle s'exécute | attendre d'abord 10 minutes ; au plus une fois par jour ; au moins une heure entre deux exécutions |
-| **Actions** (une ou plusieurs) | Ce qu'elle fait | une commande du Maestro, un message parlé, une valeur KNX |
+| **Actions** (une ou plusieurs) | Ce qu'elle fait | une commande du Maestro, un message parlé, une valeur KNX, une attente entre deux actions |
 
 ## Exemples par cas d'usage
 
@@ -86,6 +86,18 @@ Utilisez vos propres noms.
 
 Les jours peuvent être tous les jours, les jours de semaine (du lundi au
 vendredi) ou les jours de la semaine que vous nommez.
+
+- « Demain à 8h, ouvre les volets de la chambre. »
+- « Les 22 et 24 décembre à 17h, allume les lumières du jardin. »
+- « Dans 10 minutes, éteins la lumière du bureau. »
+
+Au lieu des jours de la semaine, une routine peut s'exécuter aux dates que vous
+indiquez (jusqu'à 31, dans l'année qui vient) : une seule fois ou à quelques
+dates. Cela marche aussi avec le lever et le coucher du soleil. Pour « allumer
+à 17h et éteindre à 23h », le chat crée deux routines avec les mêmes dates.
+Après sa dernière date, la routine est terminée : elle est mise en pause et
+affichée comme terminée dans la liste. Donnez-lui de nouvelles dates pour la
+réutiliser, ou supprimez-la.
 
 ### 2. Au lever ou au coucher du soleil, à l'aube, à midi ou au crépuscule
 
@@ -193,6 +205,12 @@ n'agisse.
 - **Écrire une valeur KNX** sur un appareil, par appareil et commande. Écrire
   directement sur une adresse de groupe n'est possible que dans ce chat, pour
   les installateurs.
+- **Attendre entre deux actions** : « allume la lumière du couloir, attends
+  5 minutes, éteins-la ». Toutes les attentes d'une routine durent au plus une
+  heure au total. Si le Maestro redémarre pendant une attente, la routine
+  continue ensuite. Le chat lui-même ne peut pas attendre : pour « allume la
+  lumière, attends 5 secondes, éteins-la », il allume la lumière et propose une
+  routine pour la suite.
 
 ## Gérer vos routines
 
@@ -204,6 +222,9 @@ Demandez au chat avec vos propres mots :
 - « Mets en pause la routine du coucher du soleil pendant nos vacances. » /
   « Reprends-la. »
 - « Supprime la routine "Soirée cinéma". »
+
+Une routine supprimée l'est définitivement : le Maestro n'en garde aucune
+copie. Pour la retrouver, décrivez-la à nouveau.
 
 Une modification passe par le même aperçu et le même « oui » qu'une nouvelle
 routine.
@@ -242,8 +263,6 @@ routine.
 ## Pas encore possible
 
 - Plusieurs déclencheurs dans une même routine : créez deux routines.
-- Une action unique à une date (« demain à 8h », « les 15 et 17 décembre ») :
-  les routines se répètent selon les jours de la semaine.
 - Les prévisions météo et les jours fériés comme déclencheurs ou conditions.
 - Modifier les Super Scenes ou les anciennes règles créées avec ha-rules. Une
   routine peut lancer une Super Scene par sa commande vocale.

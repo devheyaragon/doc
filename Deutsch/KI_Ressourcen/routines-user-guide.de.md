@@ -14,7 +14,7 @@ auf dem Maestro selbst, Tag und Nacht, ob der Chat offen ist oder nicht. Zum
 Ausführen braucht eine Routine AI Boost nicht.
 
 Diese erste Fassung der Anleitung behandelt den Aragon-Chat auf Deinem Maestro
-mit AI Boost. Routinen brauchen aragon-ai 2.3.6 oder neuer.
+mit AI Boost. Routinen brauchen aragon-ai 2.3.6 oder neuer; Daten und Wartezeiten zwischen Aktionen brauchen 2.3.14 oder neuer.
 
 ## Was Du brauchst
 
@@ -68,10 +68,10 @@ Jede Routine hat:
 
 | Teil | Was es ist | Beispiele |
 | --- | --- | --- |
-| **Ein Auslöser** | Was sie startet | eine Uhrzeit, Sonnenaufgang oder -untergang, ein Gerät ändert sich, ein Wert überschreitet eine Schwelle, ein gesprochener Satz |
+| **Ein Auslöser** | Was sie startet | eine Uhrzeit (jede Woche oder an Daten, die Du nennst), Sonnenaufgang oder -untergang, ein Gerät ändert sich, ein Wert überschreitet eine Schwelle, ein gesprochener Satz |
 | **Bedingungen** (optional) | Was beim Start außerdem gelten muss | nur zwischen 22 und 6 Uhr; nur wenn der Rollladen offen ist |
 | **Optionen** (optional) | Wie sie läuft | erst 10 Minuten warten; höchstens einmal am Tag; mindestens eine Stunde zwischen zwei Läufen |
-| **Aktionen** (eine oder mehrere) | Was sie tut | ein Maestro-Befehl, eine gesprochene Nachricht, ein KNX-Wert |
+| **Aktionen** (eine oder mehrere) | Was sie tut | ein Maestro-Befehl, eine gesprochene Nachricht, ein KNX-Wert, eine Wartezeit zwischen Aktionen |
 
 ## Beispiele nach Anwendungsfall
 
@@ -87,6 +87,17 @@ Verwende Deine eigenen Namen.
 
 Tage können jeder Tag sein, Werktage (Montag bis Freitag) oder beliebige
 Wochentage, die Du nennst.
+
+- „Öffne morgen um 8 Uhr die Rollläden im Schlafzimmer.“
+- „Schalte am 22. und 24. Dezember um 17 Uhr das Gartenlicht ein.“
+- „Schalte in 10 Minuten das Licht im Büro aus.“
+
+Statt an Wochentagen kann eine Routine an Daten laufen, die Du nennst (bis zu
+31, innerhalb des nächsten Jahres): einmal oder an einigen Daten. Das geht auch
+mit Sonnenaufgang und Sonnenuntergang. Für „um 17 Uhr ein und um 23 Uhr aus“
+erstellt der Chat zwei Routinen mit denselben Daten. Nach ihrem letzten Datum
+ist die Routine beendet: Sie wird pausiert und in der Liste als beendet
+angezeigt. Gib ihr neue Daten, um sie wieder zu nutzen, oder lösche sie.
 
 ### 2. Bei Sonnenaufgang, Sonnenuntergang, Morgendämmerung, Mittag oder Abenddämmerung
 
@@ -192,6 +203,12 @@ Routine handelt.
 - **Einen KNX-Wert schreiben** an ein Gerät, über Gerät und Befehl. Direkt an
   eine Gruppenadresse zu schreiben ist nur in diesem Chat möglich, für
   Installateure.
+- **Zwischen Aktionen warten**: „Schalte das Licht im Flur ein, warte 5
+  Minuten, schalte es aus.“ Alle Wartezeiten einer Routine zusammen dauern
+  höchstens eine Stunde. Startet der Maestro während einer Wartezeit neu, macht
+  die Routine danach weiter. Der Chat selbst kann nicht warten: Bei „Schalte das
+  Licht ein, warte 5 Sekunden, schalte es aus“ schaltet er das Licht ein und
+  bietet für den Rest eine Routine an.
 
 ## Deine Routinen verwalten
 
@@ -203,6 +220,9 @@ Frag den Chat in Deinen eigenen Worten:
 - „Pausiere die Sonnenuntergangs-Routine, solange wir im Urlaub sind.“ /
   „Setze sie fort.“
 - „Lösche die Routine ‚Filmabend‘.“
+
+Eine gelöschte Routine ist endgültig weg: Der Maestro behält keine Kopie. Um
+sie wieder zu haben, beschreibe sie noch einmal.
 
 Eine Änderung durchläuft dieselbe Vorschau und dasselbe „Ja“ wie eine neue
 Routine.
@@ -240,8 +260,6 @@ Routine.
 ## Noch nicht möglich
 
 - Mehr als ein Auslöser in einer Routine: Erstelle zwei Routinen.
-- Eine einmalige Aktion an einem Datum („morgen um 8 Uhr“, „am 15. und 17.
-  Dezember“): Routinen wiederholen sich an Wochentagen.
 - Wettervorhersagen und Feiertage als Auslöser oder Bedingungen.
 - Super Scenes oder ältere, mit ha-rules erstellte Regeln ändern. Eine Routine
   kann eine Super Scene über ihren Sprachbefehl starten.
