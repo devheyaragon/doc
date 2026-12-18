@@ -11,16 +11,14 @@ décrivant avec vos propres mots dans le chat Aragon de votre Maestro :
 Le chat transforme votre demande en routine, la vérifie, vous montre ce
 qu'elle fera, et ne l'enregistre qu'avec votre accord. La routine s'exécute
 ensuite sur le Maestro lui-même, jour et nuit, que le chat soit ouvert ou non.
-Pour s'exécuter, une routine n'a pas besoin de l'IA cloud.
+Pour s'exécuter, une routine n'a pas besoin d'AI Boost.
 
-Cette première version du guide couvre le chat Aragon de votre Maestro avec
-l'IA cloud. Les routines nécessitent aragon-ai 2.3.6 ou plus récent.
+Cette première version du guide couvre le chat Aragon de votre Maestro avec AI Boost. Les routines nécessitent aragon-ai 2.3.6 ou plus récent.
 
 ## Ce dont vous avez besoin
 
-- **L'IA cloud configurée et activée** sur votre Maestro. Si ce n'est pas
-  encore fait, voir [Configurer le serveur IA
-  cloud](cloud-ai-server-setup-guide.fr.md).
+- **AI Boost configuré et activé** sur votre Maestro. Si ce n'est pas
+  encore fait, voir [Configurer AI Boost](cloud-ai-server-setup-guide.fr.md).
 - **Vos pièces, appareils et satellites configurés** sur la page du Maestro.
   Une routine ne peut utiliser que ce que le Maestro connaît.
 - Pour les routines qui réagissent à des **appareils ou à des valeurs KNX**
@@ -50,7 +48,7 @@ vous voyez toujours l'aperçu d'abord.
 
 ### Votre langue
 
-Vous pouvez écrire dans toutes les langues prises en charge par l'IA cloud. Le
+Vous pouvez écrire dans toutes les langues prises en charge par AI Boost. Le
 chat répond dans votre langue. Les commandes que la routine envoie au Maestro
 sont traduites dans la langue du Maestro et vérifiées avant l'enregistrement
 de la routine.
@@ -58,7 +56,7 @@ de la routine.
 Les textes que la routine **prononce** gardent vos propres mots. Ils sont dits
 avec la voix de cette langue, si le Maestro en a une : les voix propres du
 Maestro (anglais, allemand, français) et la voix de la langue parlée à la
-maison (réglée sur la page IA cloud). S'il n'y a pas de voix pour la langue du
+maison (réglée dans la section AI Boost). S'il n'y a pas de voix pour la langue du
 texte, l'aperçu vous en avertit, et le texte serait lu avec la voix anglaise.
 Vous pouvez alors écrire le texte dans une langue qui a une voix, ou choisir
 cette langue comme langue parlée à la maison.
@@ -264,8 +262,8 @@ pas faire, au lieu de construire quelque chose d'approchant.
 - **Mises à jour** : quand une mise à jour d'Aragon améliore les briques des
   routines, vos routines sont reconstruites automatiquement à partir de ce que
   vous avez accepté.
-- **Coûts** : créer et modifier des routines utilise l'IA cloud, comme chaque
-  message du chat. Exécuter une routine n'utilise pas l'IA cloud.
+- **Coûts** : créer et modifier des routines utilise AI Boost, comme chaque
+  message du chat. Exécuter une routine n'utilise pas AI Boost.
 - **Le chat sans les routines** : ouvrez **Serveurs MCP**, désactivez **Aragon
   Routines** et démarrez une **Nouvelle conversation**. Ouvrir le chat depuis
   le menu du Maestro le réactive.

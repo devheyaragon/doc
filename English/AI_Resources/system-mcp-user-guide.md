@@ -13,7 +13,7 @@ device.
 There are two ways to use it:
 
 1. **The Aragon chat on your Maestro** (recommended). The Maestro's own chat
-   page, powered by Cloud AI, has the System MCP built in. It is always on
+   page, powered by AI Boost, has the System MCP built in. It is always on
    and enabled, and it needs no additional account.
 2. **Your own AI assistant**, such as Mistral Vibe, Claude or ChatGPT,
    through a connector. This needs Remote Connect and an account with that assistant.
@@ -24,11 +24,11 @@ There are two ways to use it:
 
 | Area | What the assistant can see |
 | ----------- | ------------------------------------------------------------ |
-| Health | The Maestro's full health check: packages, services, ports, voice models, the AI assistant, Cloud AI, disk and memory |
+| Health | The Maestro's full health check: packages, services, ports, voice models, the AI assistant, AI Boost, disk and memory |
 | Errors | Warnings and errors in the logs of each Aragon service, with each time they happened |
-| Changes | Language switches, voice training, Cloud AI settings saved, reboots (and what started them), sign-ins, the last update and what it changed |
+| Changes | Language switches, voice training, AI Boost settings saved, reboots (and what started them), sign-ins, the last update and what it changed |
 | Performance | CPU, memory, swap and temperature over the last hours, and which program caused a peak |
-| Speech | How many voice commands went to Cloud AI, how fast the answers came, retries (counts only) |
+| Speech | How many voice commands went to AI Boost, how fast the answers came, retries (counts only) |
 | KNX gateway | Gateway type and address, whether the connection works, the devices and rooms Aragon loaded from it |
 | Satellites | Each satellite's room, wake word, firmware and network connection; satellites the Maestro cannot find |
 | Setup | The setup steps of the user guide, each with this Maestro's status, and the next step to do |
@@ -38,7 +38,7 @@ There are two ways to use it:
 
 The assistant sees system information: states, versions, settings without
 their secret values, and log lines. In the Aragon chat this information goes
-to the Cloud AI service; through Mistral Vibe, to Mistral AI (a company
+to the AI Boost service (Scaleway in Paris, EU); through Mistral Vibe, to Mistral AI (a company
 based in the EU, which hosts data in the EU by default); through Claude, to
 Anthropic; through another assistant, to that assistant's company.
 
@@ -53,12 +53,11 @@ Never shared:
 ## Option 1: The Aragon chat on your Maestro (recommended)
 
 The quickest way. The System MCP is always on and enabled in the Maestro's
-own chat page, powered by Cloud AI. No additional account is needed: no
+own chat page, powered by AI Boost. No additional account is needed: no
 Mistral, Claude or ChatGPT account, no Remote Connect and no Support access switch.
 
-**What you need:** Cloud AI set up and turned on on your Maestro. If you have
-not set it up yet, see [Setting Up the Cloud AI
-Server](cloud-ai-server-setup-guide.md).
+**What you need:** AI Boost set up and turned on on your Maestro. If you have
+not set it up yet, see [Setting Up AI Boost](cloud-ai-server-setup-guide.md).
 
 1. Open the chat from the Maestro menu. **Aragon System** is already on in
    every new chat.
@@ -78,7 +77,7 @@ The assistant chooses which checks to run. Good answers say what was
 checked, what is normal and what is not, and link to the right Aragon guide.
 
 Because the descriptions of the checks go with every message, each message to
-the cloud AI costs a little more. While the checks are offered, the chat
+AI Boost costs a little more. While the checks are offered, the chat
 cannot open web pages. To use a chat without them, open **MCP Servers**, turn
 **Aragon System** off and start a **New chat**. Opening the chat from the
 Maestro menu turns it on again.

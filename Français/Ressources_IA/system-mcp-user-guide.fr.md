@@ -13,7 +13,7 @@ n'actionne aucun appareil.
 Il y a deux façons de l'utiliser :
 
 1. **Le chat Aragon de votre Maestro** (recommandé). La page de chat du
-   Maestro, propulsée par l'IA cloud, intègre le System MCP. Il y est
+   Maestro, propulsée par AI Boost, intègre le System MCP. Il y est
    toujours actif et activé, et ne nécessite aucun compte supplémentaire.
 2. **Votre propre assistant IA**, comme Mistral Vibe, Claude ou ChatGPT,
    via un connecteur. Il faut Remote Connect et un compte chez cet assistant. Cet
@@ -24,11 +24,11 @@ Il y a deux façons de l'utiliser :
 
 | Domaine | Ce que l'assistant peut voir |
 | ----------- | ------------------------------------------------------------ |
-| État | Le contrôle complet du Maestro : paquets, services, ports, modèles vocaux, l'assistant IA, l'IA cloud, espace disque et mémoire |
+| État | Le contrôle complet du Maestro : paquets, services, ports, modèles vocaux, l'assistant IA, AI Boost, espace disque et mémoire |
 | Erreurs | Avertissements et erreurs dans les journaux de chaque service Aragon, avec le moment de chacun |
-| Changements | Changements de langue, entraînement vocal, réglages de l'IA cloud enregistrés, redémarrages (et leur cause), connexions, la dernière mise à jour et ce qu'elle a changé |
+| Changements | Changements de langue, entraînement vocal, réglages d'AI Boost enregistrés, redémarrages (et leur cause), connexions, la dernière mise à jour et ce qu'elle a changé |
 | Performances | Processeur, mémoire, swap et température des dernières heures, et le programme à l'origine d'un pic |
-| Parole | Nombre de commandes vocales envoyées à l'IA cloud, rapidité des réponses, nouvelles tentatives (nombres uniquement) |
+| Parole | Nombre de commandes vocales envoyées à AI Boost, rapidité des réponses, nouvelles tentatives (nombres uniquement) |
 | Passerelle KNX | Type et adresse de la passerelle, état de la connexion, les appareils et pièces qu'Aragon en a chargés |
 | Satellites | Pièce, mot d'activation, firmware et connexion réseau de chaque satellite ; les satellites que le Maestro ne trouve pas |
 | Mise en service | Les étapes de mise en service du guide de l'utilisateur, chacune avec l'état de ce Maestro, et la prochaine étape |
@@ -38,7 +38,7 @@ Il y a deux façons de l'utiliser :
 
 L'assistant voit des informations système : états, versions, réglages sans
 leurs valeurs secrètes, et lignes de journal. Dans le chat Aragon, ces
-informations vont au service d'IA cloud ; avec Mistral Vibe, à Mistral AI
+informations vont au service d'AI Boost (Scaleway à Paris, UE) ; avec Mistral Vibe, à Mistral AI
 (une entreprise établie dans l'UE, qui héberge les données dans l'UE par
 défaut) ; avec Claude, à Anthropic ; avec un autre assistant, à l'entreprise
 qui le fournit.
@@ -54,14 +54,12 @@ Jamais partagés :
 
 ## Option 1 : le chat Aragon de votre Maestro (recommandé)
 
-La façon la plus rapide. Dans la page de chat du Maestro, propulsée par l'IA
-cloud, le System MCP est toujours actif et activé. Aucun compte
+La façon la plus rapide. Dans la page de chat du Maestro, propulsée par AI Boost, le System MCP est toujours actif et activé. Aucun compte
 supplémentaire n'est nécessaire : ni compte Mistral, Claude ou ChatGPT, ni Remote
 Connect, ni interrupteur Accès support.
 
-**Ce qu'il vous faut :** l'IA cloud configurée et activée sur votre Maestro.
-Si ce n'est pas encore fait, consultez [Configuration du serveur IA
-cloud](cloud-ai-server-setup-guide.fr.md).
+**Ce qu'il vous faut :** AI Boost configuré et activé sur votre Maestro.
+Si ce n'est pas encore fait, consultez [Configuration d'AI Boost](cloud-ai-server-setup-guide.fr.md).
 
 1. Ouvrez le chat depuis le menu du Maestro. **Aragon System** est déjà activé
    dans chaque nouvelle conversation.
@@ -85,7 +83,7 @@ indique ce qui a été vérifié, ce qui est normal et ce qui ne l'est pas, et
 renvoie au guide Aragon adapté.
 
 Comme les descriptions des vérifications accompagnent chaque message, chaque
-message envoyé à l'IA cloud coûte un peu plus. Tant que les vérifications sont
+message envoyé à AI Boost coûte un peu plus. Tant que les vérifications sont
 proposées, le chat ne peut pas ouvrir de pages web. Pour une conversation sans
 elles, ouvrez **Serveurs MCP**, désactivez **Aragon System** et démarrez une
 **Nouvelle conversation**. Ouvrir le chat depuis le menu du Maestro le réactive.

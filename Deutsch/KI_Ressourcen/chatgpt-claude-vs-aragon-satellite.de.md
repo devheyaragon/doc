@@ -11,14 +11,14 @@ betrieben von verschiedenen Unternehmen. Und die Antwort wird von
 verschiedenen Systemen geschrieben und gesprochen, oft in einer anderen
 Sprache.
 
-![Die zwei Sprachwege: Claude- oder ChatGPT-App mit Aragon Control MCP sowie Aragon Satellite und Maestro mit Cloud-KI](_images/chatgpt-claude-vs-aragon-satellite.png)
+![Die zwei Sprachwege: Claude- oder ChatGPT-App mit Aragon Control MCP sowie Aragon Satellite und Maestro mit AI Boost](_images/chatgpt-claude-vs-aragon-satellite.png)
 
 Durchgezogene Kästen laufen bei Ihnen zu Hause, auf dem Maestro.
 Gestrichelte Kästen laufen in der Cloud eines Unternehmens.
 
 ## Schritt für Schritt
 
-| Schritt | Claude- oder ChatGPT-App + Aragon Control MCP | Aragon Satellite + Maestro, Cloud-KI an |
+| Schritt | Claude- oder ChatGPT-App + Aragon Control MCP | Aragon Satellite + Maestro, AI Boost an |
 |----|---------|---------|
 | Mikrofon | Ihr Smartphone oder Computer | Der Satellite im Raum |
 | Erster Versuch | Keiner: alles geht in die Cloud der App | Der Maestro selbst, offline, in seiner eigenen Sprache (Englisch, Deutsch oder Französisch). Versteht er den Befehl, handelt er sofort. |
@@ -37,7 +37,7 @@ Gestrichelte Kästen laufen in der Cloud eines Unternehmens.
   schlechter.
 - **Der Maestro versucht es zuerst.** Beim Satellite hat die
   Offline-Erkennung des Maestro die erste Chance, in seiner eigenen Sprache.
-  Nur was er nicht versteht, geht an den Cloud-KI-Server. Die App macht
+  Nur was er nicht versteht, geht an AI Boost. Die App macht
   diesen Schritt nie.
 - **Eine andere KI entscheidet.** Claude oder ChatGPT und das Modell bei
   Scaleway sind verschiedene Modelle mit verschiedenen Anweisungen. Bei „das
@@ -54,7 +54,7 @@ Gestrichelte Kästen laufen in der Cloud eines Unternehmens.
   im Raum ruhig bleibt.
 - **Welche Sprache.** Die App antwortet meist in der Sprache, die Sie
   gesprochen haben. Der Maestro antwortet in der zu Hause gesprochenen
-  Sprache, eingestellt im Abschnitt **Cloud-KI-Server** der Maestro-Seite.
+  Sprache, eingestellt im Abschnitt **AI Boost** der Maestro-Seite.
   Das kann eine andere Sprache sein als die eines Gastes.
 - **Welche Stimme.** Die App verwendet die Stimme ihres Unternehmens auf
   Ihrem Smartphone. Der Maestro spricht mit seiner eigenen installierten
@@ -63,7 +63,7 @@ Gestrichelte Kästen laufen in der Cloud eines Unternehmens.
 
 ## So kommen Sie mit dem Satellite zu ähnlicheren Ergebnissen
 
-- Stellen Sie im Abschnitt **Cloud-KI-Server** der Maestro-Seite die
+- Stellen Sie im Abschnitt **AI Boost** der Maestro-Seite die
   **Zu Hause gesprochene Sprache** auf die Sprache ein, die wirklich
   gesprochen wird.
 - Werden zu Hause mehrere Sprachen gesprochen, schalten Sie die Option für
@@ -74,7 +74,7 @@ Gestrichelte Kästen laufen in der Cloud eines Unternehmens.
 
 ---
 
-Stand: Aragon v2.0.0 (November 2026). Ohne Cloud-KI bleibt der Weg über den
+Stand: Aragon v2.0.0 (November 2026). Ohne AI Boost bleibt der Weg über den
 Satellite vollständig bei Ihnen zu Hause, auf Englisch, Deutsch oder
 Französisch. Was die Apps von Claude und ChatGPT mit der Sprache tun,
 entscheiden diese Unternehmen; siehe deren eigene Datenschutzbestimmungen.

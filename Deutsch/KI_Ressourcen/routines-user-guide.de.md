@@ -11,16 +11,14 @@ im Aragon-Chat auf Deinem Maestro in Deinen eigenen Worten beschreibst:
 Der Chat macht aus Deiner Anfrage eine Routine, prüft sie, zeigt Dir, was sie
 tun wird, und speichert sie erst, wenn Du zustimmst. Danach läuft die Routine
 auf dem Maestro selbst, Tag und Nacht, ob der Chat offen ist oder nicht. Zum
-Ausführen braucht eine Routine keine Cloud-KI.
+Ausführen braucht eine Routine AI Boost nicht.
 
 Diese erste Fassung der Anleitung behandelt den Aragon-Chat auf Deinem Maestro
-mit der Cloud-KI. Routinen brauchen aragon-ai 2.3.6 oder neuer.
+mit AI Boost. Routinen brauchen aragon-ai 2.3.6 oder neuer.
 
 ## Was Du brauchst
 
-- **Die Cloud-KI eingerichtet und eingeschaltet** auf Deinem Maestro. Falls
-  Du sie noch nicht eingerichtet hast, siehe [Den Cloud-KI-Server
-  einrichten](cloud-ai-server-setup-guide.de.md).
+- **AI Boost eingerichtet und eingeschaltet** auf Deinem Maestro. Falls Du es noch nicht eingerichtet hast, siehe [AI Boost einrichten](cloud-ai-server-setup-guide.de.md).
 - **Deine Räume, Geräte und Satelliten eingerichtet** auf der Maestro-Seite.
   Eine Routine kann nur verwenden, was der Maestro kennt.
 - Für Routinen, die auf **Geräte oder KNX-Werte** reagieren (ein Licht wird
@@ -50,7 +48,7 @@ Du siehst immer zuerst die Vorschau.
 
 ### Deine Sprache
 
-Du kannst in jeder Sprache schreiben, die die Cloud-KI unterstützt. Der Chat
+Du kannst in jeder Sprache schreiben, die AI Boost unterstützt. Der Chat
 antwortet in Deiner Sprache. Befehle, die die Routine an den Maestro schickt,
 werden in die Sprache des Maestro übersetzt und geprüft, bevor die Routine
 gespeichert wird.
@@ -58,7 +56,7 @@ gespeichert wird.
 Texte, die die Routine **spricht**, behalten Deine eigenen Worte. Sie werden
 mit der Stimme für diese Sprache gesprochen, wenn der Maestro eine hat: die
 eigenen Stimmen des Maestro (Englisch, Deutsch, Französisch) und die Stimme
-der zu Hause gesprochenen Sprache (eingestellt auf der Cloud-KI-Seite). Gibt
+der zu Hause gesprochenen Sprache (eingestellt im Abschnitt AI Boost). Gibt
 es für die Sprache des Textes keine Stimme, weist die Vorschau darauf hin, und
 der Text würde mit der englischen Stimme gelesen. Du kannst den Text dann in
 einer Sprache schreiben, für die es eine Stimme gibt, oder diese Sprache als
@@ -261,8 +259,8 @@ statt etwas Ähnliches zu bauen.
   neu, bevor Du selbst etwas einspielst.
 - **Updates**: Wenn ein Aragon-Update die Bausteine der Routinen verbessert,
   werden Deine Routinen automatisch aus dem neu gebaut, dem Du zugestimmt hast.
-- **Kosten**: Routinen erstellen und ändern verwendet die Cloud-KI, wie jede
-  Chat-Nachricht. Eine Routine auszuführen verwendet keine Cloud-KI.
+- **Kosten**: Routinen erstellen und ändern verwendet AI Boost, wie jede
+  Chat-Nachricht. Eine Routine auszuführen nutzt AI Boost nicht.
 - **Der Chat ohne Routinen**: Öffne **MCP-Server**, schalte **Aragon
   Routines** aus und starte ein **Neues Gespräch**. Wenn Du den Chat über das
   Maestro-Menü öffnest, ist es wieder eingeschaltet.

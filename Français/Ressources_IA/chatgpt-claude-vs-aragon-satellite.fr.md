@@ -11,14 +11,14 @@ comprend avec une autre IA, gérées par des entreprises différentes. Et la
 réponse est écrite et dite par des systèmes différents, souvent dans une
 autre langue.
 
-![Les deux chemins de la voix : application Claude ou ChatGPT avec Aragon Control MCP, et satellite Aragon et Maestro avec l'IA cloud](_images/chatgpt-claude-vs-aragon-satellite.png)
+![Les deux chemins de la voix : application Claude ou ChatGPT avec Aragon Control MCP, et satellite Aragon et Maestro avec AI Boost](_images/chatgpt-claude-vs-aragon-satellite.png)
 
 Les cadres pleins fonctionnent chez vous, sur le Maestro. Les cadres en
 pointillés fonctionnent dans le cloud d'une entreprise.
 
 ## Étape par étape
 
-| Étape | Application Claude ou ChatGPT + Aragon Control MCP | Satellite Aragon + Maestro, IA cloud activée |
+| Étape | Application Claude ou ChatGPT + Aragon Control MCP | Satellite Aragon + Maestro, AI Boost activé |
 |----|---------|---------|
 | Microphone | Votre téléphone ou ordinateur | Le satellite dans la pièce |
 | Premier essai | Aucun : tout part dans le cloud de l'application | Le Maestro lui-même, hors ligne, dans sa propre langue (anglais, allemand ou français). S'il comprend, il agit aussitôt. |
@@ -37,7 +37,7 @@ pointillés fonctionnent dans le cloud d'une entreprise.
   autrement, mieux ou moins bien.
 - **Le Maestro essaie d'abord.** Avec le satellite, la reconnaissance hors
   ligne du Maestro a la première chance, dans sa propre langue. Seul ce
-  qu'il ne comprend pas est envoyé au serveur IA cloud. L'application ne
+  qu'il ne comprend pas est envoyé à AI Boost. L'application ne
   fait jamais cette étape.
 - **Une autre IA décide.** Claude ou ChatGPT et le modèle chez Scaleway sont
   des modèles différents avec des instructions différentes. Face à « les
@@ -54,7 +54,7 @@ pointillés fonctionnent dans le cloud d'une entreprise.
   pour que la pièce reste calme.
 - **Quelle langue.** L'application répond en général dans la langue que
   vous avez parlée. Le Maestro répond dans la langue parlée à la maison,
-  réglée dans la section **Serveur IA cloud** de la page du Maestro. Ce peut
+  réglée dans la section **AI Boost** de la page du Maestro. Ce peut
   être une autre langue que celle d'un invité.
 - **Quelle voix.** L'application utilise la voix de son entreprise sur votre
   téléphone. Le Maestro parle avec sa propre voix installée, ou avec une
@@ -62,7 +62,7 @@ pointillés fonctionnent dans le cloud d'une entreprise.
 
 ## Obtenir des résultats plus proches avec le satellite
 
-- Dans la section **Serveur IA cloud** de la page du Maestro, réglez la
+- Dans la section **AI Boost** de la page du Maestro, réglez la
   **Langue parlée à la maison** sur la langue vraiment utilisée.
 - Si plusieurs langues sont parlées à la maison, activez l'option pour les
   autres langues. Les commandes dans une autre langue sont alors transcrites
@@ -72,7 +72,7 @@ pointillés fonctionnent dans le cloud d'une entreprise.
 
 ---
 
-Version : Aragon v2.0.0 (novembre 2026). Sans l'IA cloud, le chemin via le
+Version : Aragon v2.0.0 (novembre 2026). Sans AI Boost, le chemin via le
 satellite reste entièrement chez vous, en anglais, allemand ou français. Ce
 que les applications Claude et ChatGPT font de la voix est décidé par ces
 entreprises ; consultez leurs propres règles de confidentialité.

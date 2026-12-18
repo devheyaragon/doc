@@ -1,6 +1,8 @@
-# Setting Up the Cloud AI Server
+# Setting Up AI Boost
 
-The Cloud AI Server lets your Aragon Maestro understand voice commands it
+*Extra power, when you want it.*
+
+AI Boost lets your Aragon Maestro understand voice commands it
 does not understand by itself. You can then speak freely, also in another
 language than the Maestro's, and get a short spoken answer. The commands
 are understood by an AI service on the internet, Scaleway Generative APIs,
@@ -14,7 +16,7 @@ understands commands by itself as before.
 - **A Scaleway account.** Private persons can open one; you pay by card
   or SEPA direct debit. Sign up at
   [console.scaleway.com](https://console.scaleway.com).
-- **Aragon Control MCP running** on your Maestro. The Cloud AI Server uses
+- **Aragon Control MCP running** on your Maestro. AI Boost uses
   it to carry out home commands. You find it in the **Aragon Control MCP**
   section of the Maestro page. Remote access for AI assistants is not
   needed for this.
@@ -58,7 +60,7 @@ You can skip this step and create the key for your own user instead
 
 ## Step 3 – Switch it on in the Maestro
 
-Open the Maestro page and go to the **Cloud AI Server** section.
+Open the Maestro page and go to the **AI Boost** section.
 
 1. **API key:** paste the secret key and click **Save**. The page then
    shows "A key is set." The key is stored on the Maestro and never shown
@@ -66,9 +68,9 @@ Open the Maestro page and go to the **Cloud AI Server** section.
 2. **Language spoken at home:** choose the language most people speak to
    the Maestro and click **Save**. Short commands are then understood much
    better; other languages still work.
-3. Switch on **Use the cloud AI server**. After a moment the status shows
+3. Switch on **Use AI Boost**. After a moment the status shows
    **Ready**.
-4. Optional: **Always use the cloud AI server.** Turn this on when the
+4. Optional: **Always use AI Boost.** Turn this on when the
    household speaks another language than the Maestro. Every voice command
    then goes to the AI service, also those the Maestro would have
    understood itself; otherwise the Maestro may mistake foreign words for a
@@ -89,8 +91,7 @@ Scaleway bills by use. Prices in October 2026, before tax:
 One voice command uses about 5,000 tokens and a few seconds of audio, which
 comes to roughly €0.004. Only the commands the Maestro does not understand
 by itself go to the service, so voice commands cost about €1–2 a month (our
-estimate). Each AI Chat question costs about €0.02. With **Always use the
-cloud AI server** on, every command counts: about €6 a month at 50 commands
+estimate). Each AI Chat question costs about €0.02. With **Always use AI Boost** on, every command counts: about €6 a month at 50 commands
 a day.
 
 Scaleway cannot stop the service at a spending limit, but you can set
@@ -122,7 +123,7 @@ The Maestro then handles commands by itself.
 | Status | What to do |
 |---|---|
 | Ready | Nothing. |
-| Off | Switch on **Use the cloud AI server**. |
+| Off | Switch on **Use AI Boost**. |
 | On, but no API key is set | Enter the key (Step 3). |
 | On, but the AI service refuses the API key | Create a new key (see above). |
 | On, but Aragon Control MCP is not running | Start it in the **Aragon Control MCP** section. |

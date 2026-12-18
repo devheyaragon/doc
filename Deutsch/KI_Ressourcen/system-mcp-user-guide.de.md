@@ -14,7 +14,7 @@ kein Gerät.
 Es gibt zwei Wege, ihn zu nutzen:
 
 1. **Der Aragon-Chat auf Deinem Maestro** (empfohlen). Die eigene Chat-Seite
-   des Maestro, betrieben mit der Cloud-KI, hat den System MCP eingebaut. Er
+   des Maestro, betrieben mit AI Boost, hat den System MCP eingebaut. Er
    ist dort immer an und eingeschaltet und braucht kein zusätzliches Konto.
 2. **Dein eigener KI-Assistent**, etwa Mistral Vibe, Claude oder ChatGPT,
    über einen Connector. Dafür brauchst Du Remote Connect und ein Konto bei diesem
@@ -25,11 +25,11 @@ Es gibt zwei Wege, ihn zu nutzen:
 
 | Bereich | Was der Assistent sehen kann |
 | ----------- | ------------------------------------------------------------ |
-| Zustand | Die vollständige Zustandsprüfung des Maestro: Pakete, Dienste, Ports, Sprachmodelle, der KI-Assistent, Cloud-KI, Speicherplatz und Arbeitsspeicher |
+| Zustand | Die vollständige Zustandsprüfung des Maestro: Pakete, Dienste, Ports, Sprachmodelle, der KI-Assistent, AI Boost, Speicherplatz und Arbeitsspeicher |
 | Fehler | Warnungen und Fehler in den Protokollen jedes Aragon-Dienstes, jeweils mit dem Zeitpunkt |
-| Änderungen | Sprachwechsel, Sprachtraining, gespeicherte Cloud-KI-Einstellungen, Neustarts (und was sie ausgelöst hat), Anmeldungen, das letzte Update und was es geändert hat |
+| Änderungen | Sprachwechsel, Sprachtraining, gespeicherte AI-Boost-Einstellungen, Neustarts (und was sie ausgelöst hat), Anmeldungen, das letzte Update und was es geändert hat |
 | Leistung | CPU, Arbeitsspeicher, Auslagerung und Temperatur der letzten Stunden, und welches Programm eine Spitze verursacht hat |
-| Sprache | Wie viele Sprachbefehle an die Cloud-KI gingen, wie schnell die Antworten kamen, Wiederholungen (nur Zahlen) |
+| Sprache | Wie viele Sprachbefehle an AI Boost gingen, wie schnell die Antworten kamen, Wiederholungen (nur Zahlen) |
 | KNX-Gateway | Gateway-Typ und Adresse, ob die Verbindung funktioniert, die Geräte und Räume, die Aragon davon geladen hat |
 | Satelliten | Raum, Aktivierungswort, Firmware und Netzwerkverbindung jedes Satelliten; Satelliten, die der Maestro nicht findet |
 | Einrichtung | Die Schritte der Inbetriebnahme aus dem Handbuch, jeder mit dem Stand dieses Maestro, und der nächste Schritt |
@@ -39,7 +39,7 @@ Es gibt zwei Wege, ihn zu nutzen:
 
 Der Assistent sieht Systeminformationen: Zustände, Versionen, Einstellungen
 ohne ihre geheimen Werte, und Protokollzeilen. Im Aragon-Chat gehen diese
-Informationen an den Cloud-KI-Dienst; über Mistral Vibe an Mistral AI (ein
+Informationen an den Dienst von AI Boost (Scaleway in Paris, EU); über Mistral Vibe an Mistral AI (ein
 Unternehmen mit Sitz in der EU, das Daten standardmäßig in der EU hostet);
 über Claude an Anthropic; über einen anderen Assistenten an dessen Anbieter.
 
@@ -53,14 +53,12 @@ Nie geteilt werden:
 
 ## Weg 1: Der Aragon-Chat auf Deinem Maestro (empfohlen)
 
-Der schnellste Weg. Auf der eigenen Chat-Seite des Maestro, betrieben mit
-der Cloud-KI, ist der System MCP immer an und eingeschaltet. Du brauchst kein
+Der schnellste Weg. Auf der eigenen Chat-Seite des Maestro, betrieben mit AI Boost, ist der System MCP immer an und eingeschaltet. Du brauchst kein
 zusätzliches Konto: kein Mistral-, Claude- oder ChatGPT-Konto, kein Remote Connect und
 keinen Schalter Support-Zugang.
 
-**Was Du brauchst:** Die Cloud-KI ist auf Deinem Maestro eingerichtet und
-eingeschaltet. Falls noch nicht, lies [Einrichtung des
-Cloud-KI-Servers](cloud-ai-server-setup-guide.de.md).
+**Was Du brauchst:** AI Boost ist auf Deinem Maestro eingerichtet und
+eingeschaltet. Falls noch nicht, lies [Einrichtung von AI Boost](cloud-ai-server-setup-guide.de.md).
 
 1. Öffne den Chat über das Maestro-Menü. **Aragon System** ist in jedem neuen
    Gespräch bereits eingeschaltet.
@@ -83,7 +81,7 @@ sagen, was geprüft wurde, was normal ist und was nicht, und verweisen auf die
 passende Aragon-Anleitung.
 
 Weil die Beschreibungen der Prüfungen mit jeder Nachricht mitgehen, kostet
-jede Nachricht an die Cloud-KI etwas mehr. Solange die Prüfungen angeboten
+jede Nachricht an AI Boost etwas mehr. Solange die Prüfungen angeboten
 werden, kann der Chat keine Webseiten öffnen. Für ein Gespräch ohne sie öffne
 **MCP-Server**, schalte **Aragon System** aus und starte ein **Neues
 Gespräch**. Wenn Du den Chat über das Maestro-Menü öffnest, ist es wieder

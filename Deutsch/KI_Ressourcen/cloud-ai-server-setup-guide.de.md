@@ -1,6 +1,8 @@
-# Einrichtung des Cloud-KI-Servers
+# Einrichtung von AI Boost
 
-Mit dem Cloud-KI-Server versteht Ihr Aragon Maestro auch Sprachbefehle, die
+*Mehr Leistung, wenn Sie wollen.*
+
+Mit AI Boost versteht Ihr Aragon Maestro auch Sprachbefehle, die
 er selbst nicht versteht. Sie können dann frei sprechen, auch in einer
 anderen Sprache als der des Maestro, und erhalten eine kurze gesprochene
 Antwort. Die Befehle werden von einem KI-Dienst im Internet verstanden,
@@ -18,8 +20,7 @@ englischen Konsole heißen.
 - **Ein Scaleway-Konto.** Auch Privatpersonen können eines eröffnen;
   bezahlt wird per Karte oder SEPA-Lastschrift. Registrierung unter
   [console.scaleway.com](https://console.scaleway.com).
-- **Aragon Control MCP muss laufen** auf Ihrem Maestro. Der
-  Cloud-KI-Server führt damit die Befehle im Haus aus. Sie finden es im
+- **Aragon Control MCP muss laufen** auf Ihrem Maestro. AI Boost führt damit die Befehle im Haus aus. Sie finden es im
   Abschnitt **Aragon Control MCP** der Maestro-Seite. Der Fernzugriff für
   KI-Assistenten wird dafür nicht benötigt.
 - **Aktuelle Maestro-Software.**
@@ -68,8 +69,7 @@ alle Rechte Ihres Benutzers.
 
 ## Schritt 3 – Im Maestro einschalten
 
-Öffnen Sie die Maestro-Seite und gehen Sie zum Abschnitt
-**Cloud-KI-Server**.
+Öffnen Sie die Maestro-Seite und gehen Sie zum Abschnitt **AI Boost**.
 
 1. **API-Schlüssel:** Fügen Sie den Secret Key ein und klicken Sie auf
    **Speichern**. Die Seite zeigt dann „Ein Schlüssel ist gesetzt.“ Der
@@ -78,9 +78,9 @@ alle Rechte Ihres Benutzers.
    meisten mit dem Maestro sprechen, und klicken Sie auf **Speichern**.
    Kurze Befehle werden dann viel besser verstanden; andere Sprachen
    funktionieren weiterhin.
-3. Schalten Sie **Cloud-KI-Server verwenden** ein. Nach einem Moment zeigt
+3. Schalten Sie **AI Boost verwenden** ein. Nach einem Moment zeigt
    der Status **Bereit**.
-4. Optional: **Immer den Cloud-KI-Server verwenden.** Schalten Sie dies
+4. Optional: **Immer AI Boost verwenden.** Schalten Sie dies
    ein, wenn im Haushalt eine andere Sprache als die des Maestro gesprochen
    wird. Jeder Sprachbefehl geht dann an den KI-Dienst, auch solche, die der
    Maestro selbst verstanden hätte; sonst kann der Maestro fremde Wörter für
@@ -102,8 +102,7 @@ Scaleway rechnet nach Nutzung ab. Preise im Oktober 2026, ohne Steuern:
 Ein Sprachbefehl braucht etwa 5.000 Token und einige Sekunden Audio, das
 sind rund 0,004 €. Nur die Befehle, die der Maestro nicht selbst versteht,
 gehen an den Dienst; Sprachbefehle kosten so etwa 1–2 € im Monat (unsere
-Schätzung). Jede Frage im AI Chat kostet etwa 0,02 €. Mit **Immer den
-Cloud-KI-Server verwenden** zählt jeder Befehl: etwa 6 € im Monat bei 50
+Schätzung). Jede Frage im AI Chat kostet etwa 0,02 €. Mit **Immer AI Boost verwenden** zählt jeder Befehl: etwa 6 € im Monat bei 50
 Befehlen am Tag.
 
 Scaleway kann den Dienst nicht bei einem Höchstbetrag stoppen, aber Sie
@@ -136,7 +135,7 @@ möglicherweise abgelaufen.“ Der Maestro verarbeitet die Befehle dann selbst.
 | Status | Was zu tun ist |
 |---|---|
 | Bereit | Nichts. |
-| Aus | **Cloud-KI-Server verwenden** einschalten. |
+| Aus | **AI Boost verwenden** einschalten. |
 | Ein, aber kein API-Schlüssel gesetzt | Schlüssel eingeben (Schritt 3). |
 | Ein, aber der KI-Dienst lehnt den API-Schlüssel ab | Neuen Schlüssel erstellen (siehe oben). |
 | Ein, aber Aragon Control MCP läuft nicht | Im Abschnitt **Aragon Control MCP** starten. |

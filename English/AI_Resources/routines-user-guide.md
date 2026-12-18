@@ -9,16 +9,15 @@ the Aragon chat on your Maestro, in your own words:
 
 The chat turns your request into a routine, checks it, shows you what it will
 do, and saves it only after you agree. The routine then runs on the Maestro
-itself, day and night, whether the chat is open or not. Running a routine needs
-no Cloud AI.
+itself, day and night, whether the chat is open or not. Running a routine does not use AI Boost.
 
 This first version of the guide covers the Aragon chat on your Maestro with
-Cloud AI. Routines need aragon-ai 2.3.6 or later.
+AI Boost. Routines need aragon-ai 2.3.6 or later.
 
 ## What you need
 
-- **Cloud AI set up and turned on** on your Maestro. If you have not set it up
-  yet, see [Setting Up the Cloud AI Server](cloud-ai-server-setup-guide.md).
+- **AI Boost set up and turned on** on your Maestro. If you have not set it up
+  yet, see [Setting Up AI Boost](cloud-ai-server-setup-guide.md).
 - **Your rooms, devices and satellites configured** on the Maestro page. A
   routine can only use what the Maestro knows.
 - For routines that react to **devices or KNX values** (a light being switched,
@@ -45,14 +44,14 @@ see the preview first.
 
 ### Your language
 
-You can write in any language that Cloud AI supports. The chat answers in your
+You can write in any language that AI Boost supports. The chat answers in your
 language. Commands that the routine sends to the Maestro are translated into
 the Maestro's own language and checked before the routine is saved.
 
 Texts that the routine **speaks** keep your own words. They are spoken with the
 voice for that language, when the Maestro has one: the Maestro's own voices
 (English, German, French) and the voice of the language spoken at home (set on
-the Cloud AI page). If there is no voice for the language of the text, the
+the AI Boost section). If there is no voice for the language of the text, the
 preview warns you, and the text would be read with the English voice. You can
 then write the text in a language that has a voice, or set that language as
 the language spoken at home.
@@ -241,8 +240,8 @@ building something close.
   yourself.
 - **Updates**: when an Aragon update improves the routine building blocks,
   your routines are rebuilt automatically from what you agreed to.
-- **Costs**: making and changing routines uses Cloud AI, like every chat
-  message. Running a routine uses no Cloud AI.
+- **Costs**: making and changing routines uses AI Boost, like every chat
+  message. Running a routine does not use AI Boost.
 - **The chat without routines**: open **MCP Servers**, turn **Aragon Routines**
   off and start a **New chat**. Opening the chat from the Maestro menu turns it
   on again.

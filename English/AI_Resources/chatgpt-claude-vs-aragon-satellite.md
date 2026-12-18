@@ -10,14 +10,14 @@ with different speech recognition and understands you with a different AI,
 run by different companies. And the answer is written and spoken by
 different systems, often in a different language.
 
-![The two voice paths: Claude or ChatGPT app with Aragon Control MCP, and Aragon Satellite and Maestro with Cloud AI](_images/chatgpt-claude-vs-aragon-satellite.png)
+![The two voice paths: Claude or ChatGPT app with Aragon Control MCP, and Aragon Satellite and Maestro with AI Boost](_images/chatgpt-claude-vs-aragon-satellite.png)
 
 Solid boxes run in your home, on the Maestro. Dashed boxes run in a
 company's cloud.
 
 ## Step by step
 
-| Step | Claude or ChatGPT app + Aragon Control MCP | Aragon Satellite + Maestro, Cloud AI on |
+| Step | Claude or ChatGPT app + Aragon Control MCP | Aragon Satellite + Maestro, AI Boost on |
 |----|---------|---------|
 | Microphone | Your phone or computer | The satellite in the room |
 | First try | None: everything goes to the app's cloud | The Maestro itself, offline, in its own language (English, German or French). If it understands, it acts at once. |
@@ -35,7 +35,7 @@ company's cloud.
   sentence differently, better or worse.
 - **The Maestro tries first.** With the satellite, the Maestro's offline
   recognition gets the first chance, in its own language. Only what it
-  doesn't understand goes to the Cloud AI server. The app never takes that
+  doesn't understand goes to AI Boost. The app never takes that
   step.
 - **A different AI decides.** Claude or ChatGPT and the model at Scaleway
   are different models with different instructions. Faced with "the lights
@@ -51,8 +51,7 @@ company's cloud.
   it likes. The Maestro says one short sentence on purpose, so the room
   stays quiet.
 - **Which language.** The app usually answers in the language you spoke.
-  The Maestro answers in the language spoken at home, set in the
-  **Cloud AI Server** section of the Maestro page. That can be another
+  The Maestro answers in the language spoken at home, set in the **AI Boost** section of the Maestro page. That can be another
   language than the one a guest used.
 - **Which voice.** The app uses its company's voice on your phone. The
   Maestro speaks with its own installed voice, or an online EU voice if you
@@ -60,7 +59,7 @@ company's cloud.
 
 ## Getting closer results with the satellite
 
-- In the **Cloud AI Server** section of the Maestro page, set
+- In the **AI Boost** section of the Maestro page, set
   **Language spoken at home** to the language people really use.
 - If several languages are spoken at home, turn on the option for other
   languages. Commands in another language are then transcribed twice: the
@@ -70,7 +69,7 @@ company's cloud.
 
 ---
 
-Based on Aragon v2.0.0 (November 2026). Without Cloud AI the satellite path
+Based on Aragon v2.0.0 (November 2026). Without AI Boost the satellite path
 stays entirely in the home, in English, German or French. What the Claude
 and ChatGPT apps do with speech is decided by those companies; see their own
 privacy terms.

@@ -1,6 +1,8 @@
-# Configuration du serveur IA cloud
+# Configuration d'AI Boost
 
-Le serveur IA cloud permet à votre Aragon Maestro de comprendre les
+*Plus de puissance, quand vous le voulez.*
+
+AI Boost permet à votre Aragon Maestro de comprendre les
 commandes vocales qu'il ne comprend pas lui-même. Vous pouvez alors parler
 librement, aussi dans une autre langue que celle du Maestro, et obtenir une
 courte réponse parlée. Les commandes sont comprises par un service d'IA sur
@@ -18,8 +20,7 @@ la console en anglais.
 - **Un compte Scaleway.** Les particuliers peuvent en ouvrir un ; le
   paiement se fait par carte ou par prélèvement SEPA. Inscription sur
   [console.scaleway.com](https://console.scaleway.com).
-- **Aragon Control MCP démarré** sur votre Maestro. Le serveur IA cloud
-  l'utilise pour exécuter les commandes dans la maison. Vous le trouvez
+- **Aragon Control MCP démarré** sur votre Maestro. AI Boost l'utilise pour exécuter les commandes dans la maison. Vous le trouvez
   dans la section **Aragon Control MCP** de la page du Maestro. L'accès à
   distance pour les assistants IA n'est pas nécessaire pour cela.
 - **Un logiciel Maestro à jour.**
@@ -66,7 +67,7 @@ de votre utilisateur.
 
 ## Étape 3 – L'activer dans le Maestro
 
-Ouvrez la page du Maestro et allez à la section **Serveur IA cloud**.
+Ouvrez la page du Maestro et allez à la section **AI Boost**.
 
 1. **Clé API :** collez la secret key et cliquez sur **Enregistrer**. La
    page affiche alors « Une clé est définie. » La clé est enregistrée sur le
@@ -75,9 +76,9 @@ Ouvrez la page du Maestro et allez à la section **Serveur IA cloud**.
    personnes parlent au Maestro et cliquez sur **Enregistrer**. Les
    commandes courtes sont alors bien mieux comprises ; les autres langues
    fonctionnent toujours.
-3. Activez **Utiliser le serveur IA cloud**. Après un instant, l'état
+3. Activez **Utiliser AI Boost**. Après un instant, l'état
    affiche **Prêt**.
-4. Facultatif : **Toujours utiliser le serveur IA cloud.** Activez ceci
+4. Facultatif : **Toujours utiliser AI Boost.** Activez ceci
    lorsque le foyer parle une autre langue que celle du Maestro. Chaque
    commande vocale est alors envoyée au service d'IA, même celles que le
    Maestro aurait comprises lui-même ; sinon le Maestro peut prendre des
@@ -101,8 +102,7 @@ Une commande vocale utilise environ 5 000 tokens et quelques secondes
 d'audio, soit environ 0,004 €. Seules les commandes que le Maestro ne
 comprend pas lui-même sont envoyées au service ; les commandes vocales
 coûtent ainsi environ 1 à 2 € par mois (notre estimation). Chaque question
-dans l'AI Chat coûte environ 0,02 €. Avec **Toujours utiliser le serveur IA
-cloud**, chaque commande compte : environ 6 € par mois à 50 commandes par
+dans l'AI Chat coûte environ 0,02 €. Avec **Toujours utiliser AI Boost**, chaque commande compte : environ 6 € par mois à 50 commandes par
 jour.
 
 Scaleway ne peut pas arrêter le service à un plafond de dépenses, mais vous
@@ -135,7 +135,7 @@ expiré. » Le Maestro traite alors les commandes lui-même.
 | État | Que faire |
 |---|---|
 | Prêt | Rien. |
-| Désactivé | Activer **Utiliser le serveur IA cloud**. |
+| Désactivé | Activer **Utiliser AI Boost**. |
 | Activé, mais aucune clé API n'est définie | Saisir la clé (étape 3). |
 | Activé, mais le service d'IA refuse la clé API | Créer une nouvelle clé (voir ci-dessus). |
 | Activé, mais Aragon Control MCP n'est pas démarré | Le démarrer dans la section **Aragon Control MCP**. |
