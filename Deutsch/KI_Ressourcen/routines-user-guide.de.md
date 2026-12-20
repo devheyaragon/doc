@@ -15,6 +15,9 @@ Ausführen braucht eine Routine AI Boost nicht.
 
 Diese erste Fassung der Anleitung behandelt den Aragon-Chat auf Deinem Maestro
 mit AI Boost. Routinen brauchen aragon-ai 2.3.6 oder neuer; Daten und Wartezeiten zwischen Aktionen brauchen 2.3.14 oder neuer.
+Auslöser für Hilferufe, Antworten auf Fragen und Geräuschereignisse brauchen aragon-ai 2.3.15 und die
+Voice Application vom 19.12.2026 oder neuer. Fragen und Sätze an die KI brauchen aragon-ai 2.3.16 und die
+Voice Application vom 20.12.2026 oder neuer.
 
 ## Was Du brauchst
 
@@ -68,10 +71,10 @@ Jede Routine hat:
 
 | Teil | Was es ist | Beispiele |
 | --- | --- | --- |
-| **Ein Auslöser** | Was sie startet | eine Uhrzeit (jede Woche oder an Daten, die Du nennst), Sonnenaufgang oder -untergang, ein Gerät ändert sich, ein Wert überschreitet eine Schwelle, ein gesprochener Satz |
+| **Ein Auslöser** | Was sie startet | eine Uhrzeit (jede Woche oder an Daten, die Du nennst), Sonnenaufgang oder -untergang, ein Gerät ändert sich, ein Wert überschreitet eine Schwelle, ein gesprochener Satz, die Antwort auf einen Hilferuf, die Antwort auf eine Frage, ein Geräuschereignis |
 | **Bedingungen** (optional) | Was beim Start außerdem gelten muss | nur zwischen 22 und 6 Uhr; nur wenn der Rollladen offen ist |
 | **Optionen** (optional) | Wie sie läuft | erst 10 Minuten warten; höchstens einmal am Tag; mindestens eine Stunde zwischen zwei Läufen |
-| **Aktionen** (eine oder mehrere) | Was sie tut | ein Maestro-Befehl, eine gesprochene Nachricht, ein KNX-Wert, eine Wartezeit zwischen Aktionen |
+| **Aktionen** (eine oder mehrere) | Was sie tut | ein Maestro-Befehl, eine gesprochene Nachricht, eine Ja/Nein-Frage, ein Satz an die KI (das Wetter, eine Suche), ein KNX-Wert, eine Wartezeit zwischen Aktionen |
 
 ## Beispiele nach Anwendungsfall
 
@@ -199,7 +202,13 @@ Routine handelt.
 - **Alle Räume außer einigen**: „Schließe die Rollläden in allen Räumen außer
   dem Schlafzimmer.“
 - **Eine Nachricht sprechen**: auf einem Satelliten, auf dem Satelliten, der
-  einen gesprochenen Satz gehört hat, oder auf allen Satelliten.
+  einen gesprochenen Satz gehört oder beim Hilferuf gefragt hat, oder auf allen
+  Satelliten.
+- **Eine Ja/Nein-Frage stellen** auf einem Satelliten, mit dem, was nach Ja,
+  Nein oder ohne Antwort gesagt wird (siehe 11).
+- **Dem Maestro einen Satz sagen**, als wäre er an einem Satelliten gesprochen,
+  mit der Antwort dort: das Wetter, eine Suche, die Nachrichten (siehe 12; AI
+  Boost).
 - **Einen KNX-Wert schreiben** an ein Gerät, über Gerät und Befehl. Direkt an
   eine Gruppenadresse zu schreiben ist nur in diesem Chat möglich, für
   Installateure.
@@ -209,6 +218,178 @@ Routine handelt.
   die Routine danach weiter. Der Chat selbst kann nicht warten: Bei „Schalte das
   Licht ein, warte 5 Sekunden, schalte es aus“ schaltet er das Licht ein und
   bietet für den Rest eine Routine an.
+
+### 10. Nach einem Hilferuf
+
+Ein Hilferuf beginnt, wenn jemand „Hilfe“ zu einem Satelliten sagt: Der
+Maestro fragt „Soll ich jetzt Hilfe rufen?“. Eine Routine kann auf die Antwort
+starten:
+
+- „Wenn ein Hilferuf mit Nein beantwortet wird, warte 10 Minuten und sag ‚Ich
+  hoffe, es ist noch alles in Ordnung. Wenn Du etwas brauchst, ruf einfach um
+  Hilfe‘ auf dem Satelliten, der gefragt hat.“
+- „Wenn ein Hilferuf mit Ja beantwortet wird, schalte alle Lichter ein.“
+- „Wenn ein Hilferuf keine Antwort bekommt, schalte das Licht im Flur ein.“
+- „Wenn Hilfe gerufen wird, öffne die Rollläden im Schlafzimmer.“
+
+„Der Satellit, der gefragt hat“ ist der Satellit, an dem der Hilferuf
+begonnen hat. Eine Routine startet auf den Hilferuf, sie ersetzt ihn nicht:
+Der Hilferuf selbst funktioniert wie bisher.
+
+### 11. Eine Frage stellen
+
+Eine Routine kann auf einem Satelliten eine Ja/Nein-Frage stellen und nach der
+Antwort etwas sagen:
+
+- „Frag jeden Abend um 20 Uhr in der Küche ‚Hast Du Deine Medizin genommen?‘.
+  Bei Ja sag ‚Gut.‘, bei Nein sag ‚Bitte nimm sie jetzt.‘, wenn niemand
+  antwortet, sag ‚Vergiss Deine Medizin nicht.‘“
+- „Frag an jedem Werktag um 7:30 Uhr im Flur ‚Hast Du Deine Schlüssel?‘. Bei
+  Nein sag ‚Sie liegen auf dem Regal.‘“
+
+Das alles ist eine Routine. Ohne Text für eine Antwort wird nach dieser
+Antwort nichts gesagt. Die Person antwortet mit Ja oder Nein; mit AI Boost auch
+in der zu Hause gesprochenen Sprache, und auch eine längere Antwort wie „Ja,
+habe ich“ zählt. Antwortet niemand innerhalb von etwa 10 Sekunden, gilt die
+Frage als nicht beantwortet.
+
+Um nach einer Antwort etwas anderes zu tun als zu sprechen, zum Beispiel ein
+Licht zu schalten, erstellt der Chat eine zweite Routine, die auf diese
+Antwort startet:
+
+- „Wenn die Antwort auf die Medizin-Frage Nein ist, schalte das Licht in der
+  Küche ein.“
+
+Die Frage wird mit der Stimme der zu Hause gesprochenen Sprache gesprochen
+(sonst mit der eigenen Stimme des Maestro); schreib sie also in dieser
+Sprache. Die Vorschau weist darauf hin, wenn das nicht so ist.
+
+### 12. Das Wetter, eine Suche oder die Nachrichten
+
+Eine Routine kann dem Maestro einen Satz sagen, als hättest Du ihn an einem
+Satelliten gesagt. Die Antwort wird dort gesprochen:
+
+- „Wenn ich ‚Guten Morgen‘ sage, schalte das Licht in der Küche ein, sag
+  ‚Guten Morgen‘ und lies dann die Wettervorhersage für heute vor.“
+- „Sag mir jeden Tag um 7 Uhr die Wettervorhersage für heute auf dem
+  Satelliten im Schlafzimmer.“
+- „Frag den Maestro jeden Sonntag um 10 Uhr nach den neuesten Nachrichten,
+  auf dem Satelliten in der Küche.“
+
+Mit AI Boost geht das für alles, was Du per Sprache fragen kannst: das Wetter,
+eine Suche, die Nachrichten, eine Rechnung oder einen Befehl in der zu Hause
+gesprochenen Sprache. Ohne AI Boost funktionieren nur die eigenen Befehle des
+Maestro; die Vorschau weist darauf hin.
+
+### 13. Bei einem Geräuschereignis
+
+Mit eingeschalteter Geräuscherkennung (Sound Event Detection) kann eine
+Routine starten, wenn der Maestro einen Alarm (Rauchmelder, Sirene), ein
+menschliches Geräusch, ein Haushaltsgeräusch oder ein Tier hört:
+
+- „Wenn ein Alarmton zu hören ist, sag ‚Ein Alarm ertönt‘ auf allen
+  Satelliten.“
+- „Wenn ein Hund eine Weile bellt, schalte das Licht im Garten ein.“
+
+Geräuschereignisse gelten für das ganze Haus: Für ein Geräusch kann eine
+Routine nicht „auf dem Satelliten, der es gehört hat“ antworten.
+
+## Beispiele zum Ausprobieren
+
+Fertige Anfragen zum Kopieren in den Chat. Verwende Deine eigenen Namen für
+Räume, Geräte und Satelliten. Jedes Beispiel sagt, was es braucht, wenn es
+mehr als einen üblichen Maestro braucht.
+
+### Morgens und abends
+
+- „Öffne an jedem Werktag um 6:30 Uhr die Rollläden im Schlafzimmer und sag
+  ‚Guten Morgen, Zeit aufzustehen‘ auf dem Satelliten im Schlafzimmer.“
+- „Öffne am Samstag und Sonntag um 9 Uhr alle Rollläden.“
+- „Schließe jeden Tag bei Sonnenuntergang überall die Rollläden außer im Büro.“
+- „Schalte jeden Tag um 23:30 Uhr überall das Licht aus.“
+- „Wenn ich ‚Guten Morgen‘ sage, öffne die Rollläden im Schlafzimmer, schalte
+  das Licht in der Küche ein und lies die Wettervorhersage für heute vor.“
+  (AI Boost)
+- „Wenn ich ‚Gute Nacht‘ sage, schalte alle Lichter aus, schließe alle
+  Rollläden und sag ‚Schlaf gut‘ auf dem Satelliten, der es gehört hat.“
+
+### Nur einmal oder an einigen Daten
+
+- „Schalte in 20 Minuten das Licht im Kinderzimmer aus.“
+- „Sag morgen um 6 Uhr ‚Denk an den Flug um 9‘ auf dem Satelliten im
+  Schlafzimmer.“
+- „Schalte am 24., 25. und 26. Dezember um 16 Uhr das Gartenlicht ein und um
+  23 Uhr wieder aus.“ (zwei Routinen mit denselben Daten)
+- „Stelle vom 1. bis 7. Januar jeden Tag um 8 Uhr die Heizung im Gästezimmer
+  auf 21 Grad.“ (Heizungssteuerung)
+
+### Licht, Rollläden und Klima
+
+- „Wenn das Licht Sofa nach 22 Uhr am Schalter eingeschaltet wird, dimme es auf
+  30 Prozent.“
+- „Wenn das Licht im Flur eingeschaltet wird, schalte es nach 5 Minuten wieder
+  aus.“
+- „Wenn die Temperatur im Wohnzimmer über 26 Grad steigt, schließe die
+  Rollläden im Wohnzimmer.“ (Temperatursensor)
+- „Wenn der Wind über 10 m/s steigt, fahre die Markise ein, höchstens einmal
+  pro Stunde.“ (Wetterstation)
+- „Wenn die Helligkeit draußen unter 30 Lux fällt, schalte das Gartenlicht
+  ein.“ (Helligkeitssensor)
+
+### Türen, Fenster und Anwesenheit
+
+- „Wenn die Haustür zwischen 22 und 6 Uhr aufgeht, schalte das Licht im Flur
+  ein und sag ‚Die Haustür ist offen‘ im Schlafzimmer.“ (Türkontakt)
+- „Wenn der Präsenzmelder im Flur zwischen 18 und 6 Uhr jemanden erkennt,
+  schalte das Licht im Flur ein und 3 Minuten später wieder aus.“
+  (Präsenzmelder)
+- „Wenn um 22 Uhr das Fenster im Bad noch offen ist, sag ‚Das Badfenster ist
+  offen‘ im Wohnzimmer.“ (Fensterkontakt)
+
+### Hilferuf und Pflege
+
+- „Wenn ein Hilferuf mit Nein beantwortet wird, warte 10 Minuten und sag ‚Ich
+  hoffe, es ist noch alles in Ordnung‘ auf dem Satelliten, der gefragt hat.“
+- „Wenn ein Hilferuf mit Ja beantwortet wird, schalte im ganzen Haus das Licht
+  ein.“
+- „Frag jeden Abend um 20 Uhr im Wohnzimmer ‚Hast Du Deine Medizin
+  genommen?‘. Bei Ja sag ‚Gut.‘, bei Nein sag ‚Bitte nimm sie jetzt.‘, wenn
+  niemand antwortet, sag ‚Vergiss Deine Medizin nicht.‘“
+- „Frag jeden Tag um 15 Uhr in der Küche ‚Hast Du etwas getrunken?‘. Bei Nein
+  sag ‚Bitte trink ein Glas Wasser.‘“
+- „Wenn niemand auf die Medizin-Frage antwortet, sag ‚Denk an Deine
+  Abendmedizin‘ auf allen Satelliten.“
+
+### Fragen an die KI (AI Boost)
+
+- „Lies jeden Tag um 7 Uhr die Wettervorhersage für heute auf dem Satelliten in
+  der Küche vor.“
+- „Wenn ich ‚Was gibt es Neues‘ sage, sag mir die neuesten Nachrichten auf dem
+  Satelliten, der es gehört hat.“
+- „Frag den Maestro jeden Freitag um 17 Uhr, wie das Wetter am Wochenende
+  wird, auf dem Satelliten im Wohnzimmer.“
+
+### Geräusche (Geräuscherkennung)
+
+- „Wenn ein Alarmton zu hören ist, schalte alle Lichter ein und sag ‚Ein Alarm
+  ertönt‘ auf allen Satelliten.“
+- „Wenn zwischen 23 und 6 Uhr ein Hund eine Weile bellt, schalte das Licht im
+  Garten ein.“
+
+### Warten und Verzögerungen
+
+- „Wenn die Türklingel gedrückt wird, sag ‚Es ist jemand an der Tür‘ auf allen
+  Satelliten, höchstens alle 5 Minuten.“ (Türklingel am KNX)
+- „Wenn das Licht im Bad angeht, schalte 2 Minuten später den Lüfter ein, aber
+  nicht, wenn das Licht bis dahin wieder aus ist.“
+- „Schalte das Licht auf der Terrasse ein, warte 10 Minuten und schalte es
+  dann aus.“
+
+### Für Installateure (Gruppenadressen)
+
+- „Wenn die Gruppenadresse 1/5/4 den Wert 1 erhält, schalte das Licht im Büro
+  ein.“
+- „Wenn 3/1/10 über 800 steigt, schließe alle Rollläden.“
 
 ## Deine Routinen verwalten
 
@@ -231,7 +412,14 @@ Routine.
 
 - **Andere Automationen an denselben Geräten**: zum Beispiel eine Super Scene,
   die dieselben Lichter schaltet. Beide laufen weiter; der Hinweis sagt Dir,
-  dass sie sich begegnen können.
+  dass sie sich begegnen können. Eine Super Scene, die auf „Never“ steht,
+  zählt nicht.
+- **Eine Routine, die nach einer Antwort nur spricht**: Schreib den Text in
+  die Frage selbst (eine Routine).
+- **Ein Satz an die KI, während AI Boost aus ist**: Es würden nur die eigenen
+  Befehle des Maestro funktionieren.
+- **Eine Frage nicht in der zu Hause gesprochenen Sprache**: Sie wird mit der
+  Stimme dieser Sprache gelesen; schreib sie in dieser Sprache.
 - **Keine Stimme für die Sprache eines gesprochenen Textes**: siehe „Deine
   Sprache“ oben.
 - **„Alle Satelliten“**: Die Routine spricht auf den Satelliten, die beim
@@ -260,7 +448,8 @@ Routine.
 ## Noch nicht möglich
 
 - Mehr als ein Auslöser in einer Routine: Erstelle zwei Routinen.
-- Wettervorhersagen und Feiertage als Auslöser oder Bedingungen.
+- Wettervorhersagen und Feiertage als Auslöser oder Bedingungen. Eine Routine
+  kann die Vorhersage vorlesen (siehe 12).
 - Super Scenes oder ältere, mit ha-rules erstellte Regeln ändern. Eine Routine
   kann eine Super Scene über ihren Sprachbefehl starten.
 - E-Mails oder Nachrichten an Smartphones senden.

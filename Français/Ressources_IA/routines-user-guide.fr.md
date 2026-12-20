@@ -14,6 +14,9 @@ ensuite sur le Maestro lui-même, jour et nuit, que le chat soit ouvert ou non.
 Pour s'exécuter, une routine n'a pas besoin d'AI Boost.
 
 Cette première version du guide couvre le chat Aragon de votre Maestro avec AI Boost. Les routines nécessitent aragon-ai 2.3.6 ou plus récent ; les dates et les attentes entre deux actions nécessitent 2.3.14 ou plus récent.
+Les déclencheurs sur un appel à l'aide, sur la réponse à une question et sur un événement sonore nécessitent
+aragon-ai 2.3.15 et la Voice Application du 19/12/2026 ou plus récente. Les questions et les phrases pour l'IA
+nécessitent aragon-ai 2.3.16 et la Voice Application du 20/12/2026 ou plus récente.
 
 ## Ce dont vous avez besoin
 
@@ -67,10 +70,10 @@ Chaque routine a :
 
 | Partie | Ce que c'est | Exemples |
 | --- | --- | --- |
-| **Un déclencheur** | Ce qui la lance | une heure (chaque semaine ou aux dates que vous indiquez), le lever ou le coucher du soleil, un appareil qui change, une valeur qui franchit un seuil, une phrase prononcée |
+| **Un déclencheur** | Ce qui la lance | une heure (chaque semaine ou aux dates que vous indiquez), le lever ou le coucher du soleil, un appareil qui change, une valeur qui franchit un seuil, une phrase prononcée, la réponse à un appel à l'aide, la réponse à une question, un événement sonore |
 | **Conditions** (facultatif) | Ce qui doit aussi être vrai au lancement | seulement entre 22h et 6h ; seulement si le volet est ouvert |
 | **Options** (facultatif) | Comment elle s'exécute | attendre d'abord 10 minutes ; au plus une fois par jour ; au moins une heure entre deux exécutions |
-| **Actions** (une ou plusieurs) | Ce qu'elle fait | une commande du Maestro, un message parlé, une valeur KNX, une attente entre deux actions |
+| **Actions** (une ou plusieurs) | Ce qu'elle fait | une commande du Maestro, un message parlé, une question oui/non, une phrase pour l'IA (la météo, une recherche), une valeur KNX, une attente entre deux actions |
 
 ## Exemples par cas d'usage
 
@@ -201,7 +204,13 @@ n'agisse.
 - **Toutes les pièces sauf certaines** : « Ferme les volets dans toutes les
   pièces sauf la chambre. »
 - **Dire un message** : sur un satellite, sur le satellite qui a entendu une
-  phrase prononcée, ou sur tous les satellites.
+  phrase prononcée ou posé la question de l'appel à l'aide, ou sur tous les
+  satellites.
+- **Poser une question oui/non** sur un satellite, avec ce qu'il faut dire
+  après oui, non ou sans réponse (voir 11).
+- **Dire une phrase au Maestro** comme si elle était dite sur un satellite,
+  avec la réponse dite là : la météo, une recherche, les actualités (voir 12 ;
+  AI Boost).
 - **Écrire une valeur KNX** sur un appareil, par appareil et commande. Écrire
   directement sur une adresse de groupe n'est possible que dans ce chat, pour
   les installateurs.
@@ -211,6 +220,177 @@ n'agisse.
   continue ensuite. Le chat lui-même ne peut pas attendre : pour « allume la
   lumière, attends 5 secondes, éteins-la », il allume la lumière et propose une
   routine pour la suite.
+
+### 10. Après un appel à l'aide
+
+Un appel à l'aide commence quand quelqu'un dit « aide » à un satellite : le
+Maestro demande « Dois-je appeler à l'aide maintenant ? ». Une routine peut se
+lancer sur la réponse :
+
+- « Quand on répond non à un appel à l'aide, attends 10 minutes et dis
+  "J'espère que tout va toujours bien. Si vous avez besoin de quelque chose,
+  appelez simplement à l'aide" sur le satellite qui a posé la question. »
+- « Quand on répond oui à un appel à l'aide, allume toutes les lumières. »
+- « Quand un appel à l'aide reste sans réponse, allume la lumière du
+  couloir. »
+- « Quand l'aide est appelée, ouvre les volets de la chambre. »
+
+« Le satellite qui a posé la question » est celui où l'appel à l'aide a
+commencé. Une routine se lance sur l'appel à l'aide, elle ne le remplace pas :
+l'appel à l'aide lui-même fonctionne comme avant.
+
+### 11. Poser une question
+
+Une routine peut poser une question oui/non sur un satellite et dire quelque
+chose après la réponse :
+
+- « Chaque soir à 20h, demande dans la cuisine "As-tu pris ton médicament ?".
+  Si oui, dis "Bien.", si non, dis "Prends-le maintenant, s'il te plaît.", si
+  personne ne répond, dis "N'oublie pas ton médicament." »
+- « Chaque jour de semaine à 7h30, demande dans le couloir "As-tu tes clés ?".
+  Si non, dis "Elles sont sur l'étagère." »
+
+Tout cela forme une seule routine. Sans texte pour une réponse, rien n'est dit
+après cette réponse. La personne répond par oui ou par non ; avec AI Boost
+aussi dans la langue parlée à la maison, et une réponse plus longue comme
+« Oui, je l'ai pris » compte aussi. Si personne ne répond dans les 10 secondes
+environ, la question est considérée comme sans réponse.
+
+Pour faire autre chose que parler après une réponse, par exemple allumer une
+lumière, le chat crée une seconde routine qui se lance sur cette réponse :
+
+- « Si la réponse à la question du médicament est non, allume la lumière de la
+  cuisine. »
+
+La question est dite avec la voix de la langue parlée à la maison (sinon avec
+la voix propre du Maestro) : écrivez-la donc dans cette langue. L'aperçu vous
+avertit si ce n'est pas le cas.
+
+### 12. La météo, une recherche ou les actualités
+
+Une routine peut dire une phrase au Maestro comme si vous l'aviez dite sur un
+satellite. La réponse y est dite :
+
+- « Quand je dis "Bonjour", allume la lumière de la cuisine, dis "Bonjour",
+  puis lis la météo du jour. »
+- « Chaque jour à 7h, donne-moi la météo du jour sur le satellite de la
+  chambre. »
+- « Chaque dimanche à 10h, demande au Maestro les dernières actualités, sur le
+  satellite de la cuisine. »
+
+Avec AI Boost, cela marche pour tout ce que vous pouvez demander à la voix :
+la météo, une recherche, les actualités, un calcul ou une commande dans la
+langue parlée à la maison. Sans AI Boost, seules les commandes propres du
+Maestro marchent ; l'aperçu vous le signale.
+
+### 13. Sur un événement sonore
+
+Avec la détection des sons (Sound Event Detection) activée, une routine peut se
+lancer quand le Maestro entend une alarme (détecteur de fumée, sirène), un son
+humain, un son domestique ou un animal :
+
+- « Quand un son d'alarme est entendu, dis "Une alarme sonne" sur tous les
+  satellites. »
+- « Quand un chien aboie un moment, allume la lumière du jardin. »
+
+Les événements sonores valent pour toute la maison : pour un son, une routine
+ne peut pas répondre « sur le satellite qui l'a entendu ».
+
+## Exemples à essayer
+
+Des demandes prêtes à copier dans le chat. Utilisez vos propres noms de pièces,
+d'appareils et de satellites. Chaque exemple indique ce qu'il lui faut, s'il
+faut plus qu'un Maestro habituel.
+
+### Matin et soir
+
+- « Chaque jour de semaine à 6h30, ouvre les volets de la chambre et dis
+  "Bonjour, il est l'heure de se lever" sur le satellite de la chambre. »
+- « Le samedi et le dimanche à 9h, ouvre tous les volets. »
+- « Chaque jour au coucher du soleil, ferme les volets partout sauf dans le
+  bureau. »
+- « Chaque jour à 23h30, éteins les lumières partout. »
+- « Quand je dis "Bonjour", ouvre les volets de la chambre, allume la lumière
+  de la cuisine et lis la météo du jour. » (AI Boost)
+- « Quand je dis "Bonne nuit", éteins toutes les lumières, ferme tous les
+  volets et dis "Dors bien" sur le satellite qui l'a entendu. »
+
+### Une seule fois ou à quelques dates
+
+- « Dans 20 minutes, éteins la lumière de la chambre des enfants. »
+- « Demain à 6h, dis "Pense au vol de 9h" sur le satellite de la chambre. »
+- « Les 24, 25 et 26 décembre à 16h, allume les lumières du jardin, et à 23h
+  éteins-les. » (deux routines avec les mêmes dates)
+- « Chaque jour du 1er au 7 janvier à 8h, règle le chauffage de la chambre
+  d'amis à 21 degrés. » (commande du chauffage)
+
+### Lumières, volets et climat
+
+- « Quand la lumière Sofa est allumée à l'interrupteur après 22h, baisse-la à
+  30 pour cent. »
+- « Quand la lumière du couloir est allumée, éteins-la de nouveau après 5
+  minutes. »
+- « Quand la température du salon dépasse 26 degrés, ferme les volets du
+  salon. » (capteur de température)
+- « Quand le vent dépasse 10 m/s, remonte le store, au plus une fois par
+  heure. » (station météo)
+- « Quand la luminosité extérieure passe sous 30 lux, allume la lumière du
+  jardin. » (capteur de luminosité)
+
+### Portes, fenêtres et présence
+
+- « Quand la porte d'entrée s'ouvre entre 22h et 6h, allume la lumière du
+  couloir et dis "La porte d'entrée est ouverte" dans la chambre. » (contact
+  de porte)
+- « Quand le détecteur de présence du couloir voit quelqu'un entre 18h et 6h,
+  allume la lumière du couloir et éteins-la de nouveau 3 minutes plus tard. »
+  (détecteur de présence)
+- « À 22h, si la fenêtre de la salle de bain est encore ouverte, dis "La
+  fenêtre de la salle de bain est ouverte" dans le salon. » (contact de
+  fenêtre)
+
+### Appel à l'aide et soins
+
+- « Quand on répond non à un appel à l'aide, attends 10 minutes et dis
+  "J'espère que tout va toujours bien" sur le satellite qui a posé la
+  question. »
+- « Quand on répond oui à un appel à l'aide, allume les lumières de toute la
+  maison. »
+- « Chaque soir à 20h, demande dans le salon "As-tu pris ton médicament ?". Si
+  oui, dis "Bien.", si non, dis "Prends-le maintenant, s'il te plaît.", si
+  personne ne répond, dis "N'oublie pas ton médicament." »
+- « Chaque jour à 15h, demande dans la cuisine "As-tu bu quelque chose ?". Si
+  non, dis "Bois un verre d'eau, s'il te plaît." »
+- « Si personne ne répond à la question du médicament, dis "Pense à ton
+  médicament du soir" sur tous les satellites. »
+
+### Questions pour l'IA (AI Boost)
+
+- « Chaque jour à 7h, lis la météo du jour sur le satellite de la cuisine. »
+- « Quand je dis "Quoi de neuf", donne-moi les dernières actualités sur le
+  satellite qui l'a entendu. »
+- « Chaque vendredi à 17h, demande au Maestro le temps qu'il fera ce week-end,
+  sur le satellite du salon. »
+
+### Sons (détection des sons)
+
+- « Quand un son d'alarme est entendu, allume toutes les lumières et dis "Une
+  alarme sonne" sur tous les satellites. »
+- « Quand un chien aboie un moment entre 23h et 6h, allume la lumière du
+  jardin. »
+
+### Attentes et délais
+
+- « Quand on sonne à la porte, dis "Quelqu'un est à la porte" sur tous les
+  satellites, au plus une fois toutes les 5 minutes. » (sonnette sur le KNX)
+- « Quand la lumière de la salle de bain s'allume, allume la ventilation 2
+  minutes plus tard, mais pas si la lumière a été éteinte entre-temps. »
+- « Allume la lumière de la terrasse, attends 10 minutes, puis éteins-la. »
+
+### Pour les installateurs (adresses de groupe)
+
+- « Quand l'adresse de groupe 1/5/4 reçoit 1, allume la lumière du bureau. »
+- « Quand 3/1/10 dépasse 800, ferme tous les volets. »
 
 ## Gérer vos routines
 
@@ -233,7 +413,14 @@ routine.
 
 - **D'autres automatisations sur les mêmes appareils** : par exemple une
   Super Scene qui commande aussi ces lumières. Les deux continuent de
-  fonctionner ; l'avertissement vous signale qu'elles peuvent se croiser.
+  fonctionner ; l'avertissement vous signale qu'elles peuvent se croiser. Une
+  Super Scene réglée sur « Never » n'est pas comptée.
+- **Une routine qui ne fait que parler après une réponse** : mettez le texte
+  dans la question elle-même (une seule routine).
+- **Une phrase pour l'IA alors qu'AI Boost est désactivé** : seules les
+  commandes propres du Maestro marcheraient.
+- **Une question qui n'est pas dans la langue parlée à la maison** : elle est
+  lue avec la voix de cette langue ; écrivez-la dans cette langue.
 - **Pas de voix pour la langue d'un texte parlé** : voir « Votre langue »
   ci-dessus.
 - **« Tous les satellites »** : la routine parle sur les satellites connus au
@@ -264,6 +451,7 @@ routine.
 
 - Plusieurs déclencheurs dans une même routine : créez deux routines.
 - Les prévisions météo et les jours fériés comme déclencheurs ou conditions.
+  Une routine peut lire la météo à voix haute (voir 12).
 - Modifier les Super Scenes ou les anciennes règles créées avec ha-rules. Une
   routine peut lancer une Super Scene par sa commande vocale.
 - Envoyer des e-mails ou des messages vers des téléphones.

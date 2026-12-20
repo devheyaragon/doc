@@ -13,6 +13,9 @@ itself, day and night, whether the chat is open or not. Running a routine does n
 
 This first version of the guide covers the Aragon chat on your Maestro with
 AI Boost. Routines need aragon-ai 2.3.6 or later; dates and waits between actions need 2.3.14 or later.
+Help call, question-answer and sound event triggers need aragon-ai 2.3.15 and the Voice Application of
+2026-12-19 or later. Questions and sentences for the AI need aragon-ai 2.3.16 and the Voice Application
+of 2026-12-20 or later.
 
 ## What you need
 
@@ -62,10 +65,10 @@ Each routine has:
 
 | Part | What it is | Examples |
 | --- | --- | --- |
-| **One trigger** | What starts it | a time (every week, or on dates you name), sunrise or sunset, a device changing, a value crossing a level, a spoken phrase |
+| **One trigger** | What starts it | a time (every week, or on dates you name), sunrise or sunset, a device changing, a value crossing a level, a spoken phrase, the answer to a help call, the answer to a question, a sound event |
 | **Conditions** (optional) | What must also be true when it starts | only between 22:00 and 06:00; only if the shutter is open |
 | **Options** (optional) | How it runs | wait 10 minutes first; at most once a day; at least an hour between runs |
-| **Actions** (one or more) | What it does | a Maestro command, a spoken message, a KNX value, a wait between actions |
+| **Actions** (one or more) | What it does | a Maestro command, a spoken message, a yes/no question, a sentence for the AI (the weather, a look-up), a KNX value, a wait between actions |
 
 ## Examples by use case
 
@@ -188,7 +191,11 @@ After a delay, the conditions are checked again before the routine acts.
 - **All rooms except some**: "Close the shutters in every room except the
   bedroom."
 - **Speak a message**: on one satellite, on the satellite that heard a spoken
-  phrase, or on all satellites.
+  phrase or asked the help call question, or on all satellites.
+- **Ask a yes or no question** on a satellite, with what to say after yes, no or
+  no answer (see 11).
+- **Say a sentence to the Maestro** as if it were spoken on a satellite, with
+  the answer spoken there: the weather, a look-up, the news (see 12; AI Boost).
 - **Write a KNX value** to a device, by device and command. Writing to a
   group address directly is possible in this chat only, for installers.
 - **Wait between actions**: "turn on the light in the hallway, wait 5 minutes,
@@ -196,6 +203,168 @@ After a delay, the conditions are checked again before the routine acts.
   Maestro restarts during a wait, the routine goes on afterwards. The chat
   itself cannot wait: for "turn on the light, wait 5 seconds, turn it off" it
   turns the light on and offers a routine for the rest.
+
+### 10. After a help call
+
+A help call starts when someone says "help" to a satellite: the Maestro asks
+"Should I call for help now?". A routine can start on the answer:
+
+- "When a help call is answered No, wait 10 minutes and say 'I hope all is
+  still well. If you need anything, just call for help' on the satellite that
+  asked."
+- "When a help call is answered Yes, turn on all the lights."
+- "When a help call gets no answer, turn on the light in the hallway."
+- "When help is being called, open the shutters in the bedroom."
+
+"The satellite that asked" is the satellite where the help call was started.
+A routine starts on the help call; it does not replace it: the help call
+itself works as before.
+
+### 11. Asking a question
+
+A routine can ask a yes or no question on a satellite and say something after
+the answer:
+
+- "Every evening at 20:00, ask in the kitchen 'Have you taken your medicine?'.
+  If yes, say 'Good.', if no, say 'Please take it now.', if nobody answers,
+  say 'Don't forget your medicine.'"
+- "Every workday at 7:30, ask in the hallway 'Have you got your keys?'. If no,
+  say 'They are on the shelf.'"
+
+All of this is one routine. Without a text for an answer, nothing is said after
+that answer. The person answers with yes or no; with AI Boost also in the
+language spoken at home, and a longer reply such as "Yes, I have" counts too.
+If nobody answers within about 10 seconds, the question counts as not
+answered.
+
+To do something other than speak after an answer, such as switching a light,
+the chat makes a second routine that starts on that answer:
+
+- "If the answer to the medicine question is No, turn on the light in the
+  kitchen."
+
+The question is spoken with the voice of the language spoken at home (else the
+Maestro's own voice), so write it in that language; the preview warns if it is
+not.
+
+### 12. The weather, a look-up or the news
+
+A routine can say a sentence to the Maestro as if you had said it on a
+satellite. The answer is spoken there:
+
+- "When I say 'Good morning', turn on the lights in the kitchen, say 'Good
+  morning' and then read today's weather forecast."
+- "Every day at 7:00, tell me the weather forecast for today on the bedroom
+  satellite."
+- "Every Sunday at 10:00, ask the Maestro for the latest news on the kitchen
+  satellite."
+
+This works with AI Boost for everything you can ask by voice: the weather, a
+look-up, the news, a calculation, or a command in the language spoken at home.
+Without AI Boost only the Maestro's own commands work; the preview says so.
+
+### 13. On a sound event
+
+With Sound Event Detection turned on, a routine can start when the Maestro
+hears an alert (a smoke alarm, a siren), a human sound, a household sound or an
+animal:
+
+- "When an alert sound is heard, say 'An alarm is sounding' on all satellites."
+- "When a dog barks for a while, turn on the light in the garden."
+
+Sound events are for the whole house: a routine cannot answer "on the
+satellite that heard it" for a sound.
+
+## Examples to try
+
+Ready-to-say requests to copy into the chat. Use your own room, device and
+satellite names. Each example says what it needs, if more than a usual Maestro.
+
+### Morning and evening
+
+- "Every workday at 6:30, open the shutters in the bedroom and say 'Good
+  morning, time to get up' on the bedroom satellite."
+- "On Saturday and Sunday at 9:00, open all the shutters."
+- "Every day at sunset, close the shutters everywhere except in the office."
+- "Every day at 23:30, turn off the lights everywhere."
+- "When I say 'Good morning', open the shutters in the bedroom, turn on the
+  light in the kitchen and read today's weather forecast." (AI Boost)
+- "When I say 'Good night', turn off all the lights, close all the shutters and
+  say 'Sleep well' on the satellite that heard it."
+
+### Just once or on a few dates
+
+- "In 20 minutes, turn off the light in the children's room."
+- "Tomorrow at 6:00, say 'Remember the flight at 9' on the bedroom satellite."
+- "On 24, 25 and 26 December at 16:00, turn on the garden lights, and at
+  23:00 turn them off." (two routines with the same dates)
+- "Every day from 1 to 7 January at 8:00, set the heating in the guest room to
+  21 degrees." (heating control)
+
+### Lights, shutters and climate
+
+- "When the Sofa light is turned on at the wall after 22:00, dim it to 30
+  percent."
+- "When the light in the hallway is turned on, turn it off again after 5
+  minutes."
+- "When the living room temperature goes above 26 degrees, close the shutters
+  in the living room." (temperature sensor)
+- "When the wind goes above 10 m/s, raise the awning, at most once every hour."
+  (weather station)
+- "When the outdoor brightness drops below 30 lux, turn on the garden light."
+  (brightness sensor)
+
+### Doors, windows and presence
+
+- "When the front door opens between 22:00 and 6:00, turn on the light in the
+  hallway and say 'The front door is open' in the bedroom." (door contact)
+- "When the presence sensor in the hallway sees someone between 18:00 and 6:00, turn on
+  the light in the hallway, and turn it off again 3 minutes later."
+  (presence sensor)
+- "At 22:00, if the window in the bathroom is still open, say 'The bathroom
+  window is open' in the living room." (window contact)
+
+### Help call and care
+
+- "When a help call is answered No, wait 10 minutes and say 'I hope all is
+  still well' on the satellite that asked."
+- "When a help call is answered Yes, turn on the lights in the whole house."
+- "Every evening at 20:00, ask in the living room 'Have you taken your
+  medicine?'. If yes, say 'Good.', if no, say 'Please take it now.', if nobody
+  answers, say 'Don't forget your medicine.'"
+- "Every day at 15:00, ask in the kitchen 'Have you had something to drink?'.
+  If no, say 'Please have a glass of water.'"
+- "If nobody answers the medicine question, say 'Remember your evening
+  medicine' on all satellites."
+
+### Questions for the AI (AI Boost)
+
+- "Every day at 7:00, read the weather forecast for today on the kitchen
+  satellite."
+- "When I say 'What's new', tell me the latest news on the satellite that heard
+  it."
+- "Every Friday at 17:00, ask the Maestro what the weather will be like at the
+  weekend, on the living room satellite."
+
+### Sounds (Sound Event Detection)
+
+- "When an alert sound is heard, turn on all the lights and say 'An alarm is
+  sounding' on all satellites."
+- "When a dog barks for a while between 23:00 and 6:00, turn on the light in
+  the garden."
+
+### Waits and delays
+
+- "When the doorbell is pressed, say 'Someone is at the door' on all
+  satellites, at most once every 5 minutes." (doorbell on KNX)
+- "When the bathroom light goes on, turn on the fan 2 minutes later, but not if
+  the light has been turned off again by then."
+- "Turn on the light on the terrace, wait 10 minutes, then turn it off."
+
+### For installers (group addresses)
+
+- "When group address 1/5/4 receives 1, turn on the light in the office."
+- "When 3/1/10 goes above 800, close all the shutters."
 
 ## Managing your routines
 
@@ -216,7 +385,13 @@ A change goes through the same preview and "yes" as a new routine.
 
 - **Other automations on the same devices**: for example a Super Scene that
   also switches these lights. Both keep running; the warning tells you they may
-  meet.
+  meet. A Super Scene set to "Never" is not counted.
+- **A routine that only speaks after an answer**: put the text in the question
+  itself (one routine).
+- **A sentence for the AI while AI Boost is off**: only the Maestro's own
+  commands would work.
+- **A question not in the language spoken at home**: it is read with that
+  language's voice; write it in that language.
 - **No voice for the language of a spoken text**: see "Your language" above.
 - **"Every satellite"**: the routine speaks on the satellites known when it is
   saved; a satellite added later is not included until you change the routine.
@@ -239,7 +414,8 @@ A change goes through the same preview and "yes" as a new routine.
 ## Not possible yet
 
 - More than one trigger in one routine: make two routines.
-- Weather forecasts and public holidays as triggers or conditions.
+- Weather forecasts and public holidays as triggers or conditions. A routine
+  can read the forecast aloud (see 12).
 - Changing Super Scenes or older rules made with ha-rules. A routine can start a
   Super Scene by its voice command.
 - Sending e-mails or messages to phones.
