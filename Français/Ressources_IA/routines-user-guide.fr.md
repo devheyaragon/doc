@@ -18,6 +18,43 @@ Les déclencheurs sur un appel à l'aide, sur la réponse à une question et sur
 aragon-ai 2.3.15 et la Voice Application du 19/12/2026 ou plus récente. Les questions et les phrases pour l'IA
 nécessitent aragon-ai 2.3.16 et la Voice Application du 20/12/2026 ou plus récente.
 
+## Sommaire
+
+- [Ce dont vous avez besoin](#ce-dont-vous-avez-besoin)
+- [Créer une routine](#créer-une-routine)
+  - [Comment commencer](#comment-commencer)
+  - [Votre langue](#votre-langue)
+- [De quoi se compose une routine](#de-quoi-se-compose-une-routine)
+- [Exemples par cas d'usage](#exemples-par-cas-dusage)
+  - [À une heure de la journée](#à-une-heure-de-la-journée)
+  - [Au lever ou au coucher du soleil, à l'aube, à midi ou au crépuscule](#au-lever-ou-au-coucher-du-soleil-à-laube-à-midi-ou-au-crépuscule)
+  - [Quand un appareil change](#quand-un-appareil-change)
+  - [Quand une valeur franchit un seuil](#quand-une-valeur-franchit-un-seuil)
+  - [Quand une adresse de groupe KNX reçoit une valeur (pour les installateurs)](#quand-une-adresse-de-groupe-knx-reçoit-une-valeur-pour-les-installateurs)
+  - [Sur une phrase prononcée de votre choix](#sur-une-phrase-prononcée-de-votre-choix)
+  - [Seulement si une condition est remplie](#seulement-si-une-condition-est-remplie)
+  - [Avec un délai, une fois par jour, ou pas trop souvent](#avec-un-délai-une-fois-par-jour-ou-pas-trop-souvent)
+  - [Après un appel à l'aide](#après-un-appel-à-laide)
+  - [Poser une question](#poser-une-question)
+  - [La météo, une recherche ou les actualités](#la-météo-une-recherche-ou-les-actualités)
+  - [Sur un événement sonore](#sur-un-événement-sonore)
+  - [Ce qu'une routine peut faire](#ce-quune-routine-peut-faire)
+- [Exemples à essayer](#exemples-à-essayer)
+  - [Matin et soir](#matin-et-soir)
+  - [Une seule fois ou à quelques dates](#une-seule-fois-ou-à-quelques-dates)
+  - [Lumières, volets et climat](#lumières-volets-et-climat)
+  - [Portes, fenêtres et présence](#portes-fenêtres-et-présence)
+  - [Appel à l'aide et soins](#appel-à-laide-et-soins)
+  - [Questions pour l'IA (AI Boost)](#questions-pour-lia-ai-boost)
+  - [Sons (détection des sons)](#sons-détection-des-sons)
+  - [Attentes et délais](#attentes-et-délais)
+  - [Pour les installateurs (adresses de groupe)](#pour-les-installateurs-adresses-de-groupe)
+- [Gérer vos routines](#gérer-vos-routines)
+- [Avertissements dans l'aperçu](#avertissements-dans-laperçu)
+- [Sécurité intégrée](#sécurité-intégrée)
+- [Pas encore possible](#pas-encore-possible)
+- [Bon à savoir](#bon-à-savoir)
+
 ## Ce dont vous avez besoin
 
 - **AI Boost configuré et activé** sur votre Maestro. Si ce n'est pas
@@ -46,8 +83,24 @@ nécessitent aragon-ai 2.3.16 et la Voice Application du 20/12/2026 ou plus réc
    (« oui », « yes », « ja », « sí »...). Ce n'est qu'alors que la routine est
    enregistrée, et elle est active immédiatement.
 
-Le chat n'enregistre jamais une routine dans la même réponse que son aperçu :
-vous voyez toujours l'aperçu d'abord.
+Le chat vous montre l'aperçu avant d'enregistrer une routine. Il ne
+l'enregistre tout de suite que si votre demande le dit déjà, par exemple
+« ... et enregistre-la directement ».
+
+### Comment commencer
+
+Une demande qui dit quand quelque chose doit se passer (« chaque jour à 7h »,
+« quand je dis ... », « dans 10 minutes ») devient une routine sans rien de
+plus. Une demande que le chat peut exécuter tout de suite est exécutée tout de
+suite : « Allume la lumière de la cuisine et dis bonjour » allume la lumière
+maintenant. Pour être sûr d'obtenir une routine, commencez par « Crée une
+routine : » ou « Crée une routine qui ... » :
+
+- « Crée une routine : quand je dis "bonjour", allume la lumière de la cuisine
+  et dis "bonjour". »
+- « Crée une routine qui éteint les lumières partout chaque jour à 23h. »
+- Dans d'autres langues aussi : « Skapa en rutin: ... », « Crea una rutina:
+  ... », « Maak een routine: ... ».
 
 ### Votre langue
 
@@ -63,6 +116,15 @@ maison (réglée dans la section AI Boost). S'il n'y a pas de voix pour la langu
 texte, l'aperçu vous en avertit, et le texte serait lu avec la voix anglaise.
 Vous pouvez alors écrire le texte dans une langue qui a une voix, ou choisir
 cette langue comme langue parlée à la maison.
+
+Toutes ces demandes créent une routine, chacune dans sa langue :
+
+- « Skapa en rutin: varje vardag kl. 6:45, tänd lampan i köket. » (suédois)
+- « Todos los días a las 7:00, abre las persianas del dormitorio. » (espagnol)
+- « Make a routine: when I say 'good night', turn off all the lights. »
+  (anglais)
+- « Quando la porta d'ingresso si apre dopo le 22:00, accendi la luce nel
+  corridoio. » (italien)
 
 ## De quoi se compose une routine
 
@@ -80,7 +142,7 @@ Chaque routine a :
 Les exemples utilisent des pièces et appareils comme « Salon » ou « Sofa ».
 Utilisez vos propres noms.
 
-### 1. À une heure de la journée
+### À une heure de la journée
 
 - « Chaque jour à 7h, ouvre les volets de la chambre. »
 - « Chaque jour de semaine à 6h45, allume la lumière de la cuisine. »
@@ -102,7 +164,7 @@ Après sa dernière date, la routine est terminée : elle est mise en pause et
 affichée comme terminée dans la liste. Donnez-lui de nouvelles dates pour la
 réutiliser, ou supprimez-la.
 
-### 2. Au lever ou au coucher du soleil, à l'aube, à midi ou au crépuscule
+### Au lever ou au coucher du soleil, à l'aube, à midi ou au crépuscule
 
 - « Chaque jour au coucher du soleil, ferme les volets du salon. »
 - « 30 minutes après le lever du soleil, dis "Bonjour, il est l'heure de se
@@ -115,7 +177,7 @@ Les heures du soleil sont calculées chaque jour pour le lieu enregistré sur
 votre Maestro. « Pas avant » et « pas après » gardent une routine solaire dans
 les heures que vous voulez, par exemple en été et en hiver.
 
-### 3. Quand un appareil change
+### Quand un appareil change
 
 - « Quand la lumière Sofa du salon est allumée, dis "Lumière allumée" sur le
   satellite du salon. »
@@ -128,7 +190,7 @@ qu'au bouton-poussoir ou à l'interrupteur, pas aux commandes vocales, aux
 applications ou aux autres automatisations. Sans cette précision, la routine
 réagit à chaque changement.
 
-### 4. Quand une valeur franchit un seuil
+### Quand une valeur franchit un seuil
 
 Pour les capteurs et les variateurs : température, luminosité, vent, niveau
 d'un variateur.
@@ -145,7 +207,7 @@ niveau auquel elle se réarme, par exemple « et seulement de nouveau après
 être redescendue sous 24 degrés »). « Pendant 5 minutes » signifie que la
 valeur doit d'abord rester au-delà du seuil aussi longtemps.
 
-### 5. Quand une adresse de groupe KNX reçoit une valeur (pour les installateurs)
+### Quand une adresse de groupe KNX reçoit une valeur (pour les installateurs)
 
 - « Quand l'adresse de groupe 1/5/4 reçoit 1, allume la lumière du bureau. »
 - « Quand 3/1/10 dépasse 800, ferme tous les volets. »
@@ -158,7 +220,7 @@ d'adresse. Le chat demande l'adresse de groupe et son type de point de données
 (DPT) ; l'installateur les trouve dans le projet ETS. Une adresse marche/arrêt
 nécessite aragon-ai 2.3.8 ou plus récent.
 
-### 6. Sur une phrase prononcée de votre choix
+### Sur une phrase prononcée de votre choix
 
 - « Quand je dis "soirée cinéma", ferme les volets du salon et règle la
   lumière Sofa à 20 pour cent. »
@@ -170,7 +232,7 @@ aussi une commande ordinaire du Maestro, le Maestro exécute la commande et la
 routine s'exécute en plus. Une réponse parlée peut aller au satellite qui a
 entendu la phrase.
 
-### 7. Seulement si une condition est remplie
+### Seulement si une condition est remplie
 
 - « Quand la porte d'entrée s'ouvre entre 22h et 6h, allume la lumière du
   couloir. »
@@ -179,7 +241,7 @@ entendu la phrase.
 
 Toutes les conditions doivent être remplies au moment du déclenchement.
 
-### 8. Avec un délai, une fois par jour, ou pas trop souvent
+### Avec un délai, une fois par jour, ou pas trop souvent
 
 - « Si la lumière Sofa est allumée entre 22h et 6h, éteins-la de nouveau après
   10 minutes. »
@@ -193,35 +255,7 @@ Toutes les conditions doivent être remplies au moment du déclenchement.
 Après un délai, les conditions sont vérifiées de nouveau avant que la routine
 n'agisse.
 
-### 9. Ce qu'une routine peut faire
-
-- **Toute commande du Maestro** : lumières, variateurs, volets, scènes,
-  chauffage, musique, comme vous le diriez au Maestro. « Éteins les lumières
-  partout », « Règle le chauffage du bureau à 21 degrés », « Lance la scène
-  Soirée ».
-- **Plusieurs actions dans l'ordre** : « ferme les volets, puis baisse la
-  lumière à 30 pour cent ».
-- **Toutes les pièces sauf certaines** : « Ferme les volets dans toutes les
-  pièces sauf la chambre. »
-- **Dire un message** : sur un satellite, sur le satellite qui a entendu une
-  phrase prononcée ou posé la question de l'appel à l'aide, ou sur tous les
-  satellites.
-- **Poser une question oui/non** sur un satellite, avec ce qu'il faut dire
-  après oui, non ou sans réponse (voir 11).
-- **Dire une phrase au Maestro** comme si elle était dite sur un satellite,
-  avec la réponse dite là : la météo, une recherche, les actualités (voir 12 ;
-  AI Boost).
-- **Écrire une valeur KNX** sur un appareil, par appareil et commande. Écrire
-  directement sur une adresse de groupe n'est possible que dans ce chat, pour
-  les installateurs.
-- **Attendre entre deux actions** : « allume la lumière du couloir, attends
-  5 minutes, éteins-la ». Toutes les attentes d'une routine durent au plus une
-  heure au total. Si le Maestro redémarre pendant une attente, la routine
-  continue ensuite. Le chat lui-même ne peut pas attendre : pour « allume la
-  lumière, attends 5 secondes, éteins-la », il allume la lumière et propose une
-  routine pour la suite.
-
-### 10. Après un appel à l'aide
+### Après un appel à l'aide
 
 Un appel à l'aide commence quand quelqu'un dit « aide » à un satellite : le
 Maestro demande « Dois-je appeler à l'aide maintenant ? ». Une routine peut se
@@ -239,7 +273,7 @@ lancer sur la réponse :
 commencé. Une routine se lance sur l'appel à l'aide, elle ne le remplace pas :
 l'appel à l'aide lui-même fonctionne comme avant.
 
-### 11. Poser une question
+### Poser une question
 
 Une routine peut poser une question oui/non sur un satellite et dire quelque
 chose après la réponse :
@@ -266,7 +300,7 @@ La question est dite avec la voix de la langue parlée à la maison (sinon avec
 la voix propre du Maestro) : écrivez-la donc dans cette langue. L'aperçu vous
 avertit si ce n'est pas le cas.
 
-### 12. La météo, une recherche ou les actualités
+### La météo, une recherche ou les actualités
 
 Une routine peut dire une phrase au Maestro comme si vous l'aviez dite sur un
 satellite. La réponse y est dite :
@@ -283,7 +317,7 @@ la météo, une recherche, les actualités, un calcul ou une commande dans la
 langue parlée à la maison. Sans AI Boost, seules les commandes propres du
 Maestro marchent ; l'aperçu vous le signale.
 
-### 13. Sur un événement sonore
+### Sur un événement sonore
 
 Avec la détection des sons (Sound Event Detection) activée, une routine peut se
 lancer quand le Maestro entend une alarme (détecteur de fumée, sirène), un son
@@ -295,6 +329,34 @@ humain, un son domestique ou un animal :
 
 Les événements sonores valent pour toute la maison : pour un son, une routine
 ne peut pas répondre « sur le satellite qui l'a entendu ».
+
+### Ce qu'une routine peut faire
+
+- **Toute commande du Maestro** : lumières, variateurs, volets, scènes,
+  chauffage, musique, comme vous le diriez au Maestro. « Éteins les lumières
+  partout », « Règle le chauffage du bureau à 21 degrés », « Lance la scène
+  Soirée ».
+- **Plusieurs actions dans l'ordre** : « ferme les volets, puis baisse la
+  lumière à 30 pour cent ».
+- **Toutes les pièces sauf certaines** : « Ferme les volets dans toutes les
+  pièces sauf la chambre. »
+- **Dire un message** : sur un satellite, sur le satellite qui a entendu une
+  phrase prononcée ou posé la question de l'appel à l'aide, ou sur tous les
+  satellites.
+- **Poser une question oui/non** sur un satellite, avec ce qu'il faut dire
+  après oui, non ou sans réponse (voir [Poser une question](#poser-une-question)).
+- **Dire une phrase au Maestro** comme si elle était dite sur un satellite,
+  avec la réponse dite là : la météo, une recherche, les actualités (voir [La météo, une recherche ou les actualités](#la-météo-une-recherche-ou-les-actualités) ;
+  AI Boost).
+- **Écrire une valeur KNX** sur un appareil, par appareil et commande. Écrire
+  directement sur une adresse de groupe n'est possible que dans ce chat, pour
+  les installateurs.
+- **Attendre entre deux actions** : « allume la lumière du couloir, attends
+  5 minutes, éteins-la ». Toutes les attentes d'une routine durent au plus une
+  heure au total. Si le Maestro redémarre pendant une attente, la routine
+  continue ensuite. Le chat lui-même ne peut pas attendre : pour « allume la
+  lumière, attends 5 secondes, éteins-la », il allume la lumière et propose une
+  routine pour la suite.
 
 ## Exemples à essayer
 
@@ -312,8 +374,10 @@ faut plus qu'un Maestro habituel.
 - « Chaque jour à 23h30, éteins les lumières partout. »
 - « Quand je dis "Bonjour", ouvre les volets de la chambre, allume la lumière
   de la cuisine et lis la météo du jour. » (AI Boost)
-- « Quand je dis "Bonne nuit", éteins toutes les lumières, ferme tous les
-  volets et dis "Dors bien" sur le satellite qui l'a entendu. »
+- « Crée une routine : quand je dis "Bonne nuit", éteins toutes les lumières,
+  ferme tous les volets et dis "Dors bien" sur le satellite qui l'a entendu. »
+- « Todos los días laborables a las 6:30, abre las persianas del dormitorio. »
+  (en espagnol)
 
 ### Une seule fois ou à quelques dates
 
@@ -361,6 +425,10 @@ faut plus qu'un Maestro habituel.
   personne ne répond, dis "N'oublie pas ton médicament." »
 - « Chaque jour à 15h, demande dans la cuisine "As-tu bu quelque chose ?". Si
   non, dis "Bois un verre d'eau, s'il te plaît." »
+- « Skapa en rutin: fråga varje kväll kl. 20 i köket 'Har du tagit din
+  medicin?'. Om ja, säg 'Bra.', om nej, säg 'Ta den nu.' » (en suédois ; les
+  textes sont dits en suédois, le suédois doit donc être la langue parlée à la
+  maison)
 - « Si personne ne répond à la question du médicament, dis "Pense à ton
   médicament du soir" sur tous les satellites. »
 
@@ -451,7 +519,7 @@ routine.
 
 - Plusieurs déclencheurs dans une même routine : créez deux routines.
 - Les prévisions météo et les jours fériés comme déclencheurs ou conditions.
-  Une routine peut lire la météo à voix haute (voir 12).
+  Une routine peut lire la météo à voix haute (voir [La météo, une recherche ou les actualités](#la-météo-une-recherche-ou-les-actualités)).
 - Modifier les Super Scenes ou les anciennes règles créées avec ha-rules. Une
   routine peut lancer une Super Scene par sa commande vocale.
 - Envoyer des e-mails ou des messages vers des téléphones.

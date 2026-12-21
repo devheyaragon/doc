@@ -19,6 +19,43 @@ Auslöser für Hilferufe, Antworten auf Fragen und Geräuschereignisse brauchen 
 Voice Application vom 19.12.2026 oder neuer. Fragen und Sätze an die KI brauchen aragon-ai 2.3.16 und die
 Voice Application vom 20.12.2026 oder neuer.
 
+## Inhalt
+
+- [Was Du brauchst](#was-du-brauchst)
+- [Eine Routine erstellen](#eine-routine-erstellen)
+  - [So fängst Du an](#so-fängst-du-an)
+  - [Deine Sprache](#deine-sprache)
+- [Woraus eine Routine besteht](#woraus-eine-routine-besteht)
+- [Beispiele nach Anwendungsfall](#beispiele-nach-anwendungsfall)
+  - [Zu einer Uhrzeit](#zu-einer-uhrzeit)
+  - [Bei Sonnenaufgang, Sonnenuntergang, Morgendämmerung, Mittag oder Abenddämmerung](#bei-sonnenaufgang-sonnenuntergang-morgendämmerung-mittag-oder-abenddämmerung)
+  - [Wenn sich ein Gerät ändert](#wenn-sich-ein-gerät-ändert)
+  - [Wenn ein Wert eine Schwelle überschreitet](#wenn-ein-wert-eine-schwelle-überschreitet)
+  - [Wenn eine KNX-Gruppenadresse einen Wert erhält (für Installateure)](#wenn-eine-knx-gruppenadresse-einen-wert-erhält-für-installateure)
+  - [Auf einen eigenen gesprochenen Satz](#auf-einen-eigenen-gesprochenen-satz)
+  - [Nur wenn eine Bedingung gilt](#nur-wenn-eine-bedingung-gilt)
+  - [Mit Verzögerung, einmal am Tag oder nicht zu oft](#mit-verzögerung-einmal-am-tag-oder-nicht-zu-oft)
+  - [Nach einem Hilferuf](#nach-einem-hilferuf)
+  - [Eine Frage stellen](#eine-frage-stellen)
+  - [Das Wetter, eine Suche oder die Nachrichten](#das-wetter-eine-suche-oder-die-nachrichten)
+  - [Bei einem Geräuschereignis](#bei-einem-geräuschereignis)
+  - [Was eine Routine tun kann](#was-eine-routine-tun-kann)
+- [Beispiele zum Ausprobieren](#beispiele-zum-ausprobieren)
+  - [Morgens und abends](#morgens-und-abends)
+  - [Nur einmal oder an einigen Daten](#nur-einmal-oder-an-einigen-daten)
+  - [Licht, Rollläden und Klima](#licht-rollläden-und-klima)
+  - [Türen, Fenster und Anwesenheit](#türen-fenster-und-anwesenheit)
+  - [Hilferuf und Pflege](#hilferuf-und-pflege)
+  - [Fragen an die KI (AI Boost)](#fragen-an-die-ki-ai-boost)
+  - [Geräusche (Geräuscherkennung)](#geräusche-geräuscherkennung)
+  - [Warten und Verzögerungen](#warten-und-verzögerungen)
+  - [Für Installateure (Gruppenadressen)](#für-installateure-gruppenadressen)
+- [Deine Routinen verwalten](#deine-routinen-verwalten)
+- [Hinweise in der Vorschau](#hinweise-in-der-vorschau)
+- [Eingebaute Sicherheit](#eingebaute-sicherheit)
+- [Noch nicht möglich](#noch-nicht-möglich)
+- [Gut zu wissen](#gut-zu-wissen)
+
 ## Was Du brauchst
 
 - **AI Boost eingerichtet und eingeschaltet** auf Deinem Maestro. Falls Du es noch nicht eingerichtet hast, siehe [AI Boost einrichten](cloud-ai-server-setup-guide.de.md).
@@ -46,8 +83,24 @@ Voice Application vom 20.12.2026 oder neuer.
    „oui“, „sí“ ...). Erst dann wird die Routine gespeichert, und sie ist sofort
    aktiv.
 
-Der Chat speichert eine Routine nie in derselben Antwort wie ihre Vorschau:
-Du siehst immer zuerst die Vorschau.
+Der Chat zeigt Dir die Vorschau, bevor er eine Routine speichert. Sofort
+speichert er nur, wenn Deine Anfrage das schon sagt, zum Beispiel „... und
+speichere sie gleich“.
+
+### So fängst Du an
+
+Eine Anfrage, die sagt, wann etwas passieren soll („jeden Tag um 7 Uhr“,
+„wenn ich ... sage“, „in 10 Minuten“), wird ohne Weiteres zu einer Routine.
+Eine Anfrage, die der Chat sofort ausführen kann, führt er sofort aus: „Schalte
+das Licht in der Küche ein und sag Guten Morgen“ schaltet das Licht jetzt ein.
+Damit Du sicher eine Routine bekommst, beginne mit „Erstelle eine Routine:“
+oder „Mach eine Routine, die ...“:
+
+- „Erstelle eine Routine: Wenn ich ‚Guten Morgen‘ sage, schalte das Licht in
+  der Küche ein und sag ‚Guten Morgen‘.“
+- „Mach eine Routine, die jeden Tag um 23 Uhr überall das Licht ausschaltet.“
+- Auch in anderen Sprachen: „Skapa en rutin: ...“, „Crea una rutina: ...“,
+  „Maak een routine: ...“.
 
 ### Deine Sprache
 
@@ -65,6 +118,15 @@ der Text würde mit der englischen Stimme gelesen. Du kannst den Text dann in
 einer Sprache schreiben, für die es eine Stimme gibt, oder diese Sprache als
 zu Hause gesprochene Sprache einstellen.
 
+All diese Anfragen ergeben eine Routine, jede in ihrer eigenen Sprache:
+
+- „Skapa en rutin: varje vardag kl. 6:45, tänd lampan i köket.“ (Schwedisch)
+- „Todos los días a las 7:00, abre las persianas del dormitorio.“ (Spanisch)
+- „Make a routine: when I say 'good night', turn off all the lights.“
+  (Englisch)
+- „Quando la porta d'ingresso si apre dopo le 22:00, accendi la luce nel
+  corridoio.“ (Italienisch)
+
 ## Woraus eine Routine besteht
 
 Jede Routine hat:
@@ -81,7 +143,7 @@ Jede Routine hat:
 Die Beispiele verwenden Räume und Geräte wie „Wohnzimmer“ oder „Sofa“.
 Verwende Deine eigenen Namen.
 
-### 1. Zu einer Uhrzeit
+### Zu einer Uhrzeit
 
 - „Öffne jeden Tag um 7 Uhr die Rollläden im Schlafzimmer.“
 - „Schalte an jedem Werktag um 6:45 Uhr das Licht in der Küche ein.“
@@ -102,7 +164,7 @@ erstellt der Chat zwei Routinen mit denselben Daten. Nach ihrem letzten Datum
 ist die Routine beendet: Sie wird pausiert und in der Liste als beendet
 angezeigt. Gib ihr neue Daten, um sie wieder zu nutzen, oder lösche sie.
 
-### 2. Bei Sonnenaufgang, Sonnenuntergang, Morgendämmerung, Mittag oder Abenddämmerung
+### Bei Sonnenaufgang, Sonnenuntergang, Morgendämmerung, Mittag oder Abenddämmerung
 
 - „Schließe jeden Tag bei Sonnenuntergang die Rollläden im Wohnzimmer.“
 - „30 Minuten nach Sonnenaufgang sag ‚Guten Morgen, Zeit aufzustehen‘ auf dem
@@ -115,7 +177,7 @@ Die Sonnenzeiten werden jeden Tag für den auf Deinem Maestro gespeicherten Ort
 berechnet. „Nicht vor“ und „nicht nach“ halten eine Sonnen-Routine in den
 Stunden, die Du willst, zum Beispiel im Sommer und im Winter.
 
-### 3. Wenn sich ein Gerät ändert
+### Wenn sich ein Gerät ändert
 
 - „Wenn das Licht Sofa im Wohnzimmer eingeschaltet wird, sag ‚Licht an‘ auf
   dem Satelliten im Wohnzimmer.“
@@ -127,7 +189,7 @@ Stunden, die Du willst, zum Beispiel im Sommer und im Winter.
 oder Schalter reagiert, nicht auf Sprachbefehle, Apps oder andere Automationen.
 Ohne diesen Zusatz reagiert die Routine auf jede Änderung.
 
-### 4. Wenn ein Wert eine Schwelle überschreitet
+### Wenn ein Wert eine Schwelle überschreitet
 
 Für Sensoren und Dimmer: Temperatur, Helligkeit, Wind, die Stufe eines Dimmers.
 
@@ -143,7 +205,7 @@ nennen, bei der sie wieder scharf wird, zum Beispiel „und erst wieder, nachdem
 sie unter 24 Grad gefallen ist“). „5 Minuten lang“ heißt, dass der Wert so
 lange über der Schwelle bleiben muss.
 
-### 5. Wenn eine KNX-Gruppenadresse einen Wert erhält (für Installateure)
+### Wenn eine KNX-Gruppenadresse einen Wert erhält (für Installateure)
 
 - „Wenn die Gruppenadresse 1/5/4 den Wert 1 erhält, schalte das Licht im Büro
   ein.“
@@ -157,7 +219,7 @@ selbst und braucht keine Adresse. Der Chat fragt nach der Gruppenadresse und
 ihrem Datenpunkttyp; der Installateur findet beide im ETS-Projekt. Eine
 Ein/Aus-Adresse braucht aragon-ai 2.3.8 oder neuer.
 
-### 6. Auf einen eigenen gesprochenen Satz
+### Auf einen eigenen gesprochenen Satz
 
 - „Wenn ich ‚Filmabend‘ sage, schließe die Rollläden im Wohnzimmer und stelle
   das Licht Sofa auf 20 Prozent.“
@@ -169,7 +231,7 @@ auch ein normaler Maestro-Befehl, führt der Maestro den Befehl aus, und die
 Routine läuft zusätzlich. Eine gesprochene Antwort kann an den Satelliten
 gehen, der den Satz gehört hat.
 
-### 7. Nur wenn eine Bedingung gilt
+### Nur wenn eine Bedingung gilt
 
 - „Wenn die Haustür zwischen 22 und 6 Uhr aufgeht, schalte das Licht im Flur
   ein.“
@@ -178,7 +240,7 @@ gehen, der den Satz gehört hat.
 
 Alle Bedingungen müssen gelten, wenn der Auslöser eintritt.
 
-### 8. Mit Verzögerung, einmal am Tag oder nicht zu oft
+### Mit Verzögerung, einmal am Tag oder nicht zu oft
 
 - „Wenn das Licht Sofa zwischen 22 und 6 Uhr eingeschaltet wird, schalte es
   nach 10 Minuten wieder aus.“
@@ -192,34 +254,7 @@ Alle Bedingungen müssen gelten, wenn der Auslöser eintritt.
 Nach einer Verzögerung werden die Bedingungen noch einmal geprüft, bevor die
 Routine handelt.
 
-### 9. Was eine Routine tun kann
-
-- **Jeder Maestro-Befehl**: Licht, Dimmer, Rollläden, Szenen, Heizung, Musik,
-  so wie Du es dem Maestro sagen würdest. „Schalte überall das Licht aus“,
-  „Stelle die Heizung im Büro auf 21 Grad“, „Starte die Szene Abend“.
-- **Mehrere Aktionen nacheinander**: „Schließe die Rollläden, dann dimme das
-  Licht auf 30 Prozent.“
-- **Alle Räume außer einigen**: „Schließe die Rollläden in allen Räumen außer
-  dem Schlafzimmer.“
-- **Eine Nachricht sprechen**: auf einem Satelliten, auf dem Satelliten, der
-  einen gesprochenen Satz gehört oder beim Hilferuf gefragt hat, oder auf allen
-  Satelliten.
-- **Eine Ja/Nein-Frage stellen** auf einem Satelliten, mit dem, was nach Ja,
-  Nein oder ohne Antwort gesagt wird (siehe 11).
-- **Dem Maestro einen Satz sagen**, als wäre er an einem Satelliten gesprochen,
-  mit der Antwort dort: das Wetter, eine Suche, die Nachrichten (siehe 12; AI
-  Boost).
-- **Einen KNX-Wert schreiben** an ein Gerät, über Gerät und Befehl. Direkt an
-  eine Gruppenadresse zu schreiben ist nur in diesem Chat möglich, für
-  Installateure.
-- **Zwischen Aktionen warten**: „Schalte das Licht im Flur ein, warte 5
-  Minuten, schalte es aus.“ Alle Wartezeiten einer Routine zusammen dauern
-  höchstens eine Stunde. Startet der Maestro während einer Wartezeit neu, macht
-  die Routine danach weiter. Der Chat selbst kann nicht warten: Bei „Schalte das
-  Licht ein, warte 5 Sekunden, schalte es aus“ schaltet er das Licht ein und
-  bietet für den Rest eine Routine an.
-
-### 10. Nach einem Hilferuf
+### Nach einem Hilferuf
 
 Ein Hilferuf beginnt, wenn jemand „Hilfe“ zu einem Satelliten sagt: Der
 Maestro fragt „Soll ich jetzt Hilfe rufen?“. Eine Routine kann auf die Antwort
@@ -236,7 +271,7 @@ starten:
 begonnen hat. Eine Routine startet auf den Hilferuf, sie ersetzt ihn nicht:
 Der Hilferuf selbst funktioniert wie bisher.
 
-### 11. Eine Frage stellen
+### Eine Frage stellen
 
 Eine Routine kann auf einem Satelliten eine Ja/Nein-Frage stellen und nach der
 Antwort etwas sagen:
@@ -264,7 +299,7 @@ Die Frage wird mit der Stimme der zu Hause gesprochenen Sprache gesprochen
 (sonst mit der eigenen Stimme des Maestro); schreib sie also in dieser
 Sprache. Die Vorschau weist darauf hin, wenn das nicht so ist.
 
-### 12. Das Wetter, eine Suche oder die Nachrichten
+### Das Wetter, eine Suche oder die Nachrichten
 
 Eine Routine kann dem Maestro einen Satz sagen, als hättest Du ihn an einem
 Satelliten gesagt. Die Antwort wird dort gesprochen:
@@ -281,7 +316,7 @@ eine Suche, die Nachrichten, eine Rechnung oder einen Befehl in der zu Hause
 gesprochenen Sprache. Ohne AI Boost funktionieren nur die eigenen Befehle des
 Maestro; die Vorschau weist darauf hin.
 
-### 13. Bei einem Geräuschereignis
+### Bei einem Geräuschereignis
 
 Mit eingeschalteter Geräuscherkennung (Sound Event Detection) kann eine
 Routine starten, wenn der Maestro einen Alarm (Rauchmelder, Sirene), ein
@@ -293,6 +328,33 @@ menschliches Geräusch, ein Haushaltsgeräusch oder ein Tier hört:
 
 Geräuschereignisse gelten für das ganze Haus: Für ein Geräusch kann eine
 Routine nicht „auf dem Satelliten, der es gehört hat“ antworten.
+
+### Was eine Routine tun kann
+
+- **Jeder Maestro-Befehl**: Licht, Dimmer, Rollläden, Szenen, Heizung, Musik,
+  so wie Du es dem Maestro sagen würdest. „Schalte überall das Licht aus“,
+  „Stelle die Heizung im Büro auf 21 Grad“, „Starte die Szene Abend“.
+- **Mehrere Aktionen nacheinander**: „Schließe die Rollläden, dann dimme das
+  Licht auf 30 Prozent.“
+- **Alle Räume außer einigen**: „Schließe die Rollläden in allen Räumen außer
+  dem Schlafzimmer.“
+- **Eine Nachricht sprechen**: auf einem Satelliten, auf dem Satelliten, der
+  einen gesprochenen Satz gehört oder beim Hilferuf gefragt hat, oder auf allen
+  Satelliten.
+- **Eine Ja/Nein-Frage stellen** auf einem Satelliten, mit dem, was nach Ja,
+  Nein oder ohne Antwort gesagt wird (siehe [Eine Frage stellen](#eine-frage-stellen)).
+- **Dem Maestro einen Satz sagen**, als wäre er an einem Satelliten gesprochen,
+  mit der Antwort dort: das Wetter, eine Suche, die Nachrichten (siehe [Das Wetter, eine Suche oder die Nachrichten](#das-wetter-eine-suche-oder-die-nachrichten); AI
+  Boost).
+- **Einen KNX-Wert schreiben** an ein Gerät, über Gerät und Befehl. Direkt an
+  eine Gruppenadresse zu schreiben ist nur in diesem Chat möglich, für
+  Installateure.
+- **Zwischen Aktionen warten**: „Schalte das Licht im Flur ein, warte 5
+  Minuten, schalte es aus.“ Alle Wartezeiten einer Routine zusammen dauern
+  höchstens eine Stunde. Startet der Maestro während einer Wartezeit neu, macht
+  die Routine danach weiter. Der Chat selbst kann nicht warten: Bei „Schalte das
+  Licht ein, warte 5 Sekunden, schalte es aus“ schaltet er das Licht ein und
+  bietet für den Rest eine Routine an.
 
 ## Beispiele zum Ausprobieren
 
@@ -310,8 +372,11 @@ mehr als einen üblichen Maestro braucht.
 - „Wenn ich ‚Guten Morgen‘ sage, öffne die Rollläden im Schlafzimmer, schalte
   das Licht in der Küche ein und lies die Wettervorhersage für heute vor.“
   (AI Boost)
-- „Wenn ich ‚Gute Nacht‘ sage, schalte alle Lichter aus, schließe alle
-  Rollläden und sag ‚Schlaf gut‘ auf dem Satelliten, der es gehört hat.“
+- „Erstelle eine Routine: Wenn ich ‚Gute Nacht‘ sage, schalte alle Lichter aus,
+  schließe alle Rollläden und sag ‚Schlaf gut‘ auf dem Satelliten, der es
+  gehört hat.“
+- „Todos los días laborables a las 6:30, abre las persianas del dormitorio.“
+  (auf Spanisch)
 
 ### Nur einmal oder an einigen Daten
 
@@ -357,6 +422,10 @@ mehr als einen üblichen Maestro braucht.
   niemand antwortet, sag ‚Vergiss Deine Medizin nicht.‘“
 - „Frag jeden Tag um 15 Uhr in der Küche ‚Hast Du etwas getrunken?‘. Bei Nein
   sag ‚Bitte trink ein Glas Wasser.‘“
+- „Skapa en rutin: fråga varje kväll kl. 20 i köket 'Har du tagit din
+  medicin?'. Om ja, säg 'Bra.', om nej, säg 'Ta den nu.'“ (auf Schwedisch; die
+  Texte werden auf Schwedisch gesprochen, Schwedisch muss also die zu Hause
+  gesprochene Sprache sein)
 - „Wenn niemand auf die Medizin-Frage antwortet, sag ‚Denk an Deine
   Abendmedizin‘ auf allen Satelliten.“
 
@@ -449,7 +518,7 @@ Routine.
 
 - Mehr als ein Auslöser in einer Routine: Erstelle zwei Routinen.
 - Wettervorhersagen und Feiertage als Auslöser oder Bedingungen. Eine Routine
-  kann die Vorhersage vorlesen (siehe 12).
+  kann die Vorhersage vorlesen (siehe [Das Wetter, eine Suche oder die Nachrichten](#das-wetter-eine-suche-oder-die-nachrichten)).
 - Super Scenes oder ältere, mit ha-rules erstellte Regeln ändern. Eine Routine
   kann eine Super Scene über ihren Sprachbefehl starten.
 - E-Mails oder Nachrichten an Smartphones senden.
