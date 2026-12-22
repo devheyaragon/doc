@@ -15,7 +15,8 @@ This first version of the guide covers the Aragon chat on your Maestro with
 AI Boost. Routines need aragon-ai 2.3.6 or later; dates and waits between actions need 2.3.14 or later.
 Help call, question-answer and sound event triggers need aragon-ai 2.3.15 and the Voice Application of
 2026-12-19 or later. Questions and sentences for the AI need aragon-ai 2.3.16 and the Voice Application
-of 2026-12-20 or later.
+of 2026-12-20 or later. Day and night conditions, and the chat asking when the time or the devices are
+missing, need aragon-ai 2.3.19 or later.
 
 ## Contents
 
@@ -97,6 +98,13 @@ routine that ...":
 - In other languages too: "Skapa en rutin: ...", "Crea una rutina: ...",
   "Maak een routine: ...".
 
+If the request leaves out when or which devices, the chat asks before it
+prepares a routine, instead of choosing for you. "Turn on the lights in the
+morning" gets a question: at what time, on which days, and which lights.
+Morning and evening are always asked, because they follow your day, not the
+sun. "At night" and "when it is dark" need no question (see
+[Only when a condition holds](#only-when-a-condition-holds)).
+
 ### Your language
 
 You can write in any language that AI Boost supports. The chat answers in your
@@ -126,7 +134,7 @@ Each routine has:
 | Part | What it is | Examples |
 | --- | --- | --- |
 | **One trigger** | What starts it | a time (every week, or on dates you name), sunrise or sunset, a device changing, a value crossing a level, a spoken phrase, the answer to a help call, the answer to a question, a sound event |
-| **Conditions** (optional) | What must also be true when it starts | only between 22:00 and 06:00; only if the shutter is open |
+| **Conditions** (optional) | What must also be true when it starts | only between 22:00 and 06:00; only at night (between sunset and sunrise); only if the shutter is open |
 | **Options** (optional) | How it runs | wait 10 minutes first; at most once a day; at least an hour between runs |
 | **Actions** (one or more) | What it does | a Maestro command, a spoken message, a yes/no question, a sentence for the AI (the weather, a look-up), a KNX value, a wait between actions |
 
@@ -225,8 +233,24 @@ phrase.
   hallway."
 - "At 8:00, open the shutters in the bedroom, but only if the window contact
   is closed."
+- "When the front door opens at night, turn on the light in the hallway."
+- "When the motion sensor in the hallway sees someone and it is dark, set the
+  hallway light to 20 percent."
 
 All conditions must hold when the trigger happens.
+
+"At night" and "when it is dark" mean between sunset and sunrise; "during the
+day" means between sunrise and sunset. The times of the sun are worked out each
+day for the location stored on your Maestro, so the night is longer in winter
+than in summer. For darker edges, say "after dusk" or "when it is completely
+dark": the night is then between dusk and dawn. You can also move both edges:
+"at night, starting 30 minutes after sunset" starts the night 30 minutes after
+sunset and ends it 30 minutes before sunrise (up to 2 hours). The preview names
+the edges, for example "only at night, between sunset and sunrise".
+
+"Dark in the room" uses a brightness sensor in that room, if the Maestro has
+one. The daytime and nighttime of Super Scenes are fixed times set on the
+Maestro page; a routine's day and night follow the sun.
 
 ### With a delay, once a day, or not too often
 
@@ -369,6 +393,8 @@ satellite names. Each example says what it needs, if more than a usual Maestro.
   percent."
 - "When the light in the hallway is turned on, turn it off again after 5
   minutes."
+- "When the Sofa light is turned on at night, turn it off again after an
+  hour."
 - "When the living room temperature goes above 26 degrees, close the shutters
   in the living room." (temperature sensor)
 - "When the wind goes above 10 m/s, raise the awning, at most once every hour."
@@ -385,6 +411,8 @@ satellite names. Each example says what it needs, if more than a usual Maestro.
   (presence sensor)
 - "At 22:00, if the window in the bathroom is still open, say 'The bathroom
   window is open' in the living room." (window contact)
+- "When the front door opens and it is dark, turn on the light in the hallway
+  and in the driveway." (door contact)
 
 ### Help call and care
 

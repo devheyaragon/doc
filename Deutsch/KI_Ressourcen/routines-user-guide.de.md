@@ -17,7 +17,8 @@ Diese erste Fassung der Anleitung behandelt den Aragon-Chat auf Deinem Maestro
 mit AI Boost. Routinen brauchen aragon-ai 2.3.6 oder neuer; Daten und Wartezeiten zwischen Aktionen brauchen 2.3.14 oder neuer.
 Auslöser für Hilferufe, Antworten auf Fragen und Geräuschereignisse brauchen aragon-ai 2.3.15 und die
 Voice Application vom 19.12.2026 oder neuer. Fragen und Sätze an die KI brauchen aragon-ai 2.3.16 und die
-Voice Application vom 20.12.2026 oder neuer.
+Voice Application vom 20.12.2026 oder neuer. Bedingungen für Tag und Nacht und die Rückfrage, wenn Uhrzeit oder
+Geräte fehlen, brauchen aragon-ai 2.3.19 oder neuer.
 
 ## Inhalt
 
@@ -102,6 +103,14 @@ oder „Mach eine Routine, die ...“:
 - Auch in anderen Sprachen: „Skapa en rutin: ...“, „Crea una rutina: ...“,
   „Maak een routine: ...“.
 
+Fehlt in der Anfrage, wann oder mit welchen Geräten etwas passieren soll, fragt
+der Chat nach, bevor er eine Routine vorbereitet, statt selbst etwas zu wählen.
+Auf „Mach morgens das Licht an“ fragt er: um wie viel Uhr, an welchen Tagen und
+welche Lichter. Nach „morgens“ und „abends“ fragt er immer, denn sie richten
+sich nach Deinem Tag, nicht nach der Sonne. „Nachts“ und „wenn es dunkel ist“
+brauchen keine Rückfrage (siehe
+[Nur wenn eine Bedingung gilt](#nur-wenn-eine-bedingung-gilt)).
+
 ### Deine Sprache
 
 Du kannst in jeder Sprache schreiben, die AI Boost unterstützt. Der Chat
@@ -134,7 +143,7 @@ Jede Routine hat:
 | Teil | Was es ist | Beispiele |
 | --- | --- | --- |
 | **Ein Auslöser** | Was sie startet | eine Uhrzeit (jede Woche oder an Daten, die Du nennst), Sonnenaufgang oder -untergang, ein Gerät ändert sich, ein Wert überschreitet eine Schwelle, ein gesprochener Satz, die Antwort auf einen Hilferuf, die Antwort auf eine Frage, ein Geräuschereignis |
-| **Bedingungen** (optional) | Was beim Start außerdem gelten muss | nur zwischen 22 und 6 Uhr; nur wenn der Rollladen offen ist |
+| **Bedingungen** (optional) | Was beim Start außerdem gelten muss | nur zwischen 22 und 6 Uhr; nur nachts (zwischen Sonnenuntergang und Sonnenaufgang); nur wenn der Rollladen offen ist |
 | **Optionen** (optional) | Wie sie läuft | erst 10 Minuten warten; höchstens einmal am Tag; mindestens eine Stunde zwischen zwei Läufen |
 | **Aktionen** (eine oder mehrere) | Was sie tut | ein Maestro-Befehl, eine gesprochene Nachricht, eine Ja/Nein-Frage, ein Satz an die KI (das Wetter, eine Suche), ein KNX-Wert, eine Wartezeit zwischen Aktionen |
 
@@ -237,8 +246,27 @@ gehen, der den Satz gehört hat.
   ein.“
 - „Öffne um 8 Uhr die Rollläden im Schlafzimmer, aber nur, wenn der
   Fensterkontakt geschlossen ist.“
+- „Wenn nachts die Haustür aufgeht, schalte das Licht im Flur ein.“
+- „Wenn der Bewegungsmelder im Flur jemanden erkennt und es dunkel ist, schalte
+  das Licht im Flur auf 20 Prozent.“
 
 Alle Bedingungen müssen gelten, wenn der Auslöser eintritt.
+
+„Nachts“ und „wenn es dunkel ist“ heißt zwischen Sonnenuntergang und
+Sonnenaufgang, „tagsüber“ zwischen Sonnenaufgang und Sonnenuntergang. Die
+Sonnenzeiten werden jeden Tag für den Standort berechnet, der auf Deinem Maestro
+gespeichert ist; die Nacht ist also im Winter länger als im Sommer. Für
+dunklere Grenzen sag „nach der Abenddämmerung“ oder „wenn es ganz dunkel ist“:
+dann gilt die Zeit zwischen Abenddämmerung und Morgendämmerung. Du kannst auch
+beide Grenzen verschieben: „nachts, ab 30 Minuten nach Sonnenuntergang“ lässt
+die Nacht 30 Minuten nach Sonnenuntergang beginnen und 30 Minuten vor
+Sonnenaufgang enden (bis zu 2 Stunden). Die Vorschau nennt die Grenzen, zum
+Beispiel „nur nachts, zwischen Sonnenuntergang und Sonnenaufgang“.
+
+„Dunkel im Raum“ nutzt einen Helligkeitssensor in diesem Raum, wenn der Maestro
+einen kennt. Tag und Nacht der Super Scenes sind feste Uhrzeiten, die auf der
+Maestro-Seite eingestellt werden; Tag und Nacht einer Routine richten sich nach
+der Sonne.
 
 ### Mit Verzögerung, einmal am Tag oder nicht zu oft
 
@@ -394,6 +422,8 @@ mehr als einen üblichen Maestro braucht.
   30 Prozent.“
 - „Wenn das Licht im Flur eingeschaltet wird, schalte es nach 5 Minuten wieder
   aus.“
+- „Wenn das Licht Sofa nachts eingeschaltet wird, schalte es nach einer Stunde
+  wieder aus.“
 - „Wenn die Temperatur im Wohnzimmer über 26 Grad steigt, schließe die
   Rollläden im Wohnzimmer.“ (Temperatursensor)
 - „Wenn der Wind über 10 m/s steigt, fahre die Markise ein, höchstens einmal
@@ -410,6 +440,8 @@ mehr als einen üblichen Maestro braucht.
   (Präsenzmelder)
 - „Wenn um 22 Uhr das Fenster im Bad noch offen ist, sag ‚Das Badfenster ist
   offen‘ im Wohnzimmer.“ (Fensterkontakt)
+- „Wenn die Haustür aufgeht und es dunkel ist, schalte das Licht im Flur und in
+  der Einfahrt ein.“ (Türkontakt)
 
 ### Hilferuf und Pflege
 

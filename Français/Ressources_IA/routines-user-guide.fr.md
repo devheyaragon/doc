@@ -16,7 +16,8 @@ Pour s'exécuter, une routine n'a pas besoin d'AI Boost.
 Cette première version du guide couvre le chat Aragon de votre Maestro avec AI Boost. Les routines nécessitent aragon-ai 2.3.6 ou plus récent ; les dates et les attentes entre deux actions nécessitent 2.3.14 ou plus récent.
 Les déclencheurs sur un appel à l'aide, sur la réponse à une question et sur un événement sonore nécessitent
 aragon-ai 2.3.15 et la Voice Application du 19/12/2026 ou plus récente. Les questions et les phrases pour l'IA
-nécessitent aragon-ai 2.3.16 et la Voice Application du 20/12/2026 ou plus récente.
+nécessitent aragon-ai 2.3.16 et la Voice Application du 20/12/2026 ou plus récente. Les conditions jour et nuit,
+et la question du chat quand l'heure ou les appareils manquent, nécessitent aragon-ai 2.3.19 ou plus récent.
 
 ## Sommaire
 
@@ -102,6 +103,14 @@ routine : » ou « Crée une routine qui ... » :
 - Dans d'autres langues aussi : « Skapa en rutin: ... », « Crea una rutina:
   ... », « Maak een routine: ... ».
 
+Si la demande ne dit pas quand ou avec quels appareils, le chat pose la
+question avant de préparer une routine, au lieu de choisir à votre place.
+« Allume la lumière le matin » reçoit une question : à quelle heure, quels
+jours et quelles lumières. Le matin et le soir sont toujours demandés, car ils
+suivent votre journée, pas le soleil. « La nuit » et « quand il fait nuit » ne
+demandent pas de question (voir
+[Seulement si une condition est remplie](#seulement-si-une-condition-est-remplie)).
+
 ### Votre langue
 
 Vous pouvez écrire dans toutes les langues prises en charge par AI Boost. Le
@@ -133,7 +142,7 @@ Chaque routine a :
 | Partie | Ce que c'est | Exemples |
 | --- | --- | --- |
 | **Un déclencheur** | Ce qui la lance | une heure (chaque semaine ou aux dates que vous indiquez), le lever ou le coucher du soleil, un appareil qui change, une valeur qui franchit un seuil, une phrase prononcée, la réponse à un appel à l'aide, la réponse à une question, un événement sonore |
-| **Conditions** (facultatif) | Ce qui doit aussi être vrai au lancement | seulement entre 22h et 6h ; seulement si le volet est ouvert |
+| **Conditions** (facultatif) | Ce qui doit aussi être vrai au lancement | seulement entre 22h et 6h ; seulement la nuit (entre le coucher et le lever du soleil) ; seulement si le volet est ouvert |
 | **Options** (facultatif) | Comment elle s'exécute | attendre d'abord 10 minutes ; au plus une fois par jour ; au moins une heure entre deux exécutions |
 | **Actions** (une ou plusieurs) | Ce qu'elle fait | une commande du Maestro, un message parlé, une question oui/non, une phrase pour l'IA (la météo, une recherche), une valeur KNX, une attente entre deux actions |
 
@@ -238,8 +247,28 @@ entendu la phrase.
   couloir. »
 - « À 8h, ouvre les volets de la chambre, mais seulement si le contact de
   fenêtre est fermé. »
+- « Quand la porte d'entrée s'ouvre la nuit, allume la lumière du couloir. »
+- « Quand le détecteur de mouvement du couloir voit quelqu'un et qu'il fait
+  nuit, règle la lumière du couloir sur 20 pour cent. »
 
 Toutes les conditions doivent être remplies au moment du déclenchement.
+
+« La nuit » et « quand il fait nuit » veulent dire entre le coucher et le lever
+du soleil ; « le jour » ou « dans la journée », entre le lever et le coucher du
+soleil. Les heures du soleil sont calculées chaque jour pour le lieu enregistré
+sur votre Maestro : la nuit est donc plus longue en hiver qu'en été. Pour des
+limites plus sombres, dites « après le crépuscule » ou « quand il fait
+complètement nuit » : la nuit va alors du crépuscule à l'aube. Vous pouvez
+aussi décaler les deux limites : « la nuit, à partir de 30 minutes après le
+coucher du soleil » fait commencer la nuit 30 minutes après le coucher du
+soleil et finir 30 minutes avant son lever (jusqu'à 2 heures). L'aperçu indique
+les limites, par exemple « seulement la nuit, entre le coucher et le lever du
+soleil ».
+
+« Sombre dans la pièce » utilise un capteur de luminosité de cette pièce, si le
+Maestro en connaît un. Le jour et la nuit des Super Scenes sont des heures
+fixes réglées sur la page du Maestro ; le jour et la nuit d'une routine suivent
+le soleil.
 
 ### Avec un délai, une fois par jour, ou pas trop souvent
 
@@ -394,6 +423,8 @@ faut plus qu'un Maestro habituel.
   30 pour cent. »
 - « Quand la lumière du couloir est allumée, éteins-la de nouveau après 5
   minutes. »
+- « Quand la lumière Sofa est allumée la nuit, éteins-la de nouveau après une
+  heure. »
 - « Quand la température du salon dépasse 26 degrés, ferme les volets du
   salon. » (capteur de température)
 - « Quand le vent dépasse 10 m/s, remonte le store, au plus une fois par
@@ -412,6 +443,8 @@ faut plus qu'un Maestro habituel.
 - « À 22h, si la fenêtre de la salle de bain est encore ouverte, dis "La
   fenêtre de la salle de bain est ouverte" dans le salon. » (contact de
   fenêtre)
+- « Quand la porte d'entrée s'ouvre et qu'il fait nuit, allume la lumière du
+  couloir et de l'allée. » (contact de porte)
 
 ### Appel à l'aide et soins
 
