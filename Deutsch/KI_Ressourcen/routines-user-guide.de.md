@@ -169,9 +169,10 @@ Wochentage, die Du nennst.
 Statt an Wochentagen kann eine Routine an Daten laufen, die Du nennst (bis zu
 31, innerhalb des nächsten Jahres): einmal oder an einigen Daten. Das geht auch
 mit Sonnenaufgang und Sonnenuntergang. Für „um 17 Uhr ein und um 23 Uhr aus“
-erstellt der Chat zwei Routinen mit denselben Daten. Nach ihrem letzten Datum
-ist die Routine beendet: Sie wird pausiert und in der Liste als beendet
-angezeigt. Gib ihr neue Daten, um sie wieder zu nutzen, oder lösche sie.
+erstellt der Chat zwei Routinen mit denselben Daten. Vor dem Speichern fragt
+der Chat, was nach dem letzten Datum geschehen soll: Die Routine kann sich
+selbst löschen oder als beendet in der Liste bleiben. Eine beendete Routine ist
+pausiert; gib ihr neue Daten, um sie wieder zu nutzen, oder lösche sie.
 
 ### Bei Sonnenaufgang, Sonnenuntergang, Morgendämmerung, Mittag oder Abenddämmerung
 

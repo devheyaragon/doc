@@ -169,9 +169,10 @@ Au lieu des jours de la semaine, une routine peut s'exécuter aux dates que vous
 indiquez (jusqu'à 31, dans l'année qui vient) : une seule fois ou à quelques
 dates. Cela marche aussi avec le lever et le coucher du soleil. Pour « allumer
 à 17h et éteindre à 23h », le chat crée deux routines avec les mêmes dates.
-Après sa dernière date, la routine est terminée : elle est mise en pause et
-affichée comme terminée dans la liste. Donnez-lui de nouvelles dates pour la
-réutiliser, ou supprimez-la.
+Avant l'enregistrement, le chat demande ce qui doit se passer après la dernière
+date : la routine peut se supprimer elle-même, ou rester dans la liste comme
+terminée. Une routine terminée est en pause ; donnez-lui de nouvelles dates pour
+la réutiliser, ou supprimez-la.
 
 ### Au lever ou au coucher du soleil, à l'aube, à midi ou au crépuscule
 

@@ -160,8 +160,9 @@ name.
 Instead of days of the week, a routine can run on dates you name (up to 31,
 within the next year): once, or on a few dates. This works with sunrise and
 sunset too. For "on at 17:00 and off at 23:00" the chat makes two routines with
-the same dates. After its last date the routine is finished: it is paused and
-shown as finished in the list. Give it new dates to use it again, or delete it.
+the same dates. Before saving, the chat asks what should happen after the last
+date: the routine can delete itself, or stay in the list as finished. A
+finished routine is paused; give it new dates to use it again, or delete it.
 
 ### At sunrise, sunset, dawn, noon or dusk
 
