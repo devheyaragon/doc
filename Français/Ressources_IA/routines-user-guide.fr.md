@@ -18,6 +18,9 @@ Les déclencheurs sur un appel à l'aide, sur la réponse à une question et sur
 aragon-ai 2.3.15 et la Voice Application du 19/12/2026 ou plus récente. Les questions et les phrases pour l'IA
 nécessitent aragon-ai 2.3.16 et la Voice Application du 20/12/2026 ou plus récente. Les conditions jour et nuit,
 et la question du chat quand l'heure ou les appareils manquent, nécessitent aragon-ai 2.3.19 ou plus récent.
+Le mot d'activation comme déclencheur, « une fenêtre est ouverte » et l'annonce des fenêtres ouvertes nécessitent
+aragon-ai 2.3.22 ; attendre la fin de la conversation nécessite aussi la Voice Application du 24/12/2026 ou plus
+récente.
 
 ## Sommaire
 
@@ -33,7 +36,9 @@ et la question du chat quand l'heure ou les appareils manquent, nécessitent ara
   - [Quand une valeur franchit un seuil](#quand-une-valeur-franchit-un-seuil)
   - [Quand une adresse de groupe KNX reçoit une valeur (pour les installateurs)](#quand-une-adresse-de-groupe-knx-reçoit-une-valeur-pour-les-installateurs)
   - [Sur une phrase prononcée de votre choix](#sur-une-phrase-prononcée-de-votre-choix)
+  - [Pendant que vous parlez à Aragon (mot d'activation)](#pendant-que-vous-parlez-à-aragon-mot-dactivation)
   - [Seulement si une condition est remplie](#seulement-si-une-condition-est-remplie)
+  - [Si une fenêtre est ouverte, et lesquelles](#si-une-fenêtre-est-ouverte-et-lesquelles)
   - [Avec un délai, une fois par jour, ou pas trop souvent](#avec-un-délai-une-fois-par-jour-ou-pas-trop-souvent)
   - [Après un appel à l'aide](#après-un-appel-à-laide)
   - [Poser une question](#poser-une-question)
@@ -141,8 +146,8 @@ Chaque routine a :
 
 | Partie | Ce que c'est | Exemples |
 | --- | --- | --- |
-| **Un déclencheur** | Ce qui la lance | une heure (chaque semaine ou aux dates que vous indiquez), le lever ou le coucher du soleil, un appareil qui change, une valeur qui franchit un seuil, une phrase prononcée, la réponse à un appel à l'aide, la réponse à une question, un événement sonore |
-| **Conditions** (facultatif) | Ce qui doit aussi être vrai au lancement | seulement entre 22h et 6h ; seulement la nuit (entre le coucher et le lever du soleil) ; seulement si le volet est ouvert |
+| **Un déclencheur** | Ce qui la lance | une heure (chaque semaine ou aux dates que vous indiquez), le lever ou le coucher du soleil, un appareil qui change, une valeur qui franchit un seuil, une phrase prononcée, le mot d'activation, la réponse à un appel à l'aide, la réponse à une question, un événement sonore |
+| **Conditions** (facultatif) | Ce qui doit aussi être vrai au lancement | seulement entre 22h et 6h ; seulement la nuit (entre le coucher et le lever du soleil) ; seulement si le volet est ouvert ; seulement si l'une des fenêtres est ouverte |
 | **Options** (facultatif) | Comment elle s'exécute | attendre d'abord 10 minutes ; au plus une fois par jour ; au moins une heure entre deux exécutions |
 | **Actions** (une ou plusieurs) | Ce qu'elle fait | une commande du Maestro, un message parlé, une question oui/non, une phrase pour l'IA (la météo, une recherche), une valeur KNX, une attente entre deux actions |
 
@@ -242,6 +247,24 @@ aussi une commande ordinaire du Maestro, le Maestro exécute la commande et la
 routine s'exécute en plus. Une réponse parlée peut aller au satellite qui a
 entendu la phrase.
 
+### Pendant que vous parlez à Aragon (mot d'activation)
+
+Une routine peut se lancer dès qu'un satellite entend le mot d'activation,
+avant que vous ne disiez la commande, et attendre la fin de la conversation :
+
+- « Quand le mot d'activation est entendu dans le salon et que le ventilateur
+  est allumé, éteins le ventilateur, attends la fin de la conversation, puis
+  rallume-le. »
+
+La conversation est terminée quand la réponse a été dite, même si AI Boost a
+besoin de quelques secondes, ou quand plus rien ne sera dit. Après une commande
+sans réponse parlée, cela prend quelques secondes. La routine attend au plus
+une minute, ou jusqu'à 10 minutes si vous le demandez.
+
+Si vous ne nommez pas de satellite, la routine se lance sur tous. Une routine
+ne retient pas l'état d'avant : dans l'exemple, « et que le ventilateur est
+allumé » évite d'allumer un ventilateur qui était éteint.
+
 ### Seulement si une condition est remplie
 
 - « Quand la porte d'entrée s'ouvre entre 22h et 6h, allume la lumière du
@@ -270,6 +293,28 @@ soleil ».
 Maestro en connaît un. Le jour et la nuit des Super Scenes sont des heures
 fixes réglées sur la page du Maestro ; le jour et la nuit d'une routine suivent
 le soleil.
+
+### Si une fenêtre est ouverte, et lesquelles
+
+Une condition peut porter sur plusieurs appareils et être remplie quand au
+moins l'un d'eux est dans un état donné. Un texte parlé peut nommer ceux qui le
+sont :
+
+- « Quand la porte d'entrée s'ouvre et que l'une des fenêtres est ouverte, dis
+  dans le couloir quelles fenêtres sont ouvertes. »
+- « Chaque jour à 22h, dis dans le salon quelles lumières sont encore allumées.
+  Si aucune n'est allumée, dis "Toutes les lumières sont éteintes." »
+
+La routine dit alors, par exemple : « Encore ouvertes : la fenêtre de la
+cuisine, la fenêtre de la salle de bain et la porte du balcon. » Sans texte
+pour « aucune », rien n'est dit quand rien n'est ouvert.
+
+Le chat choisit les appareils d'après leurs noms sur la page du Maestro et
+écrit comment ils sont prononcés, dans la langue du texte. L'aperçu les
+énumère : vérifiez que toutes vos fenêtres y sont. Une fenêtre ajoutée plus
+tard n'est pas incluse tant que vous ne modifiez pas la routine. Il faut pour
+cela des contacts de fenêtre ou de porte connus du Maestro ; s'il n'y en a pas,
+le chat vous le dit.
 
 ### Avec un délai, une fois par jour, ou pas trop souvent
 
@@ -384,7 +429,9 @@ ne peut pas répondre « sur le satellite qui l'a entendu ».
 - **Attendre entre deux actions** : « allume la lumière du couloir, attends
   5 minutes, éteins-la ». Toutes les attentes d'une routine durent au plus une
   heure au total. Si le Maestro redémarre pendant une attente, la routine
-  continue ensuite. Le chat lui-même ne peut pas attendre : pour « allume la
+  continue ensuite. Une routine peut aussi attendre la fin de la conversation
+  sur un satellite (voir
+  [Pendant que vous parlez à Aragon (mot d'activation)](#pendant-que-vous-parlez-à-aragon-mot-dactivation)). Le chat lui-même ne peut pas attendre : pour « allume la
   lumière, attends 5 secondes, éteins-la », il allume la lumière et propose une
   routine pour la suite.
 
@@ -446,6 +493,8 @@ faut plus qu'un Maestro habituel.
   fenêtre)
 - « Quand la porte d'entrée s'ouvre et qu'il fait nuit, allume la lumière du
   couloir et de l'allée. » (contact de porte)
+- « À 22h30, si l'une des fenêtres est ouverte, dis dans la chambre quelles
+  fenêtres sont ouvertes. » (contacts de fenêtre)
 
 ### Appel à l'aide et soins
 
@@ -519,6 +568,13 @@ routine.
   Super Scene réglée sur « Never » n'est pas comptée.
 - **Une routine qui ne fait que parler après une réponse** : mettez le texte
   dans la question elle-même (une seule routine).
+- **Une attente fixe après le mot d'activation** : l'aperçu propose d'attendre
+  plutôt la fin de la conversation, car une question plus longue dépasserait
+  l'attente fixe. Il vous avertit aussi quand la routine parlerait au moment où
+  vous allez dire la commande.
+- **Une Voice Application plus ancienne** : attendre la fin de la conversation
+  prend alors toujours la durée maximale. Mettez-la à jour sur la page du
+  Maestro.
 - **Une phrase pour l'IA alors qu'AI Boost est désactivé** : seules les
   commandes propres du Maestro marcheraient.
 - **Une question qui n'est pas dans la langue parlée à la maison** : elle est
@@ -570,7 +626,8 @@ pas faire, au lieu de construire quelque chose d'approchant.
   routine, rechargez-le avant de déployer vous-même quoi que ce soit.
 - **Mises à jour** : quand une mise à jour d'Aragon améliore les briques des
   routines, vos routines sont reconstruites automatiquement à partir de ce que
-  vous avez accepté.
+  vous avez accepté. Elles reviennent aussi d'elles-mêmes après une nouvelle
+  installation des flows Aragon.
 - **Coûts** : créer et modifier des routines utilise AI Boost, comme chaque
   message du chat. Exécuter une routine n'utilise pas AI Boost.
 - **Le chat sans les routines** : ouvrez **Serveurs MCP**, désactivez **Aragon

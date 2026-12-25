@@ -18,7 +18,9 @@ mit AI Boost. Routinen brauchen aragon-ai 2.3.6 oder neuer; Daten und Wartezeite
 Auslöser für Hilferufe, Antworten auf Fragen und Geräuschereignisse brauchen aragon-ai 2.3.15 und die
 Voice Application vom 19.12.2026 oder neuer. Fragen und Sätze an die KI brauchen aragon-ai 2.3.16 und die
 Voice Application vom 20.12.2026 oder neuer. Bedingungen für Tag und Nacht und die Rückfrage, wenn Uhrzeit oder
-Geräte fehlen, brauchen aragon-ai 2.3.19 oder neuer.
+Geräte fehlen, brauchen aragon-ai 2.3.19 oder neuer. Das Aktivierungswort als Auslöser, „ein Fenster ist offen“ und
+das Nennen der offenen Fenster brauchen aragon-ai 2.3.22; das Warten bis zum Ende des Gesprächs braucht außerdem die
+Voice Application vom 24.12.2026 oder neuer.
 
 ## Inhalt
 
@@ -34,7 +36,9 @@ Geräte fehlen, brauchen aragon-ai 2.3.19 oder neuer.
   - [Wenn ein Wert eine Schwelle überschreitet](#wenn-ein-wert-eine-schwelle-überschreitet)
   - [Wenn eine KNX-Gruppenadresse einen Wert erhält (für Installateure)](#wenn-eine-knx-gruppenadresse-einen-wert-erhält-für-installateure)
   - [Auf einen eigenen gesprochenen Satz](#auf-einen-eigenen-gesprochenen-satz)
+  - [Während Du mit Aragon sprichst (Aktivierungswort)](#während-du-mit-aragon-sprichst-aktivierungswort)
   - [Nur wenn eine Bedingung gilt](#nur-wenn-eine-bedingung-gilt)
+  - [Wenn irgendein Fenster offen ist, und welche](#wenn-irgendein-fenster-offen-ist-und-welche)
   - [Mit Verzögerung, einmal am Tag oder nicht zu oft](#mit-verzögerung-einmal-am-tag-oder-nicht-zu-oft)
   - [Nach einem Hilferuf](#nach-einem-hilferuf)
   - [Eine Frage stellen](#eine-frage-stellen)
@@ -142,8 +146,8 @@ Jede Routine hat:
 
 | Teil | Was es ist | Beispiele |
 | --- | --- | --- |
-| **Ein Auslöser** | Was sie startet | eine Uhrzeit (jede Woche oder an Daten, die Du nennst), Sonnenaufgang oder -untergang, ein Gerät ändert sich, ein Wert überschreitet eine Schwelle, ein gesprochener Satz, die Antwort auf einen Hilferuf, die Antwort auf eine Frage, ein Geräuschereignis |
-| **Bedingungen** (optional) | Was beim Start außerdem gelten muss | nur zwischen 22 und 6 Uhr; nur nachts (zwischen Sonnenuntergang und Sonnenaufgang); nur wenn der Rollladen offen ist |
+| **Ein Auslöser** | Was sie startet | eine Uhrzeit (jede Woche oder an Daten, die Du nennst), Sonnenaufgang oder -untergang, ein Gerät ändert sich, ein Wert überschreitet eine Schwelle, ein gesprochener Satz, das Aktivierungswort, die Antwort auf einen Hilferuf, die Antwort auf eine Frage, ein Geräuschereignis |
+| **Bedingungen** (optional) | Was beim Start außerdem gelten muss | nur zwischen 22 und 6 Uhr; nur nachts (zwischen Sonnenuntergang und Sonnenaufgang); nur wenn der Rollladen offen ist; nur wenn irgendein Fenster offen ist |
 | **Optionen** (optional) | Wie sie läuft | erst 10 Minuten warten; höchstens einmal am Tag; mindestens eine Stunde zwischen zwei Läufen |
 | **Aktionen** (eine oder mehrere) | Was sie tut | ein Maestro-Befehl, eine gesprochene Nachricht, eine Ja/Nein-Frage, ein Satz an die KI (das Wetter, eine Suche), ein KNX-Wert, eine Wartezeit zwischen Aktionen |
 
@@ -241,6 +245,24 @@ auch ein normaler Maestro-Befehl, führt der Maestro den Befehl aus, und die
 Routine läuft zusätzlich. Eine gesprochene Antwort kann an den Satelliten
 gehen, der den Satz gehört hat.
 
+### Während Du mit Aragon sprichst (Aktivierungswort)
+
+Eine Routine kann starten, sobald ein Satellit das Aktivierungswort hört, noch
+bevor Du den Befehl sagst, und warten, bis das Gespräch zu Ende ist:
+
+- „Wenn im Wohnzimmer das Aktivierungswort gehört wird und der Ventilator an
+  ist, schalte den Ventilator aus, warte, bis das Gespräch zu Ende ist, und
+  schalte ihn wieder ein.“
+
+Das Gespräch ist zu Ende, wenn die Antwort gesprochen wurde, auch wenn AI Boost
+dafür ein paar Sekunden braucht, oder wenn nichts mehr gesagt wird. Nach einem
+Befehl ohne gesprochene Antwort dauert das einige Sekunden. Die Routine wartet
+höchstens eine Minute, auf Wunsch bis zu 10 Minuten.
+
+Nennst Du keinen Satelliten, startet die Routine an jedem Satelliten. Eine
+Routine merkt sich nicht, wie es vorher war: „und der Ventilator an ist“
+verhindert im Beispiel, dass sie einen Ventilator einschaltet, der aus war.
+
 ### Nur wenn eine Bedingung gilt
 
 - „Wenn die Haustür zwischen 22 und 6 Uhr aufgeht, schalte das Licht im Flur
@@ -268,6 +290,27 @@ Beispiel „nur nachts, zwischen Sonnenuntergang und Sonnenaufgang“.
 einen kennt. Tag und Nacht der Super Scenes sind feste Uhrzeiten, die auf der
 Maestro-Seite eingestellt werden; Tag und Nacht einer Routine richten sich nach
 der Sonne.
+
+### Wenn irgendein Fenster offen ist, und welche
+
+Eine Bedingung kann mehrere Geräte betrachten und gilt, wenn mindestens eines
+davon in einem Zustand ist. Ein gesprochener Text kann diese Geräte nennen:
+
+- „Wenn die Haustür aufgeht und irgendein Fenster offen ist, sag im Flur,
+  welche Fenster offen sind.“
+- „Sag jeden Tag um 22 Uhr im Wohnzimmer, welche Lichter noch an sind. Wenn
+  keines an ist, sag ‚Alle Lichter sind aus.‘“
+
+Die Routine sagt dann zum Beispiel: „Noch offen: das Küchenfenster, das
+Badfenster und die Balkontür.“ Ohne Text für „keines“ wird nichts gesagt, wenn
+nichts offen ist.
+
+Der Chat wählt die Geräte nach ihren Namen auf der Maestro-Seite aus und
+schreibt in der Sprache des Textes, wie sie ausgesprochen werden. Die Vorschau
+listet sie auf: Prüfe, ob alle Deine Fenster dabei sind. Ein später
+hinzugefügtes Fenster ist erst dabei, wenn Du die Routine änderst. Dafür
+braucht es Fenster- oder Türkontakte, die der Maestro kennt; gibt es keine,
+sagt der Chat es Dir.
 
 ### Mit Verzögerung, einmal am Tag oder nicht zu oft
 
@@ -381,7 +424,9 @@ Routine nicht „auf dem Satelliten, der es gehört hat“ antworten.
 - **Zwischen Aktionen warten**: „Schalte das Licht im Flur ein, warte 5
   Minuten, schalte es aus.“ Alle Wartezeiten einer Routine zusammen dauern
   höchstens eine Stunde. Startet der Maestro während einer Wartezeit neu, macht
-  die Routine danach weiter. Der Chat selbst kann nicht warten: Bei „Schalte das
+  die Routine danach weiter. Eine Routine kann auch warten, bis das Gespräch an
+  einem Satelliten zu Ende ist (siehe
+  [Während Du mit Aragon sprichst (Aktivierungswort)](#während-du-mit-aragon-sprichst-aktivierungswort)). Der Chat selbst kann nicht warten: Bei „Schalte das
   Licht ein, warte 5 Sekunden, schalte es aus“ schaltet er das Licht ein und
   bietet für den Rest eine Routine an.
 
@@ -443,6 +488,8 @@ mehr als einen üblichen Maestro braucht.
   offen‘ im Wohnzimmer.“ (Fensterkontakt)
 - „Wenn die Haustür aufgeht und es dunkel ist, schalte das Licht im Flur und in
   der Einfahrt ein.“ (Türkontakt)
+- „Wenn um 22:30 Uhr irgendein Fenster offen ist, sag im Schlafzimmer, welche
+  Fenster offen sind.“ (Fensterkontakte)
 
 ### Hilferuf und Pflege
 
@@ -518,6 +565,12 @@ Routine.
   zählt nicht.
 - **Eine Routine, die nach einer Antwort nur spricht**: Schreib den Text in
   die Frage selbst (eine Routine).
+- **Eine feste Wartezeit nach dem Aktivierungswort**: Die Vorschau schlägt vor,
+  stattdessen bis zum Ende des Gesprächs zu warten, denn eine längere Frage
+  dauert länger als die feste Zeit. Sie weist auch darauf hin, wenn die Routine
+  sprechen würde, während Du gerade den Befehl sagen willst.
+- **Eine ältere Voice Application**: Das Warten bis zum Ende des Gesprächs
+  dauert dann immer die volle Zeit. Aktualisiere sie auf der Maestro-Seite.
 - **Ein Satz an die KI, während AI Boost aus ist**: Es würden nur die eigenen
   Befehle des Maestro funktionieren.
 - **Eine Frage nicht in der zu Hause gesprochenen Sprache**: Sie wird mit der
@@ -568,6 +621,8 @@ statt etwas Ähnliches zu bauen.
   neu, bevor Du selbst etwas einspielst.
 - **Updates**: Wenn ein Aragon-Update die Bausteine der Routinen verbessert,
   werden Deine Routinen automatisch aus dem neu gebaut, dem Du zugestimmt hast.
+  Sie kommen auch von selbst zurück, nachdem die Aragon-Flows neu installiert
+  wurden.
 - **Kosten**: Routinen erstellen und ändern verwendet AI Boost, wie jede
   Chat-Nachricht. Eine Routine auszuführen nutzt AI Boost nicht.
 - **Der Chat ohne Routinen**: Öffne **MCP-Server**, schalte **Aragon

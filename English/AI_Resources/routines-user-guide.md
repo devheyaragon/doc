@@ -16,7 +16,9 @@ AI Boost. Routines need aragon-ai 2.3.6 or later; dates and waits between action
 Help call, question-answer and sound event triggers need aragon-ai 2.3.15 and the Voice Application of
 2026-12-19 or later. Questions and sentences for the AI need aragon-ai 2.3.16 and the Voice Application
 of 2026-12-20 or later. Day and night conditions, and the chat asking when the time or the devices are
-missing, need aragon-ai 2.3.19 or later.
+missing, need aragon-ai 2.3.19 or later. The wake word as a trigger, "any window is open" and naming the
+open windows need aragon-ai 2.3.22; waiting until the conversation is over also needs the Voice Application of
+2026-12-24 or later.
 
 ## Contents
 
@@ -32,7 +34,9 @@ missing, need aragon-ai 2.3.19 or later.
   - [When a value crosses a level](#when-a-value-crosses-a-level)
   - [When a KNX group address receives a value (for installers)](#when-a-knx-group-address-receives-a-value-for-installers)
   - [On a spoken phrase of your own](#on-a-spoken-phrase-of-your-own)
+  - [While you talk to Aragon (wake word)](#while-you-talk-to-aragon-wake-word)
   - [Only when a condition holds](#only-when-a-condition-holds)
+  - [If any window is open, and which ones](#if-any-window-is-open-and-which-ones)
   - [With a delay, once a day, or not too often](#with-a-delay-once-a-day-or-not-too-often)
   - [After a help call](#after-a-help-call)
   - [Asking a question](#asking-a-question)
@@ -133,8 +137,8 @@ Each routine has:
 
 | Part | What it is | Examples |
 | --- | --- | --- |
-| **One trigger** | What starts it | a time (every week, or on dates you name), sunrise or sunset, a device changing, a value crossing a level, a spoken phrase, the answer to a help call, the answer to a question, a sound event |
-| **Conditions** (optional) | What must also be true when it starts | only between 22:00 and 06:00; only at night (between sunset and sunrise); only if the shutter is open |
+| **One trigger** | What starts it | a time (every week, or on dates you name), sunrise or sunset, a device changing, a value crossing a level, a spoken phrase, the wake word, the answer to a help call, the answer to a question, a sound event |
+| **Conditions** (optional) | What must also be true when it starts | only between 22:00 and 06:00; only at night (between sunset and sunrise); only if the shutter is open; only if any window is open |
 | **Options** (optional) | How it runs | wait 10 minutes first; at most once a day; at least an hour between runs |
 | **Actions** (one or more) | What it does | a Maestro command, a spoken message, a yes/no question, a sentence for the AI (the weather, a look-up), a KNX value, a wait between actions |
 
@@ -228,6 +232,23 @@ also an ordinary Maestro command, the Maestro carries out the command and the
 routine runs as well. A spoken reply can go to the satellite that heard the
 phrase.
 
+### While you talk to Aragon (wake word)
+
+A routine can start as soon as a satellite hears the wake word, before you say
+the command, and wait until the conversation is over:
+
+- "When the wake word is heard in the living room and the fan is on, turn off
+  the fan, wait until the conversation is over and turn it on again."
+
+The conversation is over when the answer has been spoken, also when AI Boost
+needs a few seconds for it, or when nothing more will be said. After a command
+without a spoken answer this takes a few seconds. The routine waits at most one
+minute, or up to 10 minutes if you ask for it.
+
+Without a satellite in the request, the routine starts on every satellite. A
+routine does not remember how things were before: "and the fan is on" in the
+example keeps it from turning on a fan that was off.
+
 ### Only when a condition holds
 
 - "When the front door opens between 22:00 and 6:00, turn on the light in the
@@ -252,6 +273,26 @@ the edges, for example "only at night, between sunset and sunrise".
 "Dark in the room" uses a brightness sensor in that room, if the Maestro has
 one. The daytime and nighttime of Super Scenes are fixed times set on the
 Maestro page; a routine's day and night follow the sun.
+
+### If any window is open, and which ones
+
+A condition can look at several devices and hold when at least one of them is
+in a state. A spoken text can name the ones that are:
+
+- "When the front door opens and any window is open, say in the hallway which
+  windows are open."
+- "Every day at 22:00, say in the living room which lights are still on. If
+  none is on, say 'All lights are off.'"
+
+The routine then says, for example, "Still open: the kitchen window, the
+bathroom window and the balcony door." Without a text for "none", nothing is
+said when none is open.
+
+The chat chooses the devices by their names on the Maestro page and writes how
+they are spoken, in the language of the text. The preview lists them: check
+that all your windows are there. A window added later is not included until you
+change the routine. This needs window or door contacts that the Maestro knows;
+if there are none, the chat says so.
 
 ### With a delay, once a day, or not too often
 
@@ -356,7 +397,9 @@ satellite that heard it" for a sound.
   group address directly is possible in this chat only, for installers.
 - **Wait between actions**: "turn on the light in the hallway, wait 5 minutes,
   turn it off". All waits of a routine together last at most one hour. If the
-  Maestro restarts during a wait, the routine goes on afterwards. The chat
+  Maestro restarts during a wait, the routine goes on afterwards. A routine can
+  also wait until the conversation on a satellite is over (see
+  [While you talk to Aragon (wake word)](#while-you-talk-to-aragon-wake-word)). The chat
   itself cannot wait: for "turn on the light, wait 5 seconds, turn it off" it
   turns the light on and offers a routine for the rest.
 
@@ -414,6 +457,8 @@ satellite names. Each example says what it needs, if more than a usual Maestro.
   window is open' in the living room." (window contact)
 - "When the front door opens and it is dark, turn on the light in the hallway
   and in the driveway." (door contact)
+- "At 22:30, if any window is open, say in the bedroom which windows are open."
+  (window contacts)
 
 ### Help call and care
 
@@ -482,6 +527,12 @@ A change goes through the same preview and "yes" as a new routine.
   meet. A Super Scene set to "Never" is not counted.
 - **A routine that only speaks after an answer**: put the text in the question
   itself (one routine).
+- **A fixed wait after the wake word**: the preview suggests waiting until the
+  conversation is over instead, because a longer question would take more time
+  than the fixed wait. It also warns when the routine would speak while you are
+  about to say the command.
+- **An older Voice Application**: waiting until the conversation is over then
+  always takes the full time. Update it on the Maestro page.
 - **A sentence for the AI while AI Boost is off**: only the Maestro's own
   commands would work.
 - **A question not in the language spoken at home**: it is read with that
@@ -525,7 +576,8 @@ building something close.
   editor open while a routine is saved, reload it before you deploy anything
   yourself.
 - **Updates**: when an Aragon update improves the routine building blocks,
-  your routines are rebuilt automatically from what you agreed to.
+  your routines are rebuilt automatically from what you agreed to. They also
+  come back by themselves after the Aragon flows were installed again.
 - **Costs**: making and changing routines uses AI Boost, like every chat
   message. Running a routine does not use AI Boost.
 - **The chat without routines**: open **MCP Servers**, turn **Aragon Routines**
