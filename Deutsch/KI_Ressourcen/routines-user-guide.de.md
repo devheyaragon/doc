@@ -20,7 +20,7 @@ Voice Application vom 19.12.2026 oder neuer. Fragen und Sätze an die KI brauche
 Voice Application vom 20.12.2026 oder neuer. Bedingungen für Tag und Nacht und die Rückfrage, wenn Uhrzeit oder
 Geräte fehlen, brauchen aragon-ai 2.3.19 oder neuer. Das Aktivierungswort als Auslöser, „ein Fenster ist offen“ und
 das Nennen der offenen Fenster brauchen aragon-ai 2.3.22; das Warten bis zum Ende des Gesprächs braucht außerdem die
-Voice Application vom 24.12.2026 oder neuer.
+Voice Application vom 24.12.2026 oder neuer. Ein Gerät wieder so einzustellen wie vorher, braucht aragon-ai 2.3.23.
 
 ## Inhalt
 
@@ -37,6 +37,7 @@ Voice Application vom 24.12.2026 oder neuer.
   - [Wenn eine KNX-Gruppenadresse einen Wert erhält (für Installateure)](#wenn-eine-knx-gruppenadresse-einen-wert-erhält-für-installateure)
   - [Auf einen eigenen gesprochenen Satz](#auf-einen-eigenen-gesprochenen-satz)
   - [Während Du mit Aragon sprichst (Aktivierungswort)](#während-du-mit-aragon-sprichst-aktivierungswort)
+  - [Wieder so wie vorher](#wieder-so-wie-vorher)
   - [Nur wenn eine Bedingung gilt](#nur-wenn-eine-bedingung-gilt)
   - [Wenn irgendein Fenster offen ist, und welche](#wenn-irgendein-fenster-offen-ist-und-welche)
   - [Mit Verzögerung, einmal am Tag oder nicht zu oft](#mit-verzögerung-einmal-am-tag-oder-nicht-zu-oft)
@@ -259,9 +260,38 @@ dafür ein paar Sekunden braucht, oder wenn nichts mehr gesagt wird. Nach einem
 Befehl ohne gesprochene Antwort dauert das einige Sekunden. Die Routine wartet
 höchstens eine Minute, auf Wunsch bis zu 10 Minuten.
 
-Nennst Du keinen Satelliten, startet die Routine an jedem Satelliten. Eine
-Routine merkt sich nicht, wie es vorher war: „und der Ventilator an ist“
-verhindert im Beispiel, dass sie einen Ventilator einschaltet, der aus war.
+Nennst Du keinen Satelliten, startet die Routine an jedem Satelliten. Im
+Beispiel verhindert „und der Ventilator an ist“, dass die Routine einen
+Ventilator einschaltet, der aus war.
+
+### Wieder so wie vorher
+
+Eine Routine kann sich merken, wie ein Gerät war, und es später zurückstellen:
+die Helligkeit eines Dimmers, die Position eines Rollladens, die
+Solltemperatur oder Ein und Aus.
+
+- „Wenn im Wohnzimmer das Aktivierungswort gehört wird, dimme das Tischlicht auf
+  10 Prozent, solange ich mit Aragon spreche. Danach soll es wieder so sein wie
+  vorher.“
+- „Wenn das Fenster im Wohnzimmer aufgeht, stelle die Heizung dort auf 7 Grad.
+  Wenn es zugeht, stelle die Heizung wieder so ein wie vorher.“
+
+Aus dem zweiten Beispiel werden zwei Routinen, die zusammengehören: Behalte
+oder lösche beide.
+
+Änderst Du oder etwas anderes das Gerät in der Zwischenzeit, bleibt es so, wie
+es jetzt ist: Ein Licht, das Du während des Gesprächs ausschaltest, bleibt aus.
+
+Die Heizung wird immer auf die gemerkte Temperatur zurückgestellt, damit ein
+Raum nicht aus Versehen kalt bleibt. Das ersetzt auch eine Temperatur, die
+jemand bei offenem Fenster einstellt: Stelle die gewünschte Temperatur nach dem
+Schließen ein.
+
+Du kannst in der Anfrage das andere Verhalten verlangen; die Vorschau sagt,
+welches gilt.
+
+Das geht mit KNX-Geräten aus der Geräteliste des Maestro, nicht mit Musik,
+Szenen oder einem Fernseher.
 
 ### Nur wenn eine Bedingung gilt
 
@@ -490,6 +520,8 @@ mehr als einen üblichen Maestro braucht.
   der Einfahrt ein.“ (Türkontakt)
 - „Wenn um 22:30 Uhr irgendein Fenster offen ist, sag im Schlafzimmer, welche
   Fenster offen sind.“ (Fensterkontakte)
+- „Wenn das Fenster im Büro aufgeht, stelle die Heizung dort auf 7 Grad; wenn es
+  zugeht, stelle sie wieder so ein wie vorher.“ (Fensterkontakt, Thermostat)
 
 ### Hilferuf und Pflege
 
@@ -569,6 +601,9 @@ Routine.
   stattdessen bis zum Ende des Gesprächs zu warten, denn eine längere Frage
   dauert länger als die feste Zeit. Sie weist auch darauf hin, wenn die Routine
   sprechen würde, während Du gerade den Befehl sagen willst.
+- **Noch nichts stellt das Gerät zurück**, oder noch nichts merkt sich den Wert:
+  Die zweite von zwei zusammengehörenden Routinen fehlt noch. Speicherst Du
+  beide, ist alles in Ordnung.
 - **Eine ältere Voice Application**: Das Warten bis zum Ende des Gesprächs
   dauert dann immer die volle Zeit. Aktualisiere sie auf der Maestro-Seite.
 - **Ein Satz an die KI, während AI Boost aus ist**: Es würden nur die eigenen

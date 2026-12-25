@@ -20,7 +20,7 @@ nécessitent aragon-ai 2.3.16 et la Voice Application du 20/12/2026 ou plus réc
 et la question du chat quand l'heure ou les appareils manquent, nécessitent aragon-ai 2.3.19 ou plus récent.
 Le mot d'activation comme déclencheur, « une fenêtre est ouverte » et l'annonce des fenêtres ouvertes nécessitent
 aragon-ai 2.3.22 ; attendre la fin de la conversation nécessite aussi la Voice Application du 24/12/2026 ou plus
-récente.
+récente. Remettre un appareil comme avant nécessite aragon-ai 2.3.23.
 
 ## Sommaire
 
@@ -37,6 +37,7 @@ récente.
   - [Quand une adresse de groupe KNX reçoit une valeur (pour les installateurs)](#quand-une-adresse-de-groupe-knx-reçoit-une-valeur-pour-les-installateurs)
   - [Sur une phrase prononcée de votre choix](#sur-une-phrase-prononcée-de-votre-choix)
   - [Pendant que vous parlez à Aragon (mot d'activation)](#pendant-que-vous-parlez-à-aragon-mot-dactivation)
+  - [Remettre comme avant](#remettre-comme-avant)
   - [Seulement si une condition est remplie](#seulement-si-une-condition-est-remplie)
   - [Si une fenêtre est ouverte, et lesquelles](#si-une-fenêtre-est-ouverte-et-lesquelles)
   - [Avec un délai, une fois par jour, ou pas trop souvent](#avec-un-délai-une-fois-par-jour-ou-pas-trop-souvent)
@@ -261,9 +262,38 @@ besoin de quelques secondes, ou quand plus rien ne sera dit. Après une commande
 sans réponse parlée, cela prend quelques secondes. La routine attend au plus
 une minute, ou jusqu'à 10 minutes si vous le demandez.
 
-Si vous ne nommez pas de satellite, la routine se lance sur tous. Une routine
-ne retient pas l'état d'avant : dans l'exemple, « et que le ventilateur est
-allumé » évite d'allumer un ventilateur qui était éteint.
+Si vous ne nommez pas de satellite, la routine se lance sur tous. Dans
+l'exemple, « et que le ventilateur est allumé » évite d'allumer un ventilateur
+qui était éteint.
+
+### Remettre comme avant
+
+Une routine peut retenir l'état d'un appareil et le rétablir plus tard : la
+luminosité d'un variateur, la position d'un volet, la température de consigne,
+ou allumé et éteint.
+
+- « Quand le mot d'activation est entendu dans le salon, baisse la lumière de la
+  table à 10 pour cent pendant que je parle à Aragon, puis remets-la comme
+  avant. »
+- « Quand la fenêtre du salon s'ouvre, règle le chauffage du salon sur 7 degrés.
+  Quand elle se ferme, remets le chauffage comme avant. »
+
+Le deuxième exemple donne deux routines qui vont ensemble : gardez-les ou
+supprimez-les toutes les deux.
+
+Si vous ou autre chose changez l'appareil entre-temps, il reste comme il est
+maintenant : une lumière que vous éteignez pendant la conversation reste
+éteinte.
+
+Le chauffage est toujours remis à la température retenue, pour qu'une pièce ne
+reste pas froide par erreur. Cela remplace aussi une température réglée pendant
+que la fenêtre est ouverte : réglez la température voulue après l'avoir fermée.
+
+Vous pouvez demander l'autre comportement dans votre demande ; l'aperçu indique
+lequel s'applique.
+
+Cela marche avec les appareils KNX de la liste du Maestro, pas avec la musique,
+les scènes ou un téléviseur.
 
 ### Seulement si une condition est remplie
 
@@ -495,6 +525,8 @@ faut plus qu'un Maestro habituel.
   couloir et de l'allée. » (contact de porte)
 - « À 22h30, si l'une des fenêtres est ouverte, dis dans la chambre quelles
   fenêtres sont ouvertes. » (contacts de fenêtre)
+- « Quand la fenêtre du bureau s'ouvre, règle le chauffage du bureau sur 7 degrés ;
+  quand elle se ferme, remets-le comme avant. » (contact de fenêtre, thermostat)
 
 ### Appel à l'aide et soins
 
@@ -572,6 +604,9 @@ routine.
   plutôt la fin de la conversation, car une question plus longue dépasserait
   l'attente fixe. Il vous avertit aussi quand la routine parlerait au moment où
   vous allez dire la commande.
+- **Rien ne rétablit encore l'appareil**, ou rien ne le retient encore : la
+  deuxième des deux routines qui vont ensemble manque encore. Si vous
+  enregistrez les deux, tout va bien.
 - **Une Voice Application plus ancienne** : attendre la fin de la conversation
   prend alors toujours la durée maximale. Mettez-la à jour sur la page du
   Maestro.

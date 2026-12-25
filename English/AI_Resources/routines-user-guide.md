@@ -18,7 +18,7 @@ Help call, question-answer and sound event triggers need aragon-ai 2.3.15 and th
 of 2026-12-20 or later. Day and night conditions, and the chat asking when the time or the devices are
 missing, need aragon-ai 2.3.19 or later. The wake word as a trigger, "any window is open" and naming the
 open windows need aragon-ai 2.3.22; waiting until the conversation is over also needs the Voice Application of
-2026-12-24 or later.
+2026-12-24 or later. Setting a device back to how it was before needs aragon-ai 2.3.23.
 
 ## Contents
 
@@ -35,6 +35,7 @@ open windows need aragon-ai 2.3.22; waiting until the conversation is over also 
   - [When a KNX group address receives a value (for installers)](#when-a-knx-group-address-receives-a-value-for-installers)
   - [On a spoken phrase of your own](#on-a-spoken-phrase-of-your-own)
   - [While you talk to Aragon (wake word)](#while-you-talk-to-aragon-wake-word)
+  - [Back to how it was before](#back-to-how-it-was-before)
   - [Only when a condition holds](#only-when-a-condition-holds)
   - [If any window is open, and which ones](#if-any-window-is-open-and-which-ones)
   - [With a delay, once a day, or not too often](#with-a-delay-once-a-day-or-not-too-often)
@@ -245,9 +246,35 @@ needs a few seconds for it, or when nothing more will be said. After a command
 without a spoken answer this takes a few seconds. The routine waits at most one
 minute, or up to 10 minutes if you ask for it.
 
-Without a satellite in the request, the routine starts on every satellite. A
-routine does not remember how things were before: "and the fan is on" in the
-example keeps it from turning on a fan that was off.
+Without a satellite in the request, the routine starts on every satellite. In
+the example, "and the fan is on" keeps the routine from turning on a fan that
+was off.
+
+### Back to how it was before
+
+A routine can remember how a device was and set it back later: the brightness
+of a dimmer, the position of a shutter, the target temperature, or on and off.
+
+- "When the wake word is heard in the living room, dim the table light to 10
+  percent while I talk to Aragon, then set it back to how it was before."
+- "When the window in the living room opens, set the heating there to 7
+  degrees. When it closes, set the heating back to how it was before."
+
+The second example becomes two routines that belong together: keep or delete
+both.
+
+If you or something else changes the device in the meantime, it stays as it is
+now: a light you turn off while talking stays off.
+
+Heating is always set back to the remembered temperature, so that a room does
+not stay cold by mistake. This also replaces a temperature that someone sets
+while the window is open: set the temperature you want after closing it.
+
+You can ask for the other behaviour in the request; the preview says which one
+applies.
+
+This works for KNX devices in the Maestro's device list, not for music, scenes
+or a TV.
 
 ### Only when a condition holds
 
@@ -459,6 +486,8 @@ satellite names. Each example says what it needs, if more than a usual Maestro.
   and in the driveway." (door contact)
 - "At 22:30, if any window is open, say in the bedroom which windows are open."
   (window contacts)
+- "When the window in the office opens, set the heating there to 7 degrees; when
+  it closes, set it back to how it was before." (window contact, thermostat)
 
 ### Help call and care
 
@@ -531,6 +560,9 @@ A change goes through the same preview and "yes" as a new routine.
   conversation is over instead, because a longer question would take more time
   than the fixed wait. It also warns when the routine would speak while you are
   about to say the command.
+- **Nothing sets the device back yet**, or nothing remembers it yet: the second
+  of two routines that belong together is still missing. If you save both, all
+  is well.
 - **An older Voice Application**: waiting until the conversation is over then
   always takes the full time. Update it on the Maestro page.
 - **A sentence for the AI while AI Boost is off**: only the Maestro's own
