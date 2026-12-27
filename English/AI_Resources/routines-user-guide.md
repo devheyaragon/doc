@@ -18,7 +18,8 @@ Help call, question-answer and sound event triggers need aragon-ai 2.3.15 and th
 of 2026-12-20 or later. Day and night conditions, and the chat asking when the time or the devices are
 missing, need aragon-ai 2.3.19 or later. The wake word as a trigger, "any window is open" and naming the
 open windows need aragon-ai 2.3.22; waiting until the conversation is over also needs the Voice Application of
-2026-12-24 or later. Setting a device back to how it was before needs aragon-ai 2.3.23.
+2026-12-24 or later. Setting a device back to how it was before needs aragon-ai 2.3.23. Random times,
+periods, counting and waits of more than one hour need aragon-ai 2.3.25.
 
 ## Contents
 
@@ -29,6 +30,7 @@ open windows need aragon-ai 2.3.22; waiting until the conversation is over also 
 - [What a routine is made of](#what-a-routine-is-made-of)
 - [Examples by use case](#examples-by-use-case)
   - [At a time of day](#at-a-time-of-day)
+  - [For a period, or at a random time](#for-a-period-or-at-a-random-time)
   - [At sunrise, sunset, dawn, noon or dusk](#at-sunrise-sunset-dawn-noon-or-dusk)
   - [When a device changes](#when-a-device-changes)
   - [When a value crosses a level](#when-a-value-crosses-a-level)
@@ -38,6 +40,7 @@ open windows need aragon-ai 2.3.22; waiting until the conversation is over also 
   - [Back to how it was before](#back-to-how-it-was-before)
   - [Only when a condition holds](#only-when-a-condition-holds)
   - [If any window is open, and which ones](#if-any-window-is-open-and-which-ones)
+  - [Counting how often something happens](#counting-how-often-something-happens)
   - [With a delay, once a day, or not too often](#with-a-delay-once-a-day-or-not-too-often)
   - [After a help call](#after-a-help-call)
   - [Asking a question](#asking-a-question)
@@ -138,10 +141,10 @@ Each routine has:
 
 | Part | What it is | Examples |
 | --- | --- | --- |
-| **One trigger** | What starts it | a time (every week, or on dates you name), sunrise or sunset, a device changing, a value crossing a level, a spoken phrase, the wake word, the answer to a help call, the answer to a question, a sound event |
+| **One trigger** | What starts it | a time or a random time (every week, for a period, or on dates you name), sunrise or sunset, a device changing, a value crossing a level, a spoken phrase, the wake word, the answer to a help call, the answer to a question, a sound event |
 | **Conditions** (optional) | What must also be true when it starts | only between 22:00 and 06:00; only at night (between sunset and sunrise); only if the shutter is open; only if any window is open |
 | **Options** (optional) | How it runs | wait 10 minutes first; at most once a day; at least an hour between runs |
-| **Actions** (one or more) | What it does | a Maestro command, a spoken message, a yes/no question, a sentence for the AI (the weather, a look-up), a KNX value, a wait between actions |
+| **Actions** (one or more) | What it does | a Maestro command, a spoken message, a yes/no question, a sentence for the AI (the weather, a look-up), a KNX value, a wait between actions, counting |
 
 ## Examples by use case
 
@@ -168,6 +171,24 @@ sunset too. For "on at 17:00 and off at 23:00" the chat makes two routines with
 the same dates. Before saving, the chat asks what should happen after the last
 date: the routine can delete itself, or stay in the list as finished. A
 finished routine is paused; give it new dates to use it again, or delete it.
+
+### For a period, or at a random time
+
+- "For the next two weeks, turn on the living room lights between 17:00 and
+  19:00 every day. Turn off the lights 3 hours later."
+- "Until 15 January, close the shutters at sunset every day."
+- "On workdays from 1 to 26 February at 6:30, turn on the light in the kitchen."
+
+"Between 17:00 and 19:00" means once a day at a random time, a new one every
+day. This makes the house look lived in while you are away. The window must be
+within one day. If you mean "on at 17:00 and off at 19:00", say it like that.
+
+"3 hours later" counts from the random time. If you pause or delete the routine
+during these 3 hours, the lights stay on.
+
+A period can cover every day or the weekdays you name. The first and the last
+day are included, and the preview shows both dates. After the last day, the
+routine deletes itself or stays in the list as finished, as you choose.
 
 ### At sunrise, sunset, dawn, noon or dusk
 
@@ -321,6 +342,17 @@ that all your windows are there. A window added later is not included until you
 change the routine. This needs window or door contacts that the Maestro knows;
 if there are none, the chat says so.
 
+### Counting how often something happens
+
+- "Count how often the front door opens each day, and tell me at 21:00 in the
+  living room."
+
+The chat makes two routines that belong together: one counts, the other says the
+number, for example "Front door openings today: 5." Keep or delete both.
+
+The count starts at 0 again every midnight. Counts for a week or a month are not
+possible.
+
 ### With a delay, once a day, or not too often
 
 - "If the Sofa light is turned on between 22:00 and 6:00, turn it off again
@@ -423,7 +455,7 @@ satellite that heard it" for a sound.
 - **Write a KNX value** to a device, by device and command. Writing to a
   group address directly is possible in this chat only, for installers.
 - **Wait between actions**: "turn on the light in the hallway, wait 5 minutes,
-  turn it off". All waits of a routine together last at most one hour. If the
+  turn it off". All waits of a routine together last at most 12 hours. If the
   Maestro restarts during a wait, the routine goes on afterwards. A routine can
   also wait until the conversation on a satellite is over (see
   [While you talk to Aragon (wake word)](#while-you-talk-to-aragon-wake-word)). The chat
@@ -457,6 +489,8 @@ satellite names. Each example says what it needs, if more than a usual Maestro.
   23:00 turn them off." (two routines with the same dates)
 - "Every day from 1 to 7 January at 8:00, set the heating in the guest room to
   21 degrees." (heating control)
+- "While we are away until 9 January, turn on the light in the office between
+  18:00 and 20:00 every day, and turn it off 2 hours later." (random time)
 
 ### Lights, shutters and climate
 
@@ -560,6 +594,8 @@ A change goes through the same preview and "yes" as a new routine.
   conversation is over instead, because a longer question would take more time
   than the fixed wait. It also warns when the routine would speak while you are
   about to say the command.
+- **Nothing says the counter yet**, or nothing counts it yet: the second of two
+  routines that belong together is still missing. If you save both, all is well.
 - **Nothing sets the device back yet**, or nothing remembers it yet: the second
   of two routines that belong together is still missing. If you save both, all
   is well.

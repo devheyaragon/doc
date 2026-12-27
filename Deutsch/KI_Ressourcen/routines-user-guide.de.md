@@ -21,6 +21,7 @@ Voice Application vom 20.12.2026 oder neuer. Bedingungen für Tag und Nacht und 
 Geräte fehlen, brauchen aragon-ai 2.3.19 oder neuer. Das Aktivierungswort als Auslöser, „ein Fenster ist offen“ und
 das Nennen der offenen Fenster brauchen aragon-ai 2.3.22; das Warten bis zum Ende des Gesprächs braucht außerdem die
 Voice Application vom 24.12.2026 oder neuer. Ein Gerät wieder so einzustellen wie vorher, braucht aragon-ai 2.3.23.
+Zufällige Uhrzeiten, Zeiträume, Zählen und Wartezeiten über eine Stunde brauchen aragon-ai 2.3.25.
 
 ## Inhalt
 
@@ -31,6 +32,7 @@ Voice Application vom 24.12.2026 oder neuer. Ein Gerät wieder so einzustellen w
 - [Woraus eine Routine besteht](#woraus-eine-routine-besteht)
 - [Beispiele nach Anwendungsfall](#beispiele-nach-anwendungsfall)
   - [Zu einer Uhrzeit](#zu-einer-uhrzeit)
+  - [Für einen Zeitraum oder zu einer zufälligen Uhrzeit](#für-einen-zeitraum-oder-zu-einer-zufälligen-uhrzeit)
   - [Bei Sonnenaufgang, Sonnenuntergang, Morgendämmerung, Mittag oder Abenddämmerung](#bei-sonnenaufgang-sonnenuntergang-morgendämmerung-mittag-oder-abenddämmerung)
   - [Wenn sich ein Gerät ändert](#wenn-sich-ein-gerät-ändert)
   - [Wenn ein Wert eine Schwelle überschreitet](#wenn-ein-wert-eine-schwelle-überschreitet)
@@ -40,6 +42,7 @@ Voice Application vom 24.12.2026 oder neuer. Ein Gerät wieder so einzustellen w
   - [Wieder so wie vorher](#wieder-so-wie-vorher)
   - [Nur wenn eine Bedingung gilt](#nur-wenn-eine-bedingung-gilt)
   - [Wenn irgendein Fenster offen ist, und welche](#wenn-irgendein-fenster-offen-ist-und-welche)
+  - [Zählen, wie oft etwas geschieht](#zählen-wie-oft-etwas-geschieht)
   - [Mit Verzögerung, einmal am Tag oder nicht zu oft](#mit-verzögerung-einmal-am-tag-oder-nicht-zu-oft)
   - [Nach einem Hilferuf](#nach-einem-hilferuf)
   - [Eine Frage stellen](#eine-frage-stellen)
@@ -147,10 +150,10 @@ Jede Routine hat:
 
 | Teil | Was es ist | Beispiele |
 | --- | --- | --- |
-| **Ein Auslöser** | Was sie startet | eine Uhrzeit (jede Woche oder an Daten, die Du nennst), Sonnenaufgang oder -untergang, ein Gerät ändert sich, ein Wert überschreitet eine Schwelle, ein gesprochener Satz, das Aktivierungswort, die Antwort auf einen Hilferuf, die Antwort auf eine Frage, ein Geräuschereignis |
+| **Ein Auslöser** | Was sie startet | eine feste oder zufällige Uhrzeit (jede Woche, für einen Zeitraum oder an Daten, die Du nennst), Sonnenaufgang oder -untergang, ein Gerät ändert sich, ein Wert überschreitet eine Schwelle, ein gesprochener Satz, das Aktivierungswort, die Antwort auf einen Hilferuf, die Antwort auf eine Frage, ein Geräuschereignis |
 | **Bedingungen** (optional) | Was beim Start außerdem gelten muss | nur zwischen 22 und 6 Uhr; nur nachts (zwischen Sonnenuntergang und Sonnenaufgang); nur wenn der Rollladen offen ist; nur wenn irgendein Fenster offen ist |
 | **Optionen** (optional) | Wie sie läuft | erst 10 Minuten warten; höchstens einmal am Tag; mindestens eine Stunde zwischen zwei Läufen |
-| **Aktionen** (eine oder mehrere) | Was sie tut | ein Maestro-Befehl, eine gesprochene Nachricht, eine Ja/Nein-Frage, ein Satz an die KI (das Wetter, eine Suche), ein KNX-Wert, eine Wartezeit zwischen Aktionen |
+| **Aktionen** (eine oder mehrere) | Was sie tut | ein Maestro-Befehl, eine gesprochene Nachricht, eine Ja/Nein-Frage, ein Satz an die KI (das Wetter, eine Suche), ein KNX-Wert, eine Wartezeit zwischen Aktionen, Zählen |
 
 ## Beispiele nach Anwendungsfall
 
@@ -178,6 +181,27 @@ erstellt der Chat zwei Routinen mit denselben Daten. Vor dem Speichern fragt
 der Chat, was nach dem letzten Datum geschehen soll: Die Routine kann sich
 selbst löschen oder als beendet in der Liste bleiben. Eine beendete Routine ist
 pausiert; gib ihr neue Daten, um sie wieder zu nutzen, oder lösche sie.
+
+### Für einen Zeitraum oder zu einer zufälligen Uhrzeit
+
+- „Schalte in den nächsten zwei Wochen jeden Tag zwischen 17 und 19 Uhr das
+  Licht im Wohnzimmer ein. Schalte es 3 Stunden später wieder aus.“
+- „Schließe bis zum 15. Januar jeden Tag bei Sonnenuntergang die Rollläden.“
+- „Schalte vom 1. bis 26. Februar an Werktagen um 6:30 Uhr das Licht in der
+  Küche ein.“
+
+„Zwischen 17 und 19 Uhr“ bedeutet: einmal am Tag zu einer zufälligen Uhrzeit,
+jeden Tag zu einer neuen. So wirkt das Haus bewohnt, während Du weg bist. Das
+Zeitfenster muss innerhalb eines Tages liegen. Meinst Du „um 17 Uhr ein und um
+19 Uhr aus“, sag es so.
+
+„3 Stunden später“ zählt ab der zufälligen Uhrzeit. Pausierst oder löschst Du
+die Routine in diesen 3 Stunden, bleibt das Licht an.
+
+Ein Zeitraum kann jeden Tag umfassen oder die Wochentage, die Du nennst. Der
+erste und der letzte Tag zählen mit, und die Vorschau zeigt beide Daten. Nach
+dem letzten Tag löscht sich die Routine selbst oder bleibt als beendet in der
+Liste, wie Du es willst.
 
 ### Bei Sonnenaufgang, Sonnenuntergang, Morgendämmerung, Mittag oder Abenddämmerung
 
@@ -342,6 +366,18 @@ hinzugefügtes Fenster ist erst dabei, wenn Du die Routine änderst. Dafür
 braucht es Fenster- oder Türkontakte, die der Maestro kennt; gibt es keine,
 sagt der Chat es Dir.
 
+### Zählen, wie oft etwas geschieht
+
+- „Zähle, wie oft die Haustür jeden Tag geöffnet wird, und sag es mir um 21 Uhr
+  im Wohnzimmer.“
+
+Der Chat erstellt zwei Routinen, die zusammengehören: Eine zählt, die andere
+sagt die Zahl, zum Beispiel „Haustür heute geöffnet: 5 Mal.“ Behalte oder lösche
+beide.
+
+Der Zähler beginnt jeden Tag um Mitternacht wieder bei 0. Zählen über eine Woche
+oder einen Monat ist nicht möglich.
+
 ### Mit Verzögerung, einmal am Tag oder nicht zu oft
 
 - „Wenn das Licht Sofa zwischen 22 und 6 Uhr eingeschaltet wird, schalte es
@@ -453,7 +489,7 @@ Routine nicht „auf dem Satelliten, der es gehört hat“ antworten.
   Installateure.
 - **Zwischen Aktionen warten**: „Schalte das Licht im Flur ein, warte 5
   Minuten, schalte es aus.“ Alle Wartezeiten einer Routine zusammen dauern
-  höchstens eine Stunde. Startet der Maestro während einer Wartezeit neu, macht
+  höchstens 12 Stunden. Startet der Maestro während einer Wartezeit neu, macht
   die Routine danach weiter. Eine Routine kann auch warten, bis das Gespräch an
   einem Satelliten zu Ende ist (siehe
   [Während Du mit Aragon sprichst (Aktivierungswort)](#während-du-mit-aragon-sprichst-aktivierungswort)). Der Chat selbst kann nicht warten: Bei „Schalte das
@@ -491,6 +527,8 @@ mehr als einen üblichen Maestro braucht.
   23 Uhr wieder aus.“ (zwei Routinen mit denselben Daten)
 - „Stelle vom 1. bis 7. Januar jeden Tag um 8 Uhr die Heizung im Gästezimmer
   auf 21 Grad.“ (Heizungssteuerung)
+- „Wir sind bis zum 9. Januar weg: Schalte jeden Tag zwischen 18 und 20 Uhr das
+  Licht im Büro ein und 2 Stunden später wieder aus.“ (zufällige Uhrzeit)
 
 ### Licht, Rollläden und Klima
 
@@ -601,6 +639,9 @@ Routine.
   stattdessen bis zum Ende des Gesprächs zu warten, denn eine längere Frage
   dauert länger als die feste Zeit. Sie weist auch darauf hin, wenn die Routine
   sprechen würde, während Du gerade den Befehl sagen willst.
+- **Noch nichts sagt den Zähler an**, oder noch nichts zählt ihn: Die zweite von
+  zwei zusammengehörenden Routinen fehlt noch. Speicherst Du beide, ist alles in
+  Ordnung.
 - **Noch nichts stellt das Gerät zurück**, oder noch nichts merkt sich den Wert:
   Die zweite von zwei zusammengehörenden Routinen fehlt noch. Speicherst Du
   beide, ist alles in Ordnung.

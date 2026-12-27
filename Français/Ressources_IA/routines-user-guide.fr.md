@@ -20,7 +20,8 @@ nécessitent aragon-ai 2.3.16 et la Voice Application du 20/12/2026 ou plus réc
 et la question du chat quand l'heure ou les appareils manquent, nécessitent aragon-ai 2.3.19 ou plus récent.
 Le mot d'activation comme déclencheur, « une fenêtre est ouverte » et l'annonce des fenêtres ouvertes nécessitent
 aragon-ai 2.3.22 ; attendre la fin de la conversation nécessite aussi la Voice Application du 24/12/2026 ou plus
-récente. Remettre un appareil comme avant nécessite aragon-ai 2.3.23.
+récente. Remettre un appareil comme avant nécessite aragon-ai 2.3.23. Les heures au hasard, les périodes, le comptage
+et les attentes de plus d'une heure nécessitent aragon-ai 2.3.25.
 
 ## Sommaire
 
@@ -31,6 +32,7 @@ récente. Remettre un appareil comme avant nécessite aragon-ai 2.3.23.
 - [De quoi se compose une routine](#de-quoi-se-compose-une-routine)
 - [Exemples par cas d'usage](#exemples-par-cas-dusage)
   - [À une heure de la journée](#à-une-heure-de-la-journée)
+  - [Pendant une période, ou à une heure au hasard](#pendant-une-période-ou-à-une-heure-au-hasard)
   - [Au lever ou au coucher du soleil, à l'aube, à midi ou au crépuscule](#au-lever-ou-au-coucher-du-soleil-à-laube-à-midi-ou-au-crépuscule)
   - [Quand un appareil change](#quand-un-appareil-change)
   - [Quand une valeur franchit un seuil](#quand-une-valeur-franchit-un-seuil)
@@ -40,6 +42,7 @@ récente. Remettre un appareil comme avant nécessite aragon-ai 2.3.23.
   - [Remettre comme avant](#remettre-comme-avant)
   - [Seulement si une condition est remplie](#seulement-si-une-condition-est-remplie)
   - [Si une fenêtre est ouverte, et lesquelles](#si-une-fenêtre-est-ouverte-et-lesquelles)
+  - [Compter combien de fois quelque chose arrive](#compter-combien-de-fois-quelque-chose-arrive)
   - [Avec un délai, une fois par jour, ou pas trop souvent](#avec-un-délai-une-fois-par-jour-ou-pas-trop-souvent)
   - [Après un appel à l'aide](#après-un-appel-à-laide)
   - [Poser une question](#poser-une-question)
@@ -147,10 +150,10 @@ Chaque routine a :
 
 | Partie | Ce que c'est | Exemples |
 | --- | --- | --- |
-| **Un déclencheur** | Ce qui la lance | une heure (chaque semaine ou aux dates que vous indiquez), le lever ou le coucher du soleil, un appareil qui change, une valeur qui franchit un seuil, une phrase prononcée, le mot d'activation, la réponse à un appel à l'aide, la réponse à une question, un événement sonore |
+| **Un déclencheur** | Ce qui la lance | une heure fixe ou au hasard (chaque semaine, pendant une période ou aux dates que vous indiquez), le lever ou le coucher du soleil, un appareil qui change, une valeur qui franchit un seuil, une phrase prononcée, le mot d'activation, la réponse à un appel à l'aide, la réponse à une question, un événement sonore |
 | **Conditions** (facultatif) | Ce qui doit aussi être vrai au lancement | seulement entre 22h et 6h ; seulement la nuit (entre le coucher et le lever du soleil) ; seulement si le volet est ouvert ; seulement si l'une des fenêtres est ouverte |
 | **Options** (facultatif) | Comment elle s'exécute | attendre d'abord 10 minutes ; au plus une fois par jour ; au moins une heure entre deux exécutions |
-| **Actions** (une ou plusieurs) | Ce qu'elle fait | une commande du Maestro, un message parlé, une question oui/non, une phrase pour l'IA (la météo, une recherche), une valeur KNX, une attente entre deux actions |
+| **Actions** (une ou plusieurs) | Ce qu'elle fait | une commande du Maestro, un message parlé, une question oui/non, une phrase pour l'IA (la météo, une recherche), une valeur KNX, une attente entre deux actions, compter |
 
 ## Exemples par cas d'usage
 
@@ -179,6 +182,28 @@ Avant l'enregistrement, le chat demande ce qui doit se passer après la dernièr
 date : la routine peut se supprimer elle-même, ou rester dans la liste comme
 terminée. Une routine terminée est en pause ; donnez-lui de nouvelles dates pour
 la réutiliser, ou supprimez-la.
+
+### Pendant une période, ou à une heure au hasard
+
+- « Pendant les deux prochaines semaines, allume les lumières du salon entre 17h
+  et 19h chaque jour. Éteins-les 3 heures plus tard. »
+- « Jusqu'au 15 janvier, ferme les volets chaque jour au coucher du soleil. »
+- « Du 1er au 26 février, les jours de semaine à 6h30, allume la lumière de la
+  cuisine. »
+
+« Entre 17h et 19h » veut dire une fois par jour à une heure au hasard,
+différente chaque jour. La maison paraît ainsi habitée pendant votre absence. La
+plage doit tenir dans une même journée. Si vous voulez « allumer à 17h et
+éteindre à 19h », dites-le ainsi.
+
+« 3 heures plus tard » compte à partir de l'heure tirée au hasard. Si vous mettez
+la routine en pause ou la supprimez pendant ces 3 heures, les lumières restent
+allumées.
+
+Une période peut couvrir tous les jours ou les jours de la semaine que vous
+nommez. Le premier et le dernier jour sont compris, et l'aperçu indique les deux
+dates. Après le dernier jour, la routine se supprime elle-même ou reste dans la
+liste comme terminée, selon votre choix.
 
 ### Au lever ou au coucher du soleil, à l'aube, à midi ou au crépuscule
 
@@ -346,6 +371,18 @@ tard n'est pas incluse tant que vous ne modifiez pas la routine. Il faut pour
 cela des contacts de fenêtre ou de porte connus du Maestro ; s'il n'y en a pas,
 le chat vous le dit.
 
+### Compter combien de fois quelque chose arrive
+
+- « Compte combien de fois la porte d'entrée s'ouvre chaque jour, et dis-le-moi à
+  21h dans le salon. »
+
+Le chat crée deux routines qui vont ensemble : l'une compte, l'autre dit le
+nombre, par exemple « Ouvertures de la porte d'entrée aujourd'hui : 5. »
+Gardez-les ou supprimez-les toutes les deux.
+
+Le compteur repart de 0 chaque jour à minuit. Compter sur une semaine ou un mois
+n'est pas possible.
+
 ### Avec un délai, une fois par jour, ou pas trop souvent
 
 - « Si la lumière Sofa est allumée entre 22h et 6h, éteins-la de nouveau après
@@ -457,8 +494,8 @@ ne peut pas répondre « sur le satellite qui l'a entendu ».
   directement sur une adresse de groupe n'est possible que dans ce chat, pour
   les installateurs.
 - **Attendre entre deux actions** : « allume la lumière du couloir, attends
-  5 minutes, éteins-la ». Toutes les attentes d'une routine durent au plus une
-  heure au total. Si le Maestro redémarre pendant une attente, la routine
+  5 minutes, éteins-la ». Toutes les attentes d'une routine durent au plus
+  12 heures au total. Si le Maestro redémarre pendant une attente, la routine
   continue ensuite. Une routine peut aussi attendre la fin de la conversation
   sur un satellite (voir
   [Pendant que vous parlez à Aragon (mot d'activation)](#pendant-que-vous-parlez-à-aragon-mot-dactivation)). Le chat lui-même ne peut pas attendre : pour « allume la
@@ -494,6 +531,8 @@ faut plus qu'un Maestro habituel.
   éteins-les. » (deux routines avec les mêmes dates)
 - « Chaque jour du 1er au 7 janvier à 8h, règle le chauffage de la chambre
   d'amis à 21 degrés. » (commande du chauffage)
+- « Nous sommes absents jusqu'au 9 janvier : allume la lumière du bureau entre 18h
+  et 20h chaque jour, et éteins-la 2 heures plus tard. » (heure au hasard)
 
 ### Lumières, volets et climat
 
@@ -604,6 +643,9 @@ routine.
   plutôt la fin de la conversation, car une question plus longue dépasserait
   l'attente fixe. Il vous avertit aussi quand la routine parlerait au moment où
   vous allez dire la commande.
+- **Rien ne dit encore le compteur**, ou rien ne le compte encore : la deuxième
+  des deux routines qui vont ensemble manque encore. Si vous enregistrez les
+  deux, tout va bien.
 - **Rien ne rétablit encore l'appareil**, ou rien ne le retient encore : la
   deuxième des deux routines qui vont ensemble manque encore. Si vous
   enregistrez les deux, tout va bien.
