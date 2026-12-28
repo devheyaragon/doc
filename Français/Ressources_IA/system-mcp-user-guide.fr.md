@@ -24,7 +24,7 @@ Il y a deux façons de l'utiliser :
 
 | Domaine | Ce que l'assistant peut voir |
 | ----------- | ------------------------------------------------------------ |
-| État | Le contrôle complet du Maestro : paquets, services, ports, modèles vocaux, l'assistant IA, AI Boost, espace disque et mémoire |
+| État | Le contrôle complet du Maestro : paquets, services, ports, modèles vocaux, l'assistant IA, AI Boost, le service d'alarme, espace disque et mémoire ; l'emplacement réglé sur la page du Maestro |
 | Erreurs | Avertissements et erreurs dans les journaux de chaque service Aragon, avec le moment de chacun |
 | Changements | Changements de langue, entraînement vocal, réglages d'AI Boost enregistrés, redémarrages (et leur cause), connexions, la dernière mise à jour et ce qu'elle a changé |
 | Performances | Processeur, mémoire, swap et température des dernières heures, et le programme à l'origine d'un pic |
@@ -42,6 +42,9 @@ informations vont au service d'AI Boost (Scaleway à Paris, UE) ; avec Mistral V
 (une entreprise établie dans l'UE, qui héberge les données dans l'UE par
 défaut) ; avec Claude, à Anthropic ; avec un autre assistant, à l'entreprise
 qui le fournit.
+
+Cela comprend l'emplacement réglé sur la page du Maestro, uniquement la ville et le pays
+(depuis aragon-ai 2.3.26). Il figure aussi dans le rapport de support.
 
 Jamais partagés :
 

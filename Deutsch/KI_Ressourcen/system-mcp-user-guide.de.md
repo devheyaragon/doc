@@ -25,7 +25,7 @@ Es gibt zwei Wege, ihn zu nutzen:
 
 | Bereich | Was der Assistent sehen kann |
 | ----------- | ------------------------------------------------------------ |
-| Zustand | Die vollständige Zustandsprüfung des Maestro: Pakete, Dienste, Ports, Sprachmodelle, der KI-Assistent, AI Boost, Speicherplatz und Arbeitsspeicher |
+| Zustand | Die vollständige Zustandsprüfung des Maestro: Pakete, Dienste, Ports, Sprachmodelle, der KI-Assistent, AI Boost, der Alarmdienst, Speicherplatz und Arbeitsspeicher; der Standort, der auf der Maestro-Seite eingestellt ist |
 | Fehler | Warnungen und Fehler in den Protokollen jedes Aragon-Dienstes, jeweils mit dem Zeitpunkt |
 | Änderungen | Sprachwechsel, Sprachtraining, gespeicherte AI-Boost-Einstellungen, Neustarts (und was sie ausgelöst hat), Anmeldungen, das letzte Update und was es geändert hat |
 | Leistung | CPU, Arbeitsspeicher, Auslagerung und Temperatur der letzten Stunden, und welches Programm eine Spitze verursacht hat |
@@ -42,6 +42,9 @@ ohne ihre geheimen Werte, und Protokollzeilen. Im Aragon-Chat gehen diese
 Informationen an den Dienst von AI Boost (Scaleway in Paris, EU); über Mistral Vibe an Mistral AI (ein
 Unternehmen mit Sitz in der EU, das Daten standardmäßig in der EU hostet);
 über Claude an Anthropic; über einen anderen Assistenten an dessen Anbieter.
+
+Dazu gehört der Standort, der auf der Maestro-Seite eingestellt ist, aber nur Stadt
+und Land (seit aragon-ai 2.3.26). Er steht auch im Support-Bericht.
 
 Nie geteilt werden:
 

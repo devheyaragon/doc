@@ -21,7 +21,8 @@ et la question du chat quand l'heure ou les appareils manquent, nécessitent ara
 Le mot d'activation comme déclencheur, « une fenêtre est ouverte » et l'annonce des fenêtres ouvertes nécessitent
 aragon-ai 2.3.22 ; attendre la fin de la conversation nécessite aussi la Voice Application du 24/12/2026 ou plus
 récente. Remettre un appareil comme avant nécessite aragon-ai 2.3.23. Les heures au hasard, les périodes, le comptage
-et les attentes de plus d'une heure nécessitent aragon-ai 2.3.25.
+et les attentes de plus d'une heure nécessitent aragon-ai 2.3.25. Les alarmes sur le téléphone et les e-mails
+nécessitent aragon-ai 2.3.26 et aragon-maestro 2.11.0.
 
 ## Sommaire
 
@@ -55,6 +56,8 @@ et les attentes de plus d'une heure nécessitent aragon-ai 2.3.25.
   - [Lumières, volets et climat](#lumières-volets-et-climat)
   - [Portes, fenêtres et présence](#portes-fenêtres-et-présence)
   - [Appel à l'aide et soins](#appel-à-laide-et-soins)
+  - [Alarmes sur le téléphone](#alarmes-sur-le-téléphone)
+  - [E-mails](#e-mails)
   - [Questions pour l'IA (AI Boost)](#questions-pour-lia-ai-boost)
   - [Sons (détection des sons)](#sons-détection-des-sons)
   - [Attentes et délais](#attentes-et-délais)
@@ -586,6 +589,30 @@ faut plus qu'un Maestro habituel.
 - « Si personne ne répond à la question du médicament, dis "Pense à ton
   médicament du soir" sur tous les satellites. »
 
+### Alarmes sur le téléphone
+
+Le service d'alarme doit être configuré avec vos contacts : voir
+[Service d'alarme Aragon](alarm-service-user-guide.fr.md).
+
+- « Quand le capteur d'eau de la cuisine détecte de l'eau, envoie une alarme
+  d'urgence "Fuite d'eau dans la cuisine". » (capteur d'eau KNX) Une alarme
+  d'urgence se répète sur les téléphones jusqu'à ce que quelqu'un la confirme.
+- « Quand le congélateur de la cave dépasse -10 degrés pendant 30 minutes, envoie
+  une alarme "Le congélateur se réchauffe". » (capteur de température)
+
+### E-mails
+
+Gmail doit être configuré dans le service d'alarme, avec les adresses auxquelles les
+routines peuvent écrire : voir [Service d'alarme Aragon](alarm-service-user-guide.fr.md).
+
+- « Chaque jour à 6h, envoie un e-mail à anna@example.com avec un rapport sur les
+  problèmes du système Aragon. » Vous recevez un court résumé, même sans problème :
+  si aucun e-mail n'arrive, vérifiez le Maestro ou sa connexion internet.
+- « Chaque lundi à 6h, envoie un rapport technique détaillé du système Aragon à
+  service@example.com. » Le rapport détaillé indique chaque contrôle.
+- « Le 31 décembre à 18h, envoie un e-mail à anna@example.com : "Pensez à arrêter la
+  pompe". »
+
 ### Questions pour l'IA (AI Boost)
 
 - « Chaque jour à 7h, lis la météo du jour sur le satellite de la cuisine. »
@@ -689,7 +716,8 @@ routine.
   Une routine peut lire la météo à voix haute (voir [La météo, une recherche ou les actualités](#la-météo-une-recherche-ou-les-actualités)).
 - Modifier les Super Scenes ou les anciennes règles créées avec ha-rules. Une
   routine peut lancer une Super Scene par sa commande vocale.
-- Envoyer des e-mails ou des messages vers des téléphones.
+- Des rapports par e-mail sur la maison, par exemple la consommation d'énergie ou les
+  températures.
 
 Le chat vous le dit quand vous demandez quelque chose qu'une routine ne peut
 pas faire, au lieu de construire quelque chose d'approchant.

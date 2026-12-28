@@ -19,7 +19,8 @@ of 2026-12-20 or later. Day and night conditions, and the chat asking when the t
 missing, need aragon-ai 2.3.19 or later. The wake word as a trigger, "any window is open" and naming the
 open windows need aragon-ai 2.3.22; waiting until the conversation is over also needs the Voice Application of
 2026-12-24 or later. Setting a device back to how it was before needs aragon-ai 2.3.23. Random times,
-periods, counting and waits of more than one hour need aragon-ai 2.3.25.
+periods, counting and waits of more than one hour need aragon-ai 2.3.25. Alarms to phones and emails need
+aragon-ai 2.3.26 and aragon-maestro 2.11.0.
 
 ## Contents
 
@@ -53,6 +54,8 @@ periods, counting and waits of more than one hour need aragon-ai 2.3.25.
   - [Lights, shutters and climate](#lights-shutters-and-climate)
   - [Doors, windows and presence](#doors-windows-and-presence)
   - [Help call and care](#help-call-and-care)
+  - [Alarms to phones](#alarms-to-phones)
+  - [Emails](#emails)
   - [Questions for the AI (AI Boost)](#questions-for-the-ai-ai-boost)
   - [Sounds (Sound Event Detection)](#sounds-sound-event-detection)
   - [Waits and delays](#waits-and-delays)
@@ -539,6 +542,30 @@ satellite names. Each example says what it needs, if more than a usual Maestro.
 - "If nobody answers the medicine question, say 'Remember your evening
   medicine' on all satellites."
 
+### Alarms to phones
+
+These need the alarm service to be set up with your contacts: see
+[Aragon Alarm Service](alarm-service-user-guide.md).
+
+- "When the water sensor in the kitchen detects water, send an emergency alarm
+  'Water leak in the kitchen'." (water sensor on KNX) An emergency alarm
+  repeats on the phones until somebody confirms it.
+- "When the freezer in the cellar goes above -10 degrees for 30 minutes, send
+  an alarm 'The freezer is getting warm'." (temperature sensor)
+
+### Emails
+
+These need Gmail to be set up in the alarm service, with the addresses that
+routines may write to: see [Aragon Alarm Service](alarm-service-user-guide.md).
+
+- "Every day at 6:00, send an email to anna@example.com with a report of any
+  issues on the Aragon system." You get a short summary, also when there are no
+  issues: when no email comes, look at the Maestro or its internet connection.
+- "Every Monday at 6:00, send a detailed technical report of the Aragon system to
+  service@example.com." The detailed report lists every check.
+- "On December 31 at 18:00, send an email to anna@example.com: 'Remember to
+  switch off the pump'."
+
 ### Questions for the AI (AI Boost)
 
 - "Every day at 7:00, read the weather forecast for today on the kitchen
@@ -631,7 +658,7 @@ A change goes through the same preview and "yes" as a new routine.
   can read the forecast aloud (see [The weather, a look-up or the news](#the-weather-a-look-up-or-the-news)).
 - Changing Super Scenes or older rules made with ha-rules. A routine can start a
   Super Scene by its voice command.
-- Sending e-mails or messages to phones.
+- Reports by email about the house, for example energy use or temperatures.
 
 The chat says so when you ask for something a routine cannot do, instead of
 building something close.

@@ -22,6 +22,7 @@ Geräte fehlen, brauchen aragon-ai 2.3.19 oder neuer. Das Aktivierungswort als A
 das Nennen der offenen Fenster brauchen aragon-ai 2.3.22; das Warten bis zum Ende des Gesprächs braucht außerdem die
 Voice Application vom 24.12.2026 oder neuer. Ein Gerät wieder so einzustellen wie vorher, braucht aragon-ai 2.3.23.
 Zufällige Uhrzeiten, Zeiträume, Zählen und Wartezeiten über eine Stunde brauchen aragon-ai 2.3.25.
+Alarme aufs Smartphone und E-Mails brauchen aragon-ai 2.3.26 und aragon-maestro 2.11.0.
 
 ## Inhalt
 
@@ -55,6 +56,8 @@ Zufällige Uhrzeiten, Zeiträume, Zählen und Wartezeiten über eine Stunde brau
   - [Licht, Rollläden und Klima](#licht-rollläden-und-klima)
   - [Türen, Fenster und Anwesenheit](#türen-fenster-und-anwesenheit)
   - [Hilferuf und Pflege](#hilferuf-und-pflege)
+  - [Alarme aufs Smartphone](#alarme-aufs-smartphone)
+  - [E-Mails](#e-mails)
   - [Fragen an die KI (AI Boost)](#fragen-an-die-ki-ai-boost)
   - [Geräusche (Geräuscherkennung)](#geräusche-geräuscherkennung)
   - [Warten und Verzögerungen](#warten-und-verzögerungen)
@@ -579,6 +582,31 @@ mehr als einen üblichen Maestro braucht.
 - „Wenn niemand auf die Medizin-Frage antwortet, sag ‚Denk an Deine
   Abendmedizin‘ auf allen Satelliten.“
 
+### Alarme aufs Smartphone
+
+Dafür muss der Alarmdienst mit Deinen Kontakten eingerichtet sein: siehe
+[Aragon-Alarmdienst](alarm-service-user-guide.de.md).
+
+- „Wenn der Wassersensor in der Küche Wasser meldet, sende einen Notfallalarm
+  ‚Wasser in der Küche‘.“ (Wassersensor über KNX) Ein Notfallalarm wiederholt sich
+  auf den Smartphones, bis jemand ihn bestätigt.
+- „Wenn die Gefriertruhe im Keller 30 Minuten lang über -10 Grad liegt, sende einen
+  Alarm ‚Die Gefriertruhe wird warm‘.“ (Temperatursensor)
+
+### E-Mails
+
+Dafür muss im Alarmdienst Gmail eingerichtet sein, mit den Adressen, an die
+Routinen schreiben dürfen: siehe [Aragon-Alarmdienst](alarm-service-user-guide.de.md).
+
+- „Sende jeden Tag um 6 Uhr eine E-Mail an anna@example.com mit einem Bericht über
+  Probleme des Aragon-Systems.“ Du erhältst eine kurze Zusammenfassung, auch wenn es
+  keine Probleme gibt: Kommt keine E-Mail, sieh nach dem Maestro oder seiner
+  Internetverbindung.
+- „Sende jeden Montag um 6 Uhr einen ausführlichen technischen Bericht über das
+  Aragon-System an service@example.com.“ Der ausführliche Bericht nennt jede Prüfung.
+- „Sende am 31. Dezember um 18 Uhr eine E-Mail an anna@example.com: ‚Denk daran, die
+  Pumpe auszuschalten‘.“
+
 ### Fragen an die KI (AI Boost)
 
 - „Lies jeden Tag um 7 Uhr die Wettervorhersage für heute auf dem Satelliten in
@@ -683,7 +711,7 @@ Routine.
   kann die Vorhersage vorlesen (siehe [Das Wetter, eine Suche oder die Nachrichten](#das-wetter-eine-suche-oder-die-nachrichten)).
 - Super Scenes oder ältere, mit ha-rules erstellte Regeln ändern. Eine Routine
   kann eine Super Scene über ihren Sprachbefehl starten.
-- E-Mails oder Nachrichten an Smartphones senden.
+- Berichte per E-Mail über das Haus, zum Beispiel Energieverbrauch oder Temperaturen.
 
 Der Chat sagt es Dir, wenn Du etwas verlangst, was eine Routine nicht kann,
 statt etwas Ähnliches zu bauen.
