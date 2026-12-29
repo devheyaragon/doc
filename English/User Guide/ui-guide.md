@@ -46,7 +46,7 @@ window.
 | | **Satellites** | Satellites and sound events |
 | | **Location and time** | City, time zone and time |
 | **Voice** | **Recognition** | What Aragon hears, language of the voice commands, fine-tuning |
-| | **Voices** | Voice of the Maestro, online voice |
+| | **Voices** | Voice of the Maestro, voice of the language spoken at home, online voice |
 | **AI** | **AI Boost** | AI service on the internet, web search |
 | | **AI assistants** | Aragon AI Chat, Talk to Home, Aragon Control MCP |
 | **Automation** | **Automations** | Routines, Super Scenes, rules, presence |
@@ -90,8 +90,8 @@ that it is off or not known.
    in the list of rooms of the gateway, or the satellite does not answer.
 3. Click **Settings** beside a satellite. The dialog **Satellite Settings**
    opens.
-4. **Sound Events**: choose the rooms where sounds are detected. It needs at
-   least one satellite whose **Wakeword system** is set to Centralized.
+4. **Sound Events**: choose the room where sounds are detected (one room). It
+   needs at least one satellite whose **Wakeword system** is set to Centralized.
    **Sound Event Charts** shows the sounds that were detected.
 
 In **Satellite Settings**:
@@ -139,13 +139,16 @@ spoken in other languages too.
 | **Restart Voice App** | Restarts the voice application without restarting the Maestro. The first thing to try when voice control stops reacting. |
 | **Change the language** | Changes the language you speak to Aragon in: English, German or French. The voice assistant for that language is installed; Aragon does not react for a few minutes. |
 | **Set rapid or thoughtful** | Sets how long Aragon waits for you to finish speaking. Suggested: experienced 0-1, average 1-3, beginner 2-4. |
-| **Fine-tune Recognition** | Sets how sure the on-board speech recognition has to be (0.8-0.85 recommended; lower is faster, higher is more accurate). Not used while **Always use AI Boost** is on. |
+| **Fine-tune Recognition** | Sets how sure the on-board speech recognition has to be (0.95 by default; lower is faster, higher is more accurate). Not used while **Always use AI Boost** is on. |
 
 ## Voices
 
 - **Voice of the Maestro**: the button **Voice** opens the dialog to choose
   the voice and to try it with a text of your own. Spoken answers can also go to
   the SONOS speaker in the same room.
+- **Voice of the language spoken at home**: for homes that speak another
+  language than the Maestro's. It needs AI Boost, where you choose that
+  language. Here you install, choose and test the voice for it.
 - **ONLINE VOICE**: a natural voice from KugelAudio, paid by use, with
   your own API key. Everything the Maestro says is then sent to KugelAudio as
   text. **Use** chooses a voice for a language,
@@ -160,8 +163,8 @@ spoken in other languages too.
 - **Always use AI Boost**: every command goes to the AI service. Without it,
   only those that the Maestro does not understand itself.
 - **Language spoken at home**: also speak a language other than English, German
-  or French, and get the answers in it. A voice for that language can be
-  installed there.
+  or French, and get the answers in it. The voice for that language is on the
+  page **Voices**.
 - **WEB SEARCH**: internet searches through Mojeek, paid by use with
   your own API key.
 
@@ -222,14 +225,15 @@ Updates, and everything about the Maestro itself:
 | ------------- | ------------------------------ |
 | **Versions and updates** | Three parts, each with its own button: **Aragon** (the software of the Maestro), **Voice Application** (what happens after a command) and **Voice Assistant** (how the words are understood). Do not restart or switch off the Maestro during an update. Installing the Voice Application replaces the Aragon tab in Node-RED: save your own changes first. **Installed versions** lists all versions. |
 | **System software** | Operating system, Node-RED and ZRAM (compressed memory). Only when there is a problem, or when support asks for it. |
-| **Network** | The IP addresses of the Maestro. |
+| **Network** | The IP addresses of the Maestro, and how to open this page on another device. |
 | **Node-RED** | Opens the flow editor and the dashboard, restarts or resets Node-RED, sets its password back. |
-| **Logs and monitoring** | **Logfiles** shows the log files. **Netdata Dashboard** shows live charts of processor, memory and network. |
+| **Logs and monitoring** | **Logfiles** downloads the log files as one ZIP file. **Netdata Dashboard** shows live charts of processor, memory and network. |
 | **Restart and log out** | **Reboot Aragon** restarts the Maestro after you confirm; it takes a few minutes. **Power-off** shuts it down: wait until the red power LED (PWR) is completely off (up to 3 minutes) before you unplug it. **Log out everywhere** ends the sessions in all browsers. |
 
 ## Help
 
-- **TROUBLESHOOT**: what to try, in order, when something does not work.
+- **TROUBLESHOOT**: what to try, in order, when something does not work or
+  Aragon does not understand you.
 - **USE**: how to speak to Aragon (wake word, a short pause, then the
   command), and the list of voice commands with short videos.
 - **Guides**: Aragon's guides and videos, stored on the Maestro and updated

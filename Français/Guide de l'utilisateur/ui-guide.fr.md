@@ -47,7 +47,7 @@ qu'il ouvre une nouvelle fenêtre.
 | | **Satellites** | Satellites et événements sonores |
 | | **Lieu et heure** | Ville, fuseau horaire et heure |
 | **Voix** | **Reconnaissance vocale** | Ce qu'Aragon entend, langue des commandes vocales, réglages fins |
-| | **Voix** | Voix du Maestro, voix en ligne |
+| | **Voix** | Voix du Maestro, voix de la langue parlée à la maison, voix en ligne |
 | **IA** | **AI Boost** | Service d'IA sur Internet, recherche web |
 | | **Assistants IA** | Chat IA Aragon, Talk to Home, Aragon Control MCP |
 | **Automatisation** | **Automatisations** | Routines, Super Scènes, règles, présence |
@@ -94,7 +94,8 @@ ou inconnu.
    la passerelle, ou le satellite ne répond pas.
 3. Cliquez sur **Paramètres** à côté d'un satellite. La boîte de dialogue
    **Paramètres du satellite** s'ouvre.
-4. **Événements Sonores** : choisissez les pièces où les sons sont détectés.
+4. **Événements Sonores** : choisissez la pièce où les sons sont détectés
+   (une seule).
    Il faut au moins un satellite dont le **Système de mots-clés** est réglé
    sur centralisé.
    **Événements Audio** affiche les sons détectés.
@@ -144,13 +145,16 @@ commandes peuvent aussi être dites dans d'autres langues.
 | **Redémarrer l'application vocale** | Redémarre l'application vocale sans redémarrer le Maestro. La première chose à essayer quand la commande vocale ne réagit plus. |
 | **Changer la langue** | Change la langue dans laquelle vous parlez à Aragon : anglais, allemand ou français. L'assistant vocal de cette langue est installé ; Aragon ne réagit pas pendant quelques minutes. |
 | **Configurer en mode rapide ou réfléchi** | Règle combien de temps Aragon attend que vous ayez fini de parler. Conseillé : expérimenté 0-1, moyen 1-3, débutant 2-4. |
-| **Affiner la reconnaissance** | Règle le degré de certitude que doit avoir la reconnaissance vocale intégrée (0,8-0,85 conseillé ; plus bas est plus rapide, plus haut est plus précis). Non utilisé tant que **Toujours utiliser AI Boost** est activé. |
+| **Affiner la reconnaissance** | Règle le degré de certitude que doit avoir la reconnaissance vocale intégrée (0,95 par défaut ; plus bas est plus rapide, plus haut est plus précis). Non utilisé tant que **Toujours utiliser AI Boost** est activé. |
 
 ## Voix
 
 - **Voix du Maestro** : le bouton **Voix** ouvre la boîte de dialogue pour
   choisir la voix et l'essayer avec un texte de votre choix. Les réponses peuvent
   aussi être dites par l'enceinte SONOS de la même pièce.
+- **Voix de la langue parlée à la maison** : pour une maison où l'on parle une
+  autre langue que celle du Maestro. Il faut AI Boost, où vous choisissez cette
+  langue. Ici, vous installez, choisissez et testez la voix.
 - **VOIX EN LIGNE** : une voix naturelle de KugelAudio, payée à l'usage,
   avec votre propre clé API. Tout ce que dit le Maestro est alors envoyé à KugelAudio
   sous forme de texte. **Utiliser** choisit une voix pour une langue,
@@ -165,8 +169,8 @@ commandes peuvent aussi être dites dans d'autres langues.
 - **Toujours utiliser AI Boost** : toutes les commandes vont au service d'IA. Sinon,
   seulement celles que le Maestro ne comprend pas lui-même.
 - **Langue parlée à la maison** : parlez aussi une autre langue que l'anglais,
-  l'allemand ou le français, et recevez les réponses dans cette langue. Une voix pour
-  cette langue peut y être installée.
+  l'allemand ou le français, et recevez les réponses dans cette langue. La voix pour
+  cette langue est sur la page **Voix**.
 - **RECHERCHE WEB** : recherches sur Internet via Mojeek, payées à l'usage,
   avec votre propre clé API.
 
@@ -203,7 +207,7 @@ routines.
 
 **Super Scènes.** Chacun des quatre boutons ouvre une boîte de dialogue. Saisissez
 jusqu'à trois commandes vocales exécutées quand vous dites la Super Scène, et si
-besoin une condition, par exemple jour ou nuit. **Redémarrer les Super Scènes** rétablit les
+besoin une condition, par exemple jour ou nuit. **Réinitialiser les Super Scènes** rétablit les
 commandes d'origine des quatre.
 
 **Règles.** **Gérer les règles** ouvre la liste. Ajoutez une règle, tapez-la en langage
@@ -229,15 +233,15 @@ Les mises à jour, et tout ce qui concerne le Maestro lui-même :
 | ------------- | ------------------------------ |
 | **Versions et mises à jour** | Trois parties, chacune avec son bouton : **Aragon** (le logiciel du Maestro), **Application vocale** (ce qui se passe après une commande) et **Assistant vocal** (comment les mots sont compris). Ne redémarrez pas et n'éteignez pas le Maestro pendant une mise à jour. L'installation de l'application vocale remplace l'onglet Aragon dans Node-RED : sauvegardez d'abord vos propres modifications. **Versions installées** affiche toutes les versions. |
 | **Logiciel système** | Système d'exploitation, Node-RED et ZRAM (mémoire compressée). Seulement en cas de problème ou à la demande de l'assistance. |
-| **Réseau** | Les adresses IP du Maestro. |
+| **Réseau** | Les adresses IP du Maestro, et comment ouvrir cette page sur un autre appareil. |
 | **Node-RED** | Ouvre l'éditeur de flux et le tableau de bord, redémarre ou réinitialise Node-RED, rétablit son mot de passe. |
-| **Journaux et surveillance** | **Fichiers journaux** affiche les fichiers journaux. **Netdata Dashboard** affiche en direct des graphiques du processeur, de la mémoire et du réseau. |
+| **Journaux et surveillance** | **Fichiers journaux** télécharge les fichiers journaux en un seul fichier ZIP. **Netdata Dashboard** affiche en direct des graphiques du processeur, de la mémoire et du réseau. |
 | **Redémarrage et déconnexion** | **Redémarrer l'Aragon** redémarre le Maestro après confirmation ; cela prend quelques minutes. **Eteindre l'Aragon** l'arrête : attendez que le voyant rouge (PWR) soit complètement éteint (jusqu'à 3 minutes) avant de le débrancher. **Se déconnecter partout** met fin aux sessions dans tous les navigateurs. |
 
 ## Aide
 
 - **DEPANNAGE** : ce qu'il faut essayer, dans l'ordre, quand quelque
-  chose ne fonctionne pas.
+  chose ne fonctionne pas ou qu'Aragon ne vous comprend pas.
 - **UTILISATION** : comment parler à Aragon (mot clé, une courte pause, puis la
   commande), et la liste des commandes vocales avec de courtes vidéos.
 - **Guides** : les guides et vidéos d'Aragon, enregistrés sur le Maestro et mis

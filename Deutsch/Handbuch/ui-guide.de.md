@@ -47,7 +47,7 @@ bedeutet, dass sie ein neues Fenster öffnet.
 | | **Satelliten** | Satelliten und Geräuscherkennung |
 | | **Standort und Uhrzeit** | Stadt, Zeitzone und Uhrzeit |
 | **Sprache** | **Spracherkennung** | Was Aragon hört, Sprache der Sprachbefehle, Feineinstellung |
-| | **Stimmen** | Stimme des Maestro, Online-Stimme |
+| | **Stimmen** | Stimme des Maestro, Stimme der zu Hause gesprochenen Sprache, Online-Stimme |
 | **KI** | **AI Boost** | KI-Dienst im Internet, Websuche |
 | | **KI-Assistenten** | Aragon KI-Chat, Talk to Home, Aragon Control MCP |
 | **Automatisierung** | **Automatisierungen** | Routinen, Superszenen, Regeln, Anwesenheit |
@@ -94,8 +94,8 @@ zu prüfen. Grau: ausgeschaltet oder nicht bekannt.
    der Satellit antwortet nicht.
 3. Klicke neben einem Satelliten auf **Einstellungen**. Der Dialog
    **Satellit Einstellungen** öffnet sich.
-4. **Geräuschidentifikation**: Wähle die Räume, in denen Geräusche erkannt
-   werden. Dafür braucht es mindestens einen Satelliten, dessen **Wakeword
+4. **Geräuschidentifikation**: Wähle den Raum, in dem Geräusche erkannt
+   werden (ein Raum). Dafür braucht es mindestens einen Satelliten, dessen **Wakeword
    System** auf zentralisiert steht.
    **Diagramme erkannter Geräusche** zeigt die erkannten Geräusche.
 
@@ -145,13 +145,17 @@ Boost kannst Du Befehle auch in anderen Sprachen sprechen.
 | **Neustart der Sprachroutine** | Startet die Sprachanwendung neu, ohne den Maestro neu zu starten. Das Erste, was Du versuchen solltest, wenn die Sprachsteuerung nicht mehr reagiert. |
 | **Sprache ändern** | Ändert die Sprache, in der Du mit Aragon sprichst: Englisch, Deutsch oder Französisch. Der Sprachassistent für diese Sprache wird installiert; Aragon reagiert einige Minuten lang nicht. |
 | **Schnell oder gemächlich** | Legt fest, wie lange Aragon wartet, bis Du fertig gesprochen hast. Empfohlen: erfahren 0-1, durchschnittlich 1-3, Anfänger 2-4. |
-| **Erkennung feinjustieren** | Legt fest, wie sicher die eingebaute Spracherkennung sein muss (0,8-0,85 empfohlen; niedriger ist schneller, höher ist genauer). Nicht in Gebrauch, solange **Immer AI Boost verwenden** eingeschaltet ist. |
+| **Erkennung feinjustieren** | Legt fest, wie sicher die eingebaute Spracherkennung sein muss (Standard 0,95; niedriger ist schneller, höher ist genauer). Nicht in Gebrauch, solange **Immer AI Boost verwenden** eingeschaltet ist. |
 
 ## Stimmen
 
 - **Stimme des Maestro**: Die Schaltfläche **Stimme** öffnet den Dialog, in dem
   Du die Stimme wählst und mit einem eigenen Text ausprobierst. Gesprochene
   Antworten können auch über den SONOS-Lautsprecher im selben Raum kommen.
+- **Stimme der zu Hause gesprochenen Sprache**: für ein Zuhause, in dem eine
+  andere Sprache als die des Maestro gesprochen wird. Sie braucht AI Boost; dort
+  wählst Du diese Sprache. Hier installierst, wählst und testest Du die Stimme
+  dafür.
 - **ONLINE-STIMME**: eine natürliche Stimme von KugelAudio, nach Verbrauch
   bezahlt, mit Deinem eigenen API-Schlüssel. Alles, was der Maestro sagt, geht
   dann als Text an KugelAudio. **Verwenden** wählt eine Stimme für
@@ -166,8 +170,8 @@ Boost kannst Du Befehle auch in anderen Sprachen sprechen.
 - **Immer AI Boost verwenden**: Jeder Befehl geht an den KI-Dienst. Ohne diese
   Einstellung nur die Befehle, die der Maestro nicht selbst versteht.
 - **Zu Hause gesprochene Sprache**: Sprich auch eine andere Sprache als Englisch,
-  Deutsch oder Französisch und bekomme die Antworten in dieser Sprache. Dort
-  kannst Du auch eine Stimme für diese Sprache installieren.
+  Deutsch oder Französisch und bekomme die Antworten in dieser Sprache. Die
+  Stimme für diese Sprache ist auf der Seite **Stimmen**.
 - **WEBSUCHE**: Suchen im Internet über Mojeek, nach Verbrauch bezahlt,
   mit Deinem eigenen API-Schlüssel.
 
@@ -234,15 +238,15 @@ Updates und alles, was den Maestro selbst betrifft:
 | ------------- | ------------------------------ |
 | **Versionen und Updates** | Drei Teile, jeder mit eigener Schaltfläche: **Aragon** (die Software des Maestro), **Sprachanwendung** (was nach einem Befehl geschieht) und **Sprachassistent** (wie die Worte verstanden werden). Starte den Maestro während eines Updates nicht neu und schalte ihn nicht aus. Die Installation der Sprachanwendung ersetzt den Aragon-Tab in Node-RED: Sichere eigene Änderungen vorher. **Installierte Versionen** zeigt alle Versionen. |
 | **Systemsoftware** | Betriebssystem, Node-RED und ZRAM (komprimierter Arbeitsspeicher). Nur wenn es ein Problem gibt oder der Support darum bittet. |
-| **Netzwerk** | Die IP-Adressen des Maestro. |
+| **Netzwerk** | Die IP-Adressen des Maestro, und wie Du diese Seite auf einem anderen Gerät öffnest. |
 | **Node-RED** | Öffnet den Flow-Editor und das Dashboard, startet Node-RED neu oder setzt es zurück, setzt das Passwort zurück. |
-| **Protokolle und Überwachung** | **Log-Dateien** zeigt die Log-Dateien. **Netdata Dashboard** zeigt laufende Diagramme von Prozessor, Speicher und Netzwerk. |
+| **Protokolle und Überwachung** | **Log-Dateien** lädt die Log-Dateien als eine ZIP-Datei herunter. **Netdata Dashboard** zeigt laufende Diagramme von Prozessor, Speicher und Netzwerk. |
 | **Neustart und Abmelden** | **Neustarten Aragon** startet den Maestro nach einer Bestätigung neu; das dauert einige Minuten. **Ausschalten** fährt ihn herunter: Warte, bis die rote Betriebs-LED (PWR) ganz aus ist (bis zu 3 Minuten), bevor Du den Stecker ziehst. **Überall abmelden** beendet die Sitzungen in allen Browsern. |
 
 ## Hilfe
 
 - **PROBLEMBEHEBUNG**: was Du der Reihe nach versuchst, wenn etwas nicht
-  funktioniert.
+  funktioniert oder Aragon Dich nicht versteht.
 - **VERWENDEN**: wie Du mit Aragon sprichst (Wakeword, kurze Pause, dann der
   Befehl) und die Liste der Sprachbefehle mit kurzen Videos.
 - **Anleitungen**: Aragons Anleitungen und Videos, auf dem Maestro gespeichert

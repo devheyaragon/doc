@@ -124,8 +124,8 @@ the Maestro's own language and checked before the routine is saved.
 
 Texts that the routine **speaks** keep your own words. They are spoken with the
 voice for that language, when the Maestro has one: the Maestro's own voices
-(English, German, French) and the voice of the language spoken at home (set on
-the AI Boost section). If there is no voice for the language of the text, the
+(English, German, French) and the voice of the language spoken at home (on
+the page Voices). If there is no voice for the language of the text, the
 preview warns you, and the text would be read with the English voice. You can
 then write the text in a language that has a voice, or set that language as
 the language spoken at home.

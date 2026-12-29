@@ -132,7 +132,7 @@ gespeichert wird.
 Texte, die die Routine **spricht**, behalten Deine eigenen Worte. Sie werden
 mit der Stimme für diese Sprache gesprochen, wenn der Maestro eine hat: die
 eigenen Stimmen des Maestro (Englisch, Deutsch, Französisch) und die Stimme
-der zu Hause gesprochenen Sprache (eingestellt im Abschnitt AI Boost). Gibt
+der zu Hause gesprochenen Sprache (auf der Seite Stimmen). Gibt
 es für die Sprache des Textes keine Stimme, weist die Vorschau darauf hin, und
 der Text würde mit der englischen Stimme gelesen. Du kannst den Text dann in
 einer Sprache schreiben, für die es eine Stimme gibt, oder diese Sprache als

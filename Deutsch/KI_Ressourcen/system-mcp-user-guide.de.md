@@ -99,7 +99,7 @@ nach 48 Stunden selbst wieder aus.
 ### Was Du vor dem Start brauchst
 
 - **Remote Connect eingerichtet** auf Deinem Maestro, mit einem
-  Eigentümer-Passwort. Es ist dasselbe Passwort wie für Aragon Control MCP.
+  Besitzer-Passwort. Es ist dasselbe Passwort wie für Aragon Control MCP.
   Falls Du es noch nicht eingerichtet hast, lies [Aragon Control MCP: Ihr
   Zuhause von einem KI-Assistenten steuern lassen](mcp-client-setup-guide.de.md).
 - **Einen KI-Assistenten, der benutzerdefinierte Connectors unterstützt**,
@@ -110,7 +110,7 @@ nach 48 Stunden selbst wieder aus.
 
 1. Öffne die Maestro-Seite und wähle im Menü **Fernzugriff**. Die Karte heißt
    **FERN-SUPPORT**.
-2. Klicke auf **Für 48 Stunden einschalten** und gib Dein Eigentümer-Passwort
+2. Klicke auf **Für 48 Stunden einschalten** und gib Dein Besitzer-Passwort
    ein.
 3. Der Abschnitt zeigt, bis wann der Zugang eingeschaltet ist, und Deine
    Connector-Adresse mit einer Kopieren-Schaltfläche.
@@ -118,7 +118,7 @@ nach 48 Stunden selbst wieder aus.
 Mit **Jetzt ausschalten** kannst Du ihn jederzeit ausschalten. Der Assistent
 verliert dann sofort den Zugriff. Erneutes Einschalten startet ein neues
 48-Stunden-Fenster und meldet jeden vorher verbundenen Assistenten ab: Er muss
-sich neu anmelden. Eine Änderung des Eigentümer-Passworts im Abschnitt
+sich neu anmelden. Eine Änderung des Besitzer-Passworts im Abschnitt
 Aragon Control MCP bewirkt dasselbe.
 
 ### Schritt 2: Deinen Assistenten verbinden
@@ -151,7 +151,7 @@ der deutschen Oberfläche nicht bestätigt ist.)
 3. **Connector name:** ein Name ohne Leerzeichen und Sonderzeichen, zum
    Beispiel `AragonSystem`.
 4. **Server URL:** Deine Adresse, mit `/mcp` am Ende. Klicke auf **Connect**.
-5. Gib auf der Anmeldeseite **Aragon Maestro** Dein **Eigentümer-Passwort**
+5. Gib auf der Anmeldeseite **Aragon Maestro** Dein **Besitzer-Passwort**
    ein (nicht Dein Mistral-Passwort). Du wirst zu Vibe zurückgeleitet und bist
    verbunden.
 
@@ -168,7 +168,7 @@ KI-Assistenten steuern lassen](mcp-client-setup-guide.de.md).
 3. **OAuth-Client:** Wähle **"Keine Client-ID — automatisch registrieren"**.
    Wähle **nicht** "Anthropics gehostete Client-Metadaten verwenden".
 4. Lass **Zusätzliche Anfrage-Header** leer und sende ab.
-5. Gib auf der Anmeldeseite **Aragon Maestro** Dein **Eigentümer-Passwort**
+5. Gib auf der Anmeldeseite **Aragon Maestro** Dein **Besitzer-Passwort**
    ein (nicht Dein Claude-Passwort). Du wirst zu Claude zurückgeleitet und
    bist verbunden.
 
@@ -207,9 +207,9 @@ um zu zeigen, was sich geändert hat.
   Fern-Support ist aus, oder seine 48 Stunden sind abgelaufen. Schalte ihn
   auf der Maestro-Seite wieder ein und verbinde neu.
 - **Die Verbindung hat funktioniert und verlangt jetzt eine neue Anmeldung:**
-  Der Fern-Support wurde erneut eingeschaltet oder das Eigentümer-Passwort
+  Der Fern-Support wurde erneut eingeschaltet oder das Besitzer-Passwort
   geändert, was frühere Verbindungen abmeldet. Melde Dich mit Deinem
-  Eigentümer-Passwort an.
+  Besitzer-Passwort an.
 - **Neu verbinden hilft nicht:** Entferne den Connector in Deinem Assistenten
   und füge ihn erneut hinzu.
 - **Mistral Vibe: Die Werkzeuge erscheinen nicht:** Starte einen neuen Chat;
@@ -219,7 +219,7 @@ um zu zeigen, was sich geändert hat.
   von selbst wieder, sobald Remote Connect verbunden ist; Aus- und
   Einschalten ist nicht nötig.
 - **Die Adresse antwortet überhaupt nicht:** Remote Connect muss eingerichtet
-  und erreichbar sein. Prüfe den Status unter Fernverbindung auf der
+  und erreichbar sein. Prüfe den Status unter Fernzugriff auf der
   Maestro-Seite.
 
 ## Grenzen

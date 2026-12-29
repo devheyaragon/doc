@@ -133,7 +133,7 @@ de la routine.
 Les textes que la routine **prononce** gardent vos propres mots. Ils sont dits
 avec la voix de cette langue, si le Maestro en a une : les voix propres du
 Maestro (anglais, allemand, français) et la voix de la langue parlée à la
-maison (réglée dans la section AI Boost). S'il n'y a pas de voix pour la langue du
+maison (sur la page Voix). S'il n'y a pas de voix pour la langue du
 texte, l'aperçu vous en avertit, et le texte serait lu avec la voix anglaise.
 Vous pouvez alors écrire le texte dans une langue qui a une voix, ou choisir
 cette langue comme langue parlée à la maison.
