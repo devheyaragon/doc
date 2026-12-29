@@ -81,8 +81,8 @@ Alarme aufs Smartphone und E-Mails brauchen aragon-ai 2.3.26 und aragon-maestro 
 
 ## Eine Routine erstellen
 
-1. Öffne den Chat über das Maestro-Menü. **Aragon Routines** ist in jedem
-   neuen Gespräch schon eingeschaltet.
+1. Öffne den Chat mit **Aragon KI-Chat** oben auf der Maestro-Seite. **Aragon
+   Routines** ist in jedem neuen Gespräch schon eingeschaltet.
 2. Beschreibe, was wann und wo passieren soll. Nenne Raum, Gerät und
    Satellit so, wie sie auf der Maestro-Seite heißen.
 3. Der Chat liest Deine Räume, Geräte und Satelliten, prüft jeden Befehl mit
@@ -730,5 +730,5 @@ statt etwas Ähnliches zu bauen.
 - **Kosten**: Routinen erstellen und ändern verwendet AI Boost, wie jede
   Chat-Nachricht. Eine Routine auszuführen nutzt AI Boost nicht.
 - **Der Chat ohne Routinen**: Öffne **MCP-Server**, schalte **Aragon
-  Routines** aus und starte ein **Neues Gespräch**. Wenn Du den Chat über das
-  Maestro-Menü öffnest, ist es wieder eingeschaltet.
+  Routines** aus und starte ein **Neues Gespräch**. Wenn Du den Chat über die
+  Maestro-Seite öffnest, ist es wieder eingeschaltet.

@@ -79,8 +79,8 @@ aragon-ai 2.3.26 and aragon-maestro 2.11.0.
 
 ## Making a routine
 
-1. Open the chat from the Maestro menu (**AI → Aragon AI Chat**). **Aragon
-   Routines** is already on in every new chat.
+1. Open the chat with **Aragon AI Chat** at the top of the Maestro page.
+   **Aragon Routines** is already on in every new chat.
 2. Describe what should happen, when, and where. Name the room, the device and
    the satellite the way they are named on the Maestro page.
 3. The chat looks up your rooms, devices and satellites, checks every command
@@ -676,5 +676,5 @@ building something close.
 - **Costs**: making and changing routines uses AI Boost, like every chat
   message. Running a routine does not use AI Boost.
 - **The chat without routines**: open **MCP Servers**, turn **Aragon Routines**
-  off and start a **New chat**. Opening the chat from the Maestro menu turns it
+  off and start a **New chat**. Opening the chat from the Maestro page turns it
   on again.

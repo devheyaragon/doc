@@ -57,13 +57,13 @@ Never shared:
 
 The quickest way. The System MCP is always on and enabled in the Maestro's
 own chat page, powered by AI Boost. No additional account is needed: no
-Mistral, Claude or ChatGPT account, no Remote Connect and no Support access switch.
+Mistral, Claude or ChatGPT account, no Remote Connect and no Remote support switch.
 
 **What you need:** AI Boost set up and turned on on your Maestro. If you have
 not set it up yet, see [Setting Up AI Boost](cloud-ai-server-setup-guide.md).
 
-1. Open the chat from the Maestro menu. **Aragon System** is already on in
-   every new chat.
+1. Open the chat with **Aragon AI Chat** at the top of the Maestro page. **Aragon
+   System** is already on in every new chat.
 2. Describe the problem as you would to a person. For example:
 
    - "My Maestro no longer reacts to voice commands. Find out why and tell me
@@ -83,7 +83,7 @@ Because the descriptions of the checks go with every message, each message to
 AI Boost costs a little more. While the checks are offered, the chat
 cannot open web pages. To use a chat without them, open **MCP Servers**, turn
 **Aragon System** off and start a **New chat**. Opening the chat from the
-Maestro menu turns it on again.
+Maestro page turns it on again.
 
 ## Option 2: Mistral Vibe, Claude, ChatGPT or another AI assistant
 
@@ -103,8 +103,8 @@ hours.
 
 ### Step 1: Switch it on
 
-1. Open the Maestro page and choose **System → Support access** in the menu
-   (the section sits under Remote Connection).
+1. Open the Maestro page and choose **Remote access** in the menu. The card is
+   **REMOTE SUPPORT**.
 2. Click **Turn on for 48 hours** and enter your owner password.
 3. The card shows until when it is on, and your connector address with a
    copy button.
@@ -122,7 +122,7 @@ Your connector address ends in `/aragon-system/mcp`:
 https://your-device-name.your-tailnet.ts.net/aragon-system/mcp
 ```
 
-Copy it from the Support access card. Leaving off `/mcp` is the most common
+Copy it from the Remote support card. Leaving off `/mcp` is the most common
 setup mistake.
 
 **Mistral Vibe (formerly Le Chat)**
@@ -187,7 +187,7 @@ report after a fix to show what changed.
 
 ## If your assistant does not connect
 
-- **"Couldn't connect" or "service unavailable":** Support access is off, or
+- **"Couldn't connect" or "service unavailable":** Remote support is off, or
   its 48 hours have ended. Turn it on again on the Maestro page and
   reconnect.
 - **The connection worked before and now asks you to sign in again:** Support
@@ -198,7 +198,7 @@ report after a fix to show what changed.
 - **Mistral Vibe: the tools do not appear:** start a new chat; Vibe loads the
   connector's tools when a chat starts.
 - **The card says "Remote Connect is not connected":** the Maestro is not
-  connected to Tailscale right now. Support access works again by itself as
+  connected to Tailscale right now. Remote support works again by itself as
   soon as Remote Connect is connected; there is no need to turn it off and on.
 - **The address does not answer at all:** Remote Connect must be set up and
   reachable. Check the Remote Connection status on the Maestro page.

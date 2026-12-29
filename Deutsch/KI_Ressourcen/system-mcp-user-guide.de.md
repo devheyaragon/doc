@@ -58,13 +58,13 @@ Nie geteilt werden:
 
 Der schnellste Weg. Auf der eigenen Chat-Seite des Maestro, betrieben mit AI Boost, ist der System MCP immer an und eingeschaltet. Du brauchst kein
 zusätzliches Konto: kein Mistral-, Claude- oder ChatGPT-Konto, kein Remote Connect und
-keinen Schalter Support-Zugang.
+keinen Schalter Fern-Support.
 
 **Was Du brauchst:** AI Boost ist auf Deinem Maestro eingerichtet und
 eingeschaltet. Falls noch nicht, lies [Einrichtung von AI Boost](cloud-ai-server-setup-guide.de.md).
 
-1. Öffne den Chat über das Maestro-Menü. **Aragon System** ist in jedem neuen
-   Gespräch bereits eingeschaltet.
+1. Öffne den Chat mit **Aragon KI-Chat** oben auf der Maestro-Seite. **Aragon
+   System** ist in jedem neuen Gespräch bereits eingeschaltet.
 2. Beschreibe das Problem so, wie Du es einem Menschen erklären würdest. Zum
    Beispiel:
 
@@ -87,7 +87,7 @@ Weil die Beschreibungen der Prüfungen mit jeder Nachricht mitgehen, kostet
 jede Nachricht an AI Boost etwas mehr. Solange die Prüfungen angeboten
 werden, kann der Chat keine Webseiten öffnen. Für ein Gespräch ohne sie öffne
 **MCP-Server**, schalte **Aragon System** aus und starte ein **Neues
-Gespräch**. Wenn Du den Chat über das Maestro-Menü öffnest, ist es wieder
+Gespräch**. Wenn Du den Chat über die Maestro-Seite öffnest, ist es wieder
 eingeschaltet.
 
 ## Weg 2: Mistral Vibe, Claude, ChatGPT oder ein anderer KI-Assistent
@@ -108,8 +108,8 @@ nach 48 Stunden selbst wieder aus.
 
 ### Schritt 1: Einschalten
 
-1. Öffne die Maestro-Seite und wähle im Menü **System → Support-Zugang**
-   (der Abschnitt steht unter Fernverbindung).
+1. Öffne die Maestro-Seite und wähle im Menü **Fernzugriff**. Die Karte heißt
+   **FERN-SUPPORT**.
 2. Klicke auf **Für 48 Stunden einschalten** und gib Dein Eigentümer-Passwort
    ein.
 3. Der Abschnitt zeigt, bis wann der Zugang eingeschaltet ist, und Deine
@@ -129,7 +129,7 @@ Deine Connector-Adresse endet auf `/aragon-system/mcp`:
 https://dein-geraetename.dein-tailnet.ts.net/aragon-system/mcp
 ```
 
-Kopiere sie aus dem Abschnitt Support-Zugang. Das fehlende `/mcp` am Ende ist
+Kopiere sie aus dem Abschnitt Fern-Support. Das fehlende `/mcp` am Ende ist
 der häufigste Einrichtungsfehler.
 
 **Mistral Vibe (früher Le Chat)**
@@ -204,10 +204,10 @@ um zu zeigen, was sich geändert hat.
 ## Wenn Dein Assistent keine Verbindung bekommt
 
 - **"Verbindung nicht möglich" oder "Dienst nicht verfügbar":** Der
-  Support-Zugang ist aus, oder seine 48 Stunden sind abgelaufen. Schalte ihn
+  Fern-Support ist aus, oder seine 48 Stunden sind abgelaufen. Schalte ihn
   auf der Maestro-Seite wieder ein und verbinde neu.
 - **Die Verbindung hat funktioniert und verlangt jetzt eine neue Anmeldung:**
-  Der Support-Zugang wurde erneut eingeschaltet oder das Eigentümer-Passwort
+  Der Fern-Support wurde erneut eingeschaltet oder das Eigentümer-Passwort
   geändert, was frühere Verbindungen abmeldet. Melde Dich mit Deinem
   Eigentümer-Passwort an.
 - **Neu verbinden hilft nicht:** Entferne den Connector in Deinem Assistenten
@@ -215,7 +215,7 @@ um zu zeigen, was sich geändert hat.
 - **Mistral Vibe: Die Werkzeuge erscheinen nicht:** Starte einen neuen Chat;
   Vibe lädt die Werkzeuge des Connectors beim Start eines Chats.
 - **Der Abschnitt meldet "Remote Connect ist nicht verbunden":** Der Maestro
-  ist gerade nicht mit Tailscale verbunden. Der Support-Zugang funktioniert
+  ist gerade nicht mit Tailscale verbunden. Der Fern-Support funktioniert
   von selbst wieder, sobald Remote Connect verbunden ist; Aus- und
   Einschalten ist nicht nötig.
 - **Die Adresse antwortet überhaupt nicht:** Remote Connect muss eingerichtet

@@ -64,9 +64,9 @@
 
 ## Description
 
-**Aragon** is the first AI-supported voice control system that works without an internet connection. The speech recognition runs on the device - nothing is transmitted or recorded.
+**Aragon** is the first AI-supported voice control system that works without an internet connection. The speech recognition runs on the device - nothing is transmitted or recorded, as long as you do not switch on one of the optional online services (see [Privacy](#privacy)).
 
-**Your privacy is guaranteed**
+**You decide what leaves your home**
 
 An Aragon installation consists of one (and only one) **Master** and **1 - 10 Satellites**. The Master is mandatory and responsible for most tasks, e.g. for understanding voice commands and interacting with the home automation system. The Master works with one or more satellites. The satellites are available in two versions:
 - Satellite2 WL 
@@ -81,10 +81,11 @@ Every combination of WL and PoE Satellite is possible. All Aragon devices must b
 
 ## Privacy
 
-- The offline voice control system works even without an internet connection. What is said at home, stays at home
-- The spoken word is neither transmitted nor recorded
+- The offline voice control system works even without an internet connection
 - Voice recognition and evaluation runs on the device
 - No internet account, no "skill" needs to be activated
+- As long as the two optional online services are off, the spoken word is neither transmitted nor recorded: what is said at home, stays at home
+- Optional: with **AI Boost**, commands that Aragon does not understand itself are sent as a recording to an AI service in Paris (Scaleway); with **Always use AI Boost**, every command is. With the **online voice**, everything Aragon says is sent as text to KugelAudio. Both stay off until you switch them on with your own API key
 
 ## Flexibility
 
@@ -144,100 +145,77 @@ The Aragon is operated via the simple PoE standard, i.e. IEEE 802.3af with 48VDC
 
 Starting the Aragon Master takes about 2 minutes. It is sufficient to apply the operating voltage. After that, you can find it in the network using a browser (Firefox, Chrome...) by entering the address <http://find.heyaragon.com>. In the input field of the window that opens, the subnet of the network must be specified, e.g. "192.168.1."
 After a short time, the link (the IP address) of the Aragon Master is displayed, which can simply be clicked. A special port specification is not necessary, as the Master is reached via port 80.
-The window of the Master configuration interface allows commissioning step by step. However, initial settings must first be made, which in particular concern the user language and the gateway used for process coupling. It is also recommended to carry out system updates at this time. 
-These default settings can be accessed directly via various menu items on this page:
 
-![menu.png](./_images/menu.png)
+The window has a menu at the left; each entry opens a page with its settings. On these pages, the Aragon Master is called Maestro. All pages are explained in the [User Interface Guide](ui-guide.md).
+
+For the commissioning, follow the next chapters in this order: language, gateway, update, configuration of the gateway, satellites.
+
+> **Note:** This manual describes the window of Aragon Maestro 2.13.0 and later, with the menu at the left. If yours looks different, please update Aragon first: menu **SYSTEM** → **About & Updates**, then the update button in the first line.
 
 <h2 id="sprache">Language Setting</h2>
 
-Please first make sure that the device language is set correctly (menu item "LANGUAGE")
- 
-> **Attention:** The language set here not only changes the language of the displayed user interface but also affects an update and the updating of the system software. 
+Two languages are set separately:
+
+- **Language of the voice commands:** menu **Recognition** → **Change the language**. This is the language in which you speak to Aragon. Please set it first. Aragon installs the voice assistant for this language and does not react for a few minutes.
+- **Language of the window:** **EN**, **DE** or **FR** at the top right. It changes only the displayed texts.
+
 Please also make sure that any automatic translation of the browser window in the browser you are using is deactivated.
+
+More about this: [User Interface Guide, Recognition](ui-guide.md#recognition)
 
 <h2 id="gateway">Gateway Setting</h2>
 
-Aragon expects the definition of a default gateway, through which it works with the building automation. The currently set gateway can be seen on the first picture of the configuration page, for example:
+Aragon expects the definition of a default gateway, through which it works with the building automation. The currently set gateway is shown in the menu **Gateway and devices** under **Type of gateway**.
 
-![gira.png](./_images/gira.png)
+If this gateway does not match the device used in your installation, click **Change the type** there and choose one of the gateways or servers we support. The Voice Application is then installed again. A list of the servers, their description and the respective supported functions are described in [Appendix 1: Servers and Gateways](#Anhang1).
 
-If this gateway does not match the device used in your installation, please set the correct gateway for your Aragon. To do this, go to the menu item "ABOUT"
-Here you will find the line:
-
-![gatewyAendern-de.jpg](./_images/gatewyAendern-de.jpg)
-
-The window that then opens allows the installation of one of the gateways or servers we support. A list of the servers, their description and the respective supported functions are described in [Appendix 1: Servers and Gateways](#Anhang1).
+More about this: [User Interface Guide, Gateway and devices](ui-guide.md#gateway-and-devices)
 
 <h2 id="update">Update</h2>
 
-The menu item "ABOUT" also allows an update of various packages of the Aragon Master to be carried out.
-Unless otherwise agreed, we recommend carrying out the following three update processes:
+The menu **System** shows under **Versions and updates** what is installed and whether there is a new version. Unless otherwise agreed, we recommend carrying out the following three update processes in this order:
 
-![ueber-de_.jpg](./_images/ueber-de_.jpg)
+1. **Aragon**: the system software of the Aragon Master.
+2. **Voice Application**: the Node-RED flow that is essential for the operation of Aragon. In addition to communicating with the corresponding gateway (data acquisition, addressing of the data points...) it also analyses the recognised command and much more.
+3. **Voice Assistant**: determines how the understood words are interpreted. It is installed in the language chosen in its dialog.
 
-**1. Update Aragon System Software**
-The first of the three updates mentioned here updates the system software of Aragon Master. This affects the following versions mentioned here:
+> **Attention:** Do not restart or switch off the Aragon Master during an update.
 
-![versionen-de.jpg](./_images/versionen-de.jpg)
+> **Attention:** If you have made changes in the Aragon flow, they will be deleted when the Voice Application is installed, and the default will be restored. If you want to keep your changes, they must be manually saved beforehand.
 
-**2. Update / Installation Language Application**
-This button installs or updates the NodeRed Flow "ARAGON V2.0" which is essential for the operation of Aragon. In addition to communicating with the corresponding gateway (data acquisition, addressing of the data points...) it also analyses the recognised command and much more.
+If changes in understanding certain sentence positions are desired, these can be communicated to us. After adjustment on our side, this will be activated by installing the modified voice assistant.
 
-> **Attention:** If you have made changes in this flow, they will be deleted, and the default will be restored. If you want to keep your changes, they must be manually saved beforehand.
-
-Version control is directly visible in one of the groupings of this main flow:
-
-![flowVersion-de.jpg](./_images/flowVersion-de.jpg)
-
-**3. Update / Installation Language Assistant**
-
-The third entry installs the language assistant. This determines how the understood words should be interpreted.
-> **Attention:** The assistant is installed depending on the language set for the user interface.
-
-If changes in understanding certain sentence positions are desired, these can be communicated to us. After adjustment on our side, this will be activated by installing the modified assistant.
+More about this: [User Interface Guide, System](ui-guide.md#system)
 
 <h2 id="konfiggate">Configuration of the Gateway</h2>
 
-![konfiguration-de.jpg](./_images/konfiguration-de.jpg)
+In the menu **Gateway and devices**:
 
-- The **"Gateway Configuration"** dialog varies depending on the gateway set. Details on this are listed separately for each gateway in [Appendix 1: Server and Gateways](#Anhang1).
-The first two checkboxes must turn green. This indicates that the connection between Aragon Master and Gateway is correctly initialized, and communication exists.
+- **Gateway Configuration** opens the dialog for the connection. It varies depending on the gateway set. Details on this are listed separately for each gateway in [Appendix 1: Server and Gateways](#Anhang1).
+- **Both check marks must turn green.** This indicates that the connection between Aragon Master and gateway is correctly initialized, and communication exists.
+- **Train new words** is necessary after each change in the configuration of the data read in via the gateway. The "ASR" (Automatic Speech Recognition) must be informed which words are listed in the dictionary, which will finally be understood after a completed training run.
 
-- The **"Voice"** button offers various voices through a dialog, whose speech output is generated offline via an internal TTS.
-    > **Attention:** Generating the speech file is very computationally intensive. As a rule of thumb, one can assume that the computing time makes up a third of the duration of the spoken text.
+The voice of Aragon is chosen in the menu **Voices**.
 
-- **Training new words** is necessary after each change in the configuration of the data read in via the gateway. The "ASR" (Automatic Speech Recognition) must be informed which words are listed in the dictionary, which will finally be understood after a completed training run.
+More about this: [User Interface Guide, Gateway and devices](ui-guide.md#gateway-and-devices)
 
 <h2 id="konfigsat">Satellite Configuration</h2>
 
-![satellite-de.jpg](./_images/satellite-de.jpg)
+In the menu **Satellites**:
 
-After pressing the **"Satellite Search"** button, the IP addresses of the found satellites will be displayed in the pull-down menu below within a short time.
-Now select one of the addresses and press the **"...more about this"** button.
+1. Click **Refresh Satellites**. Within a short time, the list shows the IP addresses of the satellites found.
+2. Select one of the addresses and click **Show Details**.
+3. Click **Play a test sound**. The satellite with this IP address emits a tone.
+4. Under **Room**, select the room where this Aragon is installed.
+5. Choose the **Wakeword**. Its language should correspond to the language in which it is spoken, as wake words are only recognized when they are pronounced correctly. The satellites can be configured with different wake words.
 
-![konfigsat-de.jpg](./_images/konfigsat-de.jpg)
+Good to know:
 
-- When the **"Output Test Signal"** button is pressed, the satellite with the displayed IP address will emit a tone.
-- Now in the **"Room"** line, select the corresponding room where this Aragon is installed.
-- The **"Sensitivity"** setting allows you to adjust the activation sensitivity of the activation word. A lower sensitivity means that Aragon will not be awakened as easily, and the activation word must be spoken very precisely.
-- The improved **"Wake word System"** allows for a greater selection of activation words
-- For the selected **"Wake word"**, the specified language should correspond to the selected language, as activation words are only recognized when they are pronounced correctly in the corresponding language. The satellites can certainly be configured with different activation words.
-- The **"Wi-Fi"** button is only active on an Aragon WL. In the dialog that opens, the corresponding access point can be selected from the list of Wi-Fi SSIDs. After entering the Wi-Fi password, the connection is established and the network cable can be unplugged.
-    > **Attention:** Only 2.4 Ghz Wi-Fi is supported
+- **Wi-Fi** (only Satellite2 WL): Only 2.4 GHz Wi-Fi is supported. The name of the network (SSID) must not contain any special characters or spaces. After logging into the Wi-Fi network, the satellite receives a new IP address, and the network cable can be unplugged.
+- **Sensitivity**: A lower sensitivity means that Aragon is not awakened as easily, and the wake word must be spoken very precisely.
+- **Use DeepFilterNet noise suppression**: a powerful digital filter that blocks out ambient noise. It can hardly remove the voices of other people. It should not be activated in quiet surroundings.
 
-    > The SSID name must not contain any special characters or spaces
-
-    > After logging into the Wi-Fi network, the satellite receives a new IP address
-
-- **"Open the App"** opens a new browser window with the IP address of the satellite
-- **"Restart the App"** restarts the application on the satellite
-- **"Restart"** performs a restart of the satellite.
-- **"Shut down"** shuts down the satellite and turns it off. A restart is only possible through a power-cycle.
-- **"Update"** performs an update of the satellite
-- **"Receive Wake words"** downloads the current collection of wake words to the device.
-- The **"Audio Test"** allows for a test of the microphone in particular.
-- The **"DeepFilterNet Noise Reduction"** is a powerful digital filter that can effectively block out ambient noise. "Foreign voices" can only be poorly eliminated, as they cannot be well distinguished from the user data. The filter should not be activated in case of low ambient noise.
+All other settings: [User Interface Guide, Satellites](ui-guide.md#satellites)
 
 ***
 
@@ -338,7 +316,7 @@ This is the only function that allows control and query of a room temperature co
 - **Scenes**
 ...are very powerful functions. They allow assigning a scene number to a scene name. When the scene name is spoken, the corresponding number (KNX compliant "-1") is written to the bus. No spoken "addition" is required, it is sufficient to pronounce the name as set (e.g. *"Call the elevator"*, *"activate yellow"* or *"good night"*)
 
-> **Attention:** After changing the configuration of the proServ via the ETS, the new data must be read out by the ARAGON Master, and the words subsequently "trained". This process is triggered by a restart of NodeRed **(to be selected in the NODE-RED menu: Reset Node-Red -> Restart)**. This takes about 90 seconds.
+> **Attention:** After changing the configuration of the proServ via the ETS, the new data must be read out by the ARAGON Master, and the words subsequently "trained". This process is triggered by a restart of NodeRed **(menu System → Reset Node-RED → Restart)**. This takes about 90 seconds.
 
 ***
 
@@ -360,9 +338,7 @@ After about 2 minutes of startup, the ARAGON Master can be searched for in the n
 
 The configuration interface is accessed via the found IP address.
 
-![konfiguration-de.jpg](./_images/konfiguration-de.jpg)
-
-The "Gateway Configuration" button opens a dialog that allows the input of the X1's IP address. On initial startup, the Aragon Master finds this address independently.
+The "Gateway Configuration" button (menu **Gateway and devices**) opens a dialog that allows the input of the X1's IP address. On initial startup, the Aragon Master finds this address independently.
 In the same window, the administrator password set in the GPA must be entered.
 
 After closing this dialog, the Aragon Master tries to establish a connection to the Gira X1. The "Connection status" checkmark should now turn green.
@@ -387,7 +363,7 @@ The function is used for dimming the light. The voice command allows *switching*
 
 The command allows the identical voice commands as the "Switch" command. The big difference, however, is that this function is not interpreted with the generic term "light". Example: *"Switch off the children's room"* will switch off all "Switch" and "Dim" functions, but not a "Button" function!
 
-![shutter-x1-de.jpg]./_images/shutter-x1-de.jpg)
+![shutter-x1-de.jpg](./_images/shutter-x1-de.jpg)
 
 This function allows the control and query of a blind by voice. The function requires that the actuator has been configured for positioning and feedback of the position and the corresponding group addresses have been declared in the GPA! The addresses for start and stop are not used for the language.
 
@@ -415,10 +391,10 @@ This function allows the value to be queried by language. The specified unit is 
 
 With this function, a preset value stored in the GPA can be sent to a group address. e.g. *"Activate the default value"*
 
-> **Attention:** After changing the configuration of the X1, the new data must be read out by the ARAGON Master, and the words must then be "trained". This process is triggered by a restart of NodeRed **(to be selected in the NODE-RED menu: Reset Node-Red -> Restart)**. This takes about 90 seconds.
+> **Attention:** After changing the configuration of the X1, the new data must be read out by the ARAGON Master, and the words must then be "trained". This process is triggered by a restart of NodeRed **(menu System → Reset Node-RED → Restart)**. This takes about 90 seconds.
 
 > **Error messages**
-If an error message appears due to special characters used, please delete these in the GPA configuration. The "Train new words" button in the "Gateway Configuration" area allows a list of all read-in words. Here, the special characters can be quickly located.
+If an error message appears due to special characters used, please delete these in the GPA configuration. The "Train new words" button (menu **Gateway and devices**) allows a list of all read-in words. Here, the special characters can be quickly located.
 
 ***
 
@@ -444,9 +420,7 @@ After about 2 minutes of startup, ARAGON Master can be searched for in the netwo
 
 The configuration interface is accessed via the found IP address.
 
-![konfiguration-de.jpg](./_images/konfiguration-de.jpg)
-
-The "Gateway Configuration" button opens a dialog that allows the input of the Homeserver's IP address. 
+The "Gateway Configuration" button (menu **Gateway and devices**) opens a dialog that allows the input of the Homeserver's IP address. 
 The administrator password set in the expert is to be entered in the same window.
 
 After closing this dialog, Aragon Master tries to establish a connection to the Gira Homeserver. The "Connection status" checkmark should now turn green.
@@ -487,10 +461,10 @@ Scenes are very powerful functions. They allow the assignment of a scene number 
 
 This function allows the value to be queried by voice. The specified unit is also announced. A possible query would be: *"What is the status of the humidity?"*, or *"what is the temperature?"*, *"What is the energy consumption?"*, *"What is the status of the water meter?"*
 
-> **Attention:** After changing the configuration of the QC, the new data must be read out by the ARAGON Master, and the words subsequently "trained". This process is triggered by a restart of NodeRed **(to be selected in the NODE-RED menu: Reset Node-Red -> Restart)**. This takes about 90 seconds.
+> **Attention:** After changing the configuration of the QC, the new data must be read out by the ARAGON Master, and the words subsequently "trained". This process is triggered by a restart of NodeRed **(menu System → Reset Node-RED → Restart)**. This takes about 90 seconds.
 
 > **Error messages**
-If an error message appears due to the use of special characters, please delete these in the GPA configuration. The "Train new words" button in the "Gateway Configuration" area allows a list of all read words. Here, the special characters can be quickly located.
+If an error message appears due to the use of special characters, please delete these in the GPA configuration. The "Train new words" button (menu **Gateway and devices**) allows a list of all read words. Here, the special characters can be quickly located.
 
 ***
 
@@ -503,7 +477,7 @@ ARAGON Master can be configured so that commands and queries are made via a KNX 
 The configuration is stored in a file in JSON format. This file can be created manually and is relatively easy to read as a text file. We call this file GDF (Gateway Description File).
 
 **Creating or restoring the GDF file via Node-Red:**
-The GDF file can be created in the respective language (English, German and French) via NodeRed or the saved file can be restored. To do this, open Node-Red with **"open flow editor"** and the user **"user"** as well as the password printed on the device.
+The GDF file can be created in the respective language (English, German and French) via NodeRed or the saved file can be restored. To do this, open Node-Red with **"Open flow editor"** (menu **System**) and the user **"user"** as well as the password printed on the device.
 
 ![gdf-nodered_.jpg](./_images/gdf-nodered_.jpg)
 
@@ -514,19 +488,19 @@ By selecting the node **"German"**, the JSON file can be displayed in a readable
 Changes made are saved by the **"Adoption (deploy)"** button at the top right.
 Only after activating the manual injection (small blue area on the left in the node) is the file active and overwrites the last configuration.
 
-The defined names must now be trained. This is done via the menu item **"Master" -> "Train new words"**.
+The defined names must now be trained. This is done via the menu **Gateway and devices** → **Train new words**.
 
 > **As an alternative to the method described above for creating the configuration, which requires knowledge of JSON syntax, we recommend using the GDF Editor.**
 
 **The GDF Editor**
 
-The GDF Editor can be accessed via the Node-Red Dashboard. The link can be found under the tab **"NodeRed" -> "Open Dashboard"**.
+The GDF Editor can be accessed via the Node-Red Dashboard. The link can be found in the menu **System** → **Open Dashboard**.
 
 After changes have been made, they must be adopted using the **"SAVE AND APPLY"** button at the bottom of this page.
 
-The names defined in this way must still be trained by ARAGON. This is done via the menu item **"Master" -> "Train new words"**.
+The names defined in this way must still be trained by ARAGON. This is done via the menu **Gateway and devices** → **Train new words**.
 
-> **IMPORTANT:** Please permanently save these settings as part of the project documentation. Although they are stored "non-volatile" in the device, they will be overwritten if the "Language Application (Action & Logic)" under the "About" tab is reinstalled. The file can be saved via the link **"Download active gatewayDescriptionFile.json"** which is located below the **"SAVE AND APPLY"** button.
+> **IMPORTANT:** Please permanently save these settings as part of the project documentation. Although they are stored "non-volatile" in the device, they will be overwritten if the Voice Application is reinstalled (menu **System**). The file can be saved via the link **"Download active gatewayDescriptionFile.json"** which is located below the **"SAVE AND APPLY"** button.
 
 The GDF Editor displays the image of the active variable declaration. The saved GDF file can be copied into the "German" node, thus enabling a backup.
 
@@ -579,9 +553,7 @@ After about 2 minutes of startup, ARAGON Master can be searched for in the netwo
 
 The configuration interface is accessed via the found IP address.
 
-![konfiguration-de.jpg](./_images/konfiguration-de.jpg)
-
-The **"Gateway Configuration"** button opens a dialog that allows the entry of the IP address of the SVS. The address is automatically entered during initial commissioning if an SVS is found in the network.
+The **"Gateway Configuration"** button (menu **Gateway and devices**) opens a dialog that allows the entry of the IP address of the SVS. The address is automatically entered during initial commissioning if an SVS is found in the network.
 
 For the **password**, please enter the "Administrator Password". This is set via the JUNG project planning software in the "User Management" area.
 
@@ -688,7 +660,7 @@ The affected members (actuator channels) of a KNX scene (also called extension s
 During runtime, however, it can be set how each actuator channel should behave when a scene number is called. 
 For most actuators, the actuator parameters can also be used to determine whether an actuator channel is affected by the scene number at all, even if it is assigned to the group address of the scene.
 
-> [**Super Scenes**](#vocalautomating)
+> **Super Scenes**
 Aragon offers four super scenes (here is a list with some command alternatives):
 
 |Good Morning|Good Night|I'm Home|I'm Leaving the House|
@@ -696,21 +668,19 @@ Aragon offers four super scenes (here is a list with some command alternatives):
 |Morning|Sleep well|I'm back|Goodbye|
 |Moin|See you tomorrow|We're back|Bye bye|
 
-**Super Scenes** can be very easily (also by the end user) edited. It is sufficient to write the command understood by Aragon **in plain text into one of the command lines**. It is also possible to have Aragon **speak a text** after calling the super scene. For this, the text `SAY` must be prefixed to the text to be read out
+**Super Scenes** can be very easily (also by the end user) edited in the menu **Automations**. It is sufficient to write the command understood by Aragon **in plain text into one of the command lines**. It is also possible to have Aragon **speak a text** after calling the super scene. For this, the text `SAY` must be prefixed to the text to be read out
 
-![superscenekonfig-de.jpg](./_images/superscenekonfig-de.jpg)
+More about this: [User Interface Guide, Automations](ui-guide.md#automations)
 
 > **Attention**: If the use of super scenes is activated, these commands take precedence over identically named KNX scenes.
 
 **Deactivation of Super Scenes:**
 
-Many KNX applications already use the names of the super scenes. If the super scenes are then to be deactivated, please make the following modification in the Main Flow under NodeRed:
+Many KNX applications already use the names of the super scenes. If the super scenes are then to be deactivated, please install the voice assistant without them:
 
-![activate-ss.JPG](./_images/activate-ss.JPG)
-
-![pfeil.JPG](./_images/pfeil.JPG)
-
-![deactivate-ss.JPG](./_images/deactivate-ss.JPG)
+1. Menu **System** → **Versions and updates** → **Voice Assistant** → **Install**. Leave the language as it is.
+2. Open **Leave out voice commands you do not use (optional)** and select the four entries that begin with `ProKNX:superScene`.
+3. Click **Install**. Aragon does not react for a few minutes.
 
 **Commands for Scenes**
 Except for the global super scenes, the scene command always refers to the room to which the satellite has been configured.
@@ -743,7 +713,7 @@ Now execute the deploy!
 Especially in very large installations, hundreds of functions are often read from the KNX server. Many of them are not intended for voice control or must not be operated with voice.
 To exclude these for Aragon, a blacklist can be created, which lists the names of the functions not to be operated.
 
-In the Aragon V2.0 Mainflow, the following group is offered for this purpose:
+In the main flow of Aragon, the following group is offered for this purpose:
 
 ![blacklist.JPG](./_images/blacklist.JPG)
 

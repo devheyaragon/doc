@@ -82,8 +82,8 @@ nécessitent aragon-ai 2.3.26 et aragon-maestro 2.11.0.
 
 ## Créer une routine
 
-1. Ouvrez le chat depuis le menu du Maestro. **Aragon Routines** est déjà
-   activé dans chaque nouvelle conversation.
+1. Ouvrez le chat avec **Chat IA Aragon** en haut de la page du Maestro.
+   **Aragon Routines** est déjà activé dans chaque nouvelle conversation.
 2. Décrivez ce qui doit se passer, quand et où. Nommez la pièce, l'appareil
    et le satellite comme sur la page du Maestro.
 3. Le chat consulte vos pièces, appareils et satellites, vérifie chaque
@@ -737,4 +737,4 @@ pas faire, au lieu de construire quelque chose d'approchant.
   message du chat. Exécuter une routine n'utilise pas AI Boost.
 - **Le chat sans les routines** : ouvrez **Serveurs MCP**, désactivez **Aragon
   Routines** et démarrez une **Nouvelle conversation**. Ouvrir le chat depuis
-  le menu du Maestro le réactive.
+  la page du Maestro le réactive.

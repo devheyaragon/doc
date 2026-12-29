@@ -1,118 +1,89 @@
 # Aragon Maestro : guide de l'interface utilisateur
 
-Ce guide explique la page web du Maestro : ce que fait chaque élément de menu
-et chaque section, et où les trouver. Il est écrit pour vous et pour les
-assistants IA qui répondent aux questions sur Aragon. Les noms en **gras**
-sont les mots affichés sur la page en français ; la page existe aussi en
-anglais et en allemand (menu **LANGUE**).
+Ce guide explique la page web du Maestro : ce que fait chaque page et chaque
+carte, et où les trouver. Il est écrit pour vous et pour les assistants IA qui
+répondent aux questions sur Aragon. Les noms en **gras** sont les mots affichés
+sur la page en français ; la page existe aussi en anglais et en allemand.
 
-Il décrit la page d'Aragon Maestro 2.6.4 et est mis à jour quand la page
-change.
+Il décrit la page d'Aragon Maestro à partir de la version 2.13.0, avec le menu à
+gauche. Si votre page est différente, mettez d'abord Aragon à jour : menu
+**SYSTÈME** → **À propos et mises à jour**, puis le bouton de mise à jour de la
+première ligne.
 
 ## Ouvrir la page
 
 | Où vous êtes | Ce que vous ouvrez |
 | ------------- | ------------------------------ |
 | À la maison | Tapez `find.heyaragon.com` dans le navigateur et indiquez votre réseau (par exemple `192.168.1.`). La recherche affiche le Maestro ; cliquez dessus. Vous pouvez aussi taper directement l'adresse IP du Maestro. |
-| En déplacement | Avec la **Connexion à distance** configurée (menu **SYSTÈME**), ouvrez l'adresse Tailscale du Maestro. |
+| En déplacement | Avec la connexion à distance configurée (page **Accès à distance**), ouvrez l'adresse Tailscale du Maestro. |
 
-La page a une barre de menus en haut et une longue page en dessous. Les
-éléments de menu sautent à une section de la page, ouvrent une boîte de
-dialogue ou ouvrent une page séparée dans un nouvel onglet.
+## Comment la page est organisée
 
-## La barre de menus
+Le menu à gauche a douze entrées. Chacune ouvre une page avec une ou plusieurs
+cartes. Le bouton Retour du navigateur revient à la page précédente.
 
-### COMMANDE VOCALE
+- **Sur un ordinateur**, le bouton de menu en haut à gauche réduit le menu à des
+  icônes. Le navigateur s'en souvient.
+- **Sur un téléphone**, le menu est masqué. Le bouton de menu l'ouvre.
 
-| Élément | Ce qu'il fait |
+La ligne du haut est la même sur chaque page :
+
+| En haut à droite | Ce que cela fait |
 | ------------- | ------------------------------ |
-| **Voir ce qui a été entendu** | Ouvre une page qui montre ce qu'Aragon a entendu et comment il l'a compris. Utile quand une commande n'est pas exécutée. |
-| **Guide des commandes vocales** | Saute à la section **UTILISATION** : exemples de commandes pour l'éclairage, les stores, les scènes, la musique et les Super Scènes, avec de courtes vidéos. |
-| **Assistant IA (Q&R)** | Saute aux questions, tâches et rappels que vous pouvez demander à l'assistant IA intégré. |
-| **Apprentissage de nouveaux mots** | Apprend à Aragon les noms de vos pièces, appareils et scènes. Lancez-le après avoir ajouté ou renommé une pièce ou un appareil dans la passerelle. Cela prend une à deux minutes. Les favoris SONOS peuvent être inclus. |
-| **Dépannage** | Saute à la section **DEPANNAGE**. |
-| **Redémarrer l'application vocale** | Redémarre l'application vocale sans redémarrer le Maestro. La première chose à essayer quand la commande vocale ne réagit plus. |
-| **Configurer en mode rapide ou réfléchi** | Règle combien de temps Aragon attend que vous ayez fini de parler (**Réflexion**). Valeurs suggérées : expérimenté 0-1, moyen 1-3, débutant 2-4. |
-| **Affiner la reconnaissance** | Règle le **Seuil de confiance Kaldi** de la reconnaissance vocale intégrée (0,8-0,85 recommandé ; plus bas est plus rapide, plus haut est plus précis). Non utilisé tant que **Toujours utiliser l'IA cloud** est activé. |
+| **Chat IA Aragon** | Ouvre le Chat IA Aragon dans une nouvelle fenêtre. |
+| **EN**, **DE**, **FR** | La langue de cette page. La langue dans laquelle vous parlez à Aragon est indépendante, voir [Reconnaissance vocale](#reconnaissance-vocale). |
+| **Se déconnecter** | Met fin à votre session dans ce navigateur. |
 
-### AUTOMATISATION
+Quand le Maestro est occupé, par exemple quand il apprend de nouveaux mots, une
+ligne en dessous l'indique sur chaque page. Une flèche (↗) sur un bouton signifie
+qu'il ouvre une nouvelle fenêtre.
 
-| Élément | Ce qu'il fait |
+## Le menu
+
+| Groupe | Page | Ce que vous y trouvez |
+| ------------- | ------------- | ------------------------------ |
+| | **Aperçu** | L'état des éléments les plus importants en un coup d'œil |
+| **Maison** | **Passerelle et appareils** | Connexion à votre maison connectée, nouveaux mots, type de passerelle |
+| | **Satellites** | Satellites et événements sonores |
+| | **Lieu et heure** | Ville, fuseau horaire et heure |
+| **Voix** | **Reconnaissance vocale** | Ce qu'Aragon entend, langue des commandes vocales, réglages fins |
+| | **Voix** | Voix du Maestro, voix en ligne |
+| **IA** | **AI Boost** | Service d'IA sur Internet, recherche web |
+| | **Assistants IA** | Chat IA Aragon, Talk to Home, Aragon Control MCP |
+| **Automatisation** | **Automatisations** | Routines, Super Scènes, règles, présence |
+| **Système** | **Accès à distance** | Connexion à distance, assistance à distance |
+| | **Système** | Mises à jour, versions, réseau, Node-RED, journaux, redémarrage |
+| | **Aide** | Dépannage, commandes vocales, guides, installation, vie privée |
+
+## Aperçu
+
+Chaque tuile montre l'état d'un élément et mène à ses réglages. Vert : tout
+fonctionne. Jaune : il y a quelque chose à faire ou à vérifier. Gris : désactivé
+ou inconnu.
+
+| Tuile | Jaune signifie |
 | ------------- | ------------------------------ |
-| **Super Scènes** | Saute à la section **SUPER SCENES** (Bonjour, Bonne nuit, Je suis à la maison, Je pars). |
-| **Règles d'automatisation** | Saute à la section **RÈGLES D'AUTOMATISATION** : des règles programmées écrites en langage courant. |
-| **Surveillance de présence** | Ouvre la page de surveillance de présence dans un nouvel onglet. |
-| **Événements Audio** | Ouvre les graphiques des sons détectés par les satellites (tableau de bord Node-RED). |
+| **Passerelle** | Il n'y a pas de connexion à la passerelle. |
+| **Satellites** | Aucun satellite n'a été trouvé. |
+| **Lieu** | Aucun lieu n'est défini, ou il reste à vérifier. |
+| **Langue des commandes vocales** | Ce n'est pas la langue de cette page. C'est normal si vous le souhaitez ainsi. |
+| **Mises à jour** | Une nouvelle version est disponible. |
 
-### CONFIGURATION
+## Passerelle et appareils
 
-| Élément | Ce qu'il fait |
-| ------------- | ------------------------------ |
-| **Configuration de la passerelle** | Ouvre la boîte de dialogue de votre passerelle domotique : son adresse IP (**Recherche de passerelle** liste celles trouvées), le nom d'utilisateur et le mot de passe si nécessaire, et l'**Etat** de la connexion. Après une modification, comptez jusqu'à deux minutes. |
-| **Satellites** | Saute à la section **SATELLITES**. |
-| **Sélectionner la voix** | Ouvre la boîte de dialogue pour choisir la voix du Maestro. **Dites-le !** joue un essai. Option : envoyer les réponses parlées à l'enceinte SONOS de la même pièce. |
+- **Configuration de la passerelle** : la boîte de dialogue de votre passerelle domotique,
+  avec son adresse IP (les passerelles trouvées sont affichées), le nom
+  d'utilisateur et le mot de passe si nécessaire, et l'état de la connexion.
+  Après un changement, comptez jusqu'à deux minutes.
+- **Apprentissage de nouveaux mots** : apprend à Aragon les noms de vos pièces, appareils et
+  scènes. À lancer après avoir ajouté ou renommé une pièce ou un appareil dans la
+  passerelle. Cela prend une à deux minutes. Vous pouvez y inclure vos favoris
+  SONOS.
+- **Changer le type** : passe à un autre type de passerelle.
+- **Oublier les paramètres** : efface les paramètres de toutes les passerelles
+  (adresses, noms d'utilisateur, mots de passe).
 
-### NODE-RED
-
-| Élément | Ce qu'il fait |
-| ------------- | ------------------------------ |
-| **Ouvrir Node-RED** | Ouvre l'éditeur Node-RED dans un nouvel onglet. |
-| **Ouvrir Dashboard** | Ouvre le tableau de bord Node-RED. |
-| **Node-RED library GitHub** | Ouvre la bibliothèque d'exemples Node-RED d'Aragon. |
-| **Réinitialiser Node-RED** | Redémarre Node-RED (**Redémarrer**) ou le réinstalle (**Réinitialisation complète**). Une réinitialisation complète peut aussi effacer tous les paramètres sauf la passerelle. |
-| **Paramétrer le mot de passe de Node-RED** | Remet le mot de passe Node-RED à la valeur d'usine. |
-
-### SYSTÈME
-
-| Élément | Ce qu'il fait |
-| ------------- | ------------------------------ |
-| **À propos et mises à jour** | Ouvre la page des versions logicielles et des mises à jour (voir plus bas). |
-| **Connexion à distance** | Saute à la section **CONNEXION À DISTANCE**. |
-| **Aragon Control MCP** | Saute à la section **ARAGON CONTROL MCP**. |
-| **Accès support** | Saute à la section **ACCÈS SUPPORT**. |
-| **IA cloud** | Saute à la section **IA CLOUD**. |
-| **Chat IA Aragon** | Ouvre le chat Aragon dans un nouvel onglet. Avec l'IA cloud activée, le chat peut aussi commander les appareils et, s'il est activé sous **MCP Servers**, vérifier le Maestro. |
-| **Talk to Home** | Ouvre une page où vous tapez ou dites une commande (saisie vocale dans Chrome, Safari et Samsung Internet). Elle montre comment la commande a été comprise. |
-| **Vikunja To-Do App** | Ouvre l'application de tâches et de rappels. |
-| **Netdata Dashboard** | Ouvre des graphiques en direct du processeur, de la mémoire et du réseau du Maestro. |
-| **Fichiers journaux** | Affiche les fichiers journaux du Maestro. |
-| **Redémarrer l'Aragon** | Redémarre le Maestro après confirmation. Il faut quelques minutes avant qu'Aragon soit de nouveau prêt. |
-| **Eteindre l'Aragon** | Arrête le Maestro après confirmation. Attendez que le voyant rouge d'alimentation (PWR) soit complètement éteint (jusqu'à 3 minutes) avant de débrancher. |
-
-### AIDE et LANGUE
-
-| Élément | Ce qu'il fait |
-| ------------- | ------------------------------ |
-| **Aide et documentation** | Ouvre les guides et vidéos d'Aragon, enregistrés sur le Maestro. |
-| **HeyAragon.com** | Ouvre le site web d'Aragon. |
-| **find.HeyAragon.com** | Trouve les Maestros de votre réseau. |
-| **LANGUE** | English, Français ou Deutsch : la langue de la page. Si elle diffère de la langue de l'assistant vocal, la page affiche un avertissement, car certaines fonctions ne marchent alors pas correctement. |
-
-## La page, de haut en bas
-
-| Section | Ce que vous y trouvez |
-| ------------- | ------------------------------ |
-| Colonne de gauche | **A propos** (vie privée), **La technologie** (un Maestro et 1 à 10 satellites, WL ou PoE, tous dans le même réseau). |
-| **Pour commencer** | Rappel : donnez à vos pièces et appareils des noms appropriés dans la passerelle, pour pouvoir les commander à la voix. |
-| **MAESTRO** | Comment installer le Maestro, puis **Configuration de la passerelle** : le bouton **Configuration de la passerelle** et l'état de la connexion, **Sélectionner la voix**, et **Apprentissage de nouveaux mots** pour les nouveaux noms d'appareils ou de pièces. |
-| **SATELLITES** | Configurer les satellites (voir plus bas). |
-| **UTILISATION** | Comment parler à Aragon (mot clé, une courte pause, puis la commande) et la liste des commandes vocales, avec vidéos ; en dessous, l'assistant IA pour les questions, tâches et rappels. |
-| **DEPANNAGE** | **Redémarrer l'application vocale**, **Voir ce qui a été entendu**, **Configurer en mode rapide ou réfléchi**, **Affiner la reconnaissance**, et **Télécharger** pour les fichiers journaux. |
-| **RÈGLES D'AUTOMATISATION** | **Gérer les règles** et **Paramètres de localisation** (voir plus bas). |
-| **SUPER SCENES** | Les quatre Super Scènes et **Redémarrer les Super Scènes** (voir plus bas). |
-| **CONNEXION À DISTANCE** | **Activer la connexion à distance** / **Désactiver la connexion à distance** (Tailscale ; créez d'abord un compte Tailscale gratuit), et d'autres sous-réseaux à joindre à distance (CIDR, par exemple `192.168.9.0/24`) avec **Enregistrer**. |
-| **ARAGON CONTROL MCP** | Permet à un assistant IA comme Claude ou ChatGPT de commander votre maison. L'adresse de connexion avec **Copier**, le service avec **Redémarrer le service**, **Démarrer le service** ou **Arrêter le service**, le **Guide d'installation**, le **Mot de passe propriétaire** (celui que vous tapez sur la page de connexion du Maestro, pas votre mot de passe Claude ou ChatGPT) et **Republier l'adresse**. Nécessite la **Connexion à distance**. |
-| **ACCÈS SUPPORT** | Permet à un assistant IA de vérifier votre Maestro ; il peut seulement lire. **Activer pour 48 heures** (avec le mot de passe propriétaire), **Désactiver maintenant**, l'adresse du connecteur avec **Copier**, le dernier accès, la ligne pour le chat Aragon, et le **Guide d'utilisation**. Tant qu'il est activé, un bandeau en haut de chaque page le signale. |
-| **IA CLOUD** | Un service d'IA sur Internet (Scaleway, Paris) qui comprend les commandes vocales et y répond : **Utiliser l'IA cloud**, **Toujours utiliser l'IA cloud**, le **Guide d'installation**, la **Clé API** de votre compte Scaleway, et **Langue et voix** : **Langue parlée à la maison**, **D'autres langues sont aussi parlées à la maison**, **Parler la langue parlée à la maison**, et la **Voix de la langue parlée à la maison** (**Installer**, **Utiliser**, **Supprimer**, **Tester la voix**). |
-| **VOIX EN LIGNE** | Une voix naturelle de KugelAudio, payée à l'usage : **Utiliser la voix en ligne (KugelAudio)**, la **Clé API KugelAudio**, **Voix par langue** et **Tester**. Tout ce que dit le Maestro est alors envoyé à KugelAudio sous forme de texte. |
-| **RECHERCHE WEB** | Recherches sur Internet via Mojeek, payées à l'usage avec votre propre clé : **Utiliser la recherche web (Mojeek)** et la **Clé API Mojeek**. |
-| Pied de page | Licences open source et contact. |
-
-## Boîtes de dialogue et pages en détail
-
-### Satellites
-
-Dans la section **SATELLITES** :
+## Satellites
 
 1. Branchez le satellite (câble PoE, ou alimentation USB et Ethernet pour le
    modèle WL). Après environ une minute, il émet un son.
@@ -123,6 +94,7 @@ Dans la section **SATELLITES** :
 4. **Événements Sonores** : choisissez les pièces où les sons sont détectés.
    Il faut au moins un satellite dont le **Système de mots-clés** est réglé
    sur centralisé.
+   **Événements Audio** affiche les sons détectés.
 
 Dans **Paramètres du satellite** :
 
@@ -142,60 +114,153 @@ Dans **Paramètres du satellite** :
 | **Télécharger mots-clés** | Charge les mots clés disponibles. |
 | **Test audio**, **Jouer un son de test** | Enregistre 5 secondes et les rejoue, ou joue un son de test. |
 
-### Super Scènes
+## Lieu et heure
 
-Les boutons **Bonjour**, **Bonne nuit**, **Je suis à la maison** et **Je
-pars** ouvrent chacun une boîte de dialogue. Pour chacun, saisissez jusqu'à
-trois commandes vocales exécutées quand vous dites la Super Scène, et si
-besoin une condition (**Quand**, par exemple jour ou nuit). **Restaurer les
-valeurs par défaut** rétablit les commandes d'origine d'une scène ;
-**Redémarrer les Super Scènes** réinitialise les quatre.
+**Paramètres de localisation** : la grande ville la plus proche. Elle est utilisée pour la
+météo, pour le lever et le coucher du soleil, et pour les règles et les routines.
+**Modifier** ouvre la recherche d'une ville.
 
-### Règles d'automatisation
+Certains Maestros ont été livrés avec Valbonne, France comme lieu. La page demande
+alors si c'est exact : cliquez sur **Oui, c'est exact**, ou changez le lieu.
 
-**Gérer les règles** ouvre la liste des règles. **Ajouter une règle**, tapez
-la règle en langage courant (par exemple « Ferme tous les volets à 22 h le
-week-end »), cliquez sur **Valider**, puis sur **Enregistrer**. Tout ce que
-vous pouvez commander à la voix peut devenir une règle ; les règles se
-répètent, ce ne sont pas des actions uniques. Pour les règles au lever ou au
-coucher du soleil, indiquez la grande ville la plus proche sous **Paramètres
-de localisation** → **Modifier**. Écrivez les règles dans la langue de
-l'assistant vocal.
+**Fuseau horaire et heure** : affiche l'heure et le fuseau horaire. **Changer** règle le
+fuseau horaire, et si l'heure est réglée automatiquement ou à la main.
 
-### À propos et mises à jour
+## Reconnaissance vocale
 
-La page ouverte par **SYSTÈME** → **À propos et mises à jour** :
+**Les deux langues.** La langue de la page et celle des commandes vocales sont
+indépendantes. Vous pouvez utiliser la page en anglais et parler français. Seul ce
+que vous écrivez pour Aragon, dans les Super Scènes et les règles, doit être dans la
+langue des commandes vocales ; la page l'indique à cet endroit. Avec AI Boost, les
+commandes peuvent aussi être dites dans d'autres langues.
 
-| Partie | Ce qu'elle fait |
+| Bouton | Ce qu'il fait |
 | ------------- | ------------------------------ |
-| **1. Aragon est à jour** / **1. Une ou plusieurs mises à jour sont disponibles** | La mise à jour d'Aragon, avec **Mise à jour**. Ne redémarrez pas et n'éteignez pas le Maestro pendant une mise à jour. |
-| **2. Application vocale (action et logique)** | Installe l'application vocale (**Installer**), par exemple quand une nouvelle version est affichée. |
-| **3. Assistant vocal (Compréhension du langage naturel)** | Installe l'assistant vocal (**Installer**), par exemple pour changer sa langue quand la page signale des langues différentes. |
-| **4. Changer de passerelle (Avancé)** | Passe à un autre type de passerelle. |
-| **5. Oublier la passerelle (Avancé)** | Efface tous les paramètres de passerelle (IP, noms d'utilisateur, mots de passe). |
-| **Afficher/Masquer Mise à jour du système** | **6. Mise à jour du système** : met à jour tous les fichiers système. Seulement en cas de problème. |
-| **Afficher/Masquer la mise à jour Piper/TTS** | Met à jour les fichiers de la synthèse vocale (gros téléchargement). |
-| **Afficher/Masquer l'heure système** | Fuseau horaire, synchronisation de l'heure réseau, date et heure. |
-| **Paramètres ZRAM** | Mémoire compressée utilisée comme espace d'échange. |
-| **Afficher/Masquer les licences** | Les logiciels open source utilisés dans Aragon. |
-| **RETOUR** | Retour à la page principale. |
+| **Voir ce qui a été entendu** | Ouvre une page qui montre ce qu'Aragon a entendu et comment il l'a compris. Utile quand une commande n'est pas exécutée. |
+| **Apprentissage de nouveaux mots** | Apprend de nouveaux noms à Aragon, voir [Passerelle et appareils](#passerelle-et-appareils). |
+| **Redémarrer l'application vocale** | Redémarre l'application vocale sans redémarrer le Maestro. La première chose à essayer quand la commande vocale ne réagit plus. |
+| **Changer la langue** | Change la langue dans laquelle vous parlez à Aragon : anglais, allemand ou français. L'assistant vocal de cette langue est installé ; Aragon ne réagit pas pendant quelques minutes. |
+| **Configurer en mode rapide ou réfléchi** | Règle combien de temps Aragon attend que vous ayez fini de parler. Conseillé : expérimenté 0-1, moyen 1-3, débutant 2-4. |
+| **Affiner la reconnaissance** | Règle le degré de certitude que doit avoir la reconnaissance vocale intégrée (0,8-0,85 conseillé ; plus bas est plus rapide, plus haut est plus précis). Non utilisé tant que **Toujours utiliser AI Boost** est activé. |
+
+## Voix
+
+- **Voix du Maestro** : le bouton **Voix** ouvre la boîte de dialogue pour
+  choisir la voix et l'essayer avec un texte de votre choix. Les réponses peuvent
+  aussi être dites par l'enceinte SONOS de la même pièce.
+- **VOIX EN LIGNE** : une voix naturelle de KugelAudio, payée à l'usage,
+  avec votre propre clé API. Tout ce que dit le Maestro est alors envoyé à KugelAudio
+  sous forme de texte. **Utiliser** choisit une voix pour une langue,
+  **Tester** la fait entendre.
+
+## AI Boost
+
+- **AI BOOST** : un service d'IA sur Internet (Scaleway, Paris) qui
+  comprend les commandes vocales et y répond. **Utiliser AI Boost** l'active. Il
+  faut une clé API de votre propre compte Scaleway, voir le
+  **Guide d'installation**.
+- **Toujours utiliser AI Boost** : toutes les commandes vont au service d'IA. Sinon,
+  seulement celles que le Maestro ne comprend pas lui-même.
+- **Langue parlée à la maison** : parlez aussi une autre langue que l'anglais,
+  l'allemand ou le français, et recevez les réponses dans cette langue. Une voix pour
+  cette langue peut y être installée.
+- **RECHERCHE WEB** : recherches sur Internet via Mojeek, payées à l'usage,
+  avec votre propre clé API.
+
+## Assistants IA
+
+- **Ouvrir le Chat IA** : poser des questions, commander la maison, créer des
+  routines ou faire vérifier le Maestro. Tout sauf les questions nécessite AI Boost.
+- **Talk to Home** : une page où vous tapez ou dites une commande. Elle montre
+  comment la commande a été comprise. La saisie vocale fonctionne dans Chrome,
+  Safari et Samsung Internet.
+- **ARAGON CONTROL MCP** : permet à un assistant IA extérieur, comme Claude,
+  ChatGPT ou Mistral Vibe, de commander votre maison. Il faut la connexion à distance
+  et un **Mot de passe propriétaire**, que vous tapez sur la page de
+  connexion du Maestro (ce n'est pas le mot de passe de votre compte Claude ou
+  ChatGPT). Le **Guide d'installation** explique chaque étape.
+
+Pour commander la maison depuis le Chat IA Aragon, aucun de ces réglages n'est
+nécessaire. N'arrêtez pas le service pour autant : AI Boost et le chat l'utilisent
+aussi.
+
+## Automatisations
+
+Tout ce qui se passe tout seul ou en une phrase :
+
+| Carte | À quoi elle sert |
+| ------------- | ------------------------------ |
+| **Routines dans le Chat IA** | La manière recommandée tant qu'AI Boost est activé ; la carte n'est affichée que dans ce cas. Décrivez avec vos propres mots ce qui doit se passer et quand, par exemple « Au coucher du soleil, ferme les volets du salon ». |
+| **SUPER SCENES** | Bonjour, Bonne nuit, Je suis à la maison, Je pars : plusieurs commandes en une phrase. |
+| **RÈGLES D'AUTOMATISATION** | Règles horaires écrites en langage courant. |
+| **Surveillance de présence** | Ouvre la page de surveillance de présence. |
+
+Les Super Scènes et les règles continuent de fonctionner quand vous utilisez des
+routines.
+
+**Super Scènes.** Chacun des quatre boutons ouvre une boîte de dialogue. Saisissez
+jusqu'à trois commandes vocales exécutées quand vous dites la Super Scène, et si
+besoin une condition, par exemple jour ou nuit. **Redémarrer les Super Scènes** rétablit les
+commandes d'origine des quatre.
+
+**Règles.** **Gérer les règles** ouvre la liste. Ajoutez une règle, tapez-la en langage
+courant (par exemple « Ferme tous les volets à 22 h le week-end »), vérifiez-la, puis
+enregistrez-la. Les règles se répètent ; ce ne sont pas des actions uniques. Les
+règles au lever ou au coucher du soleil ont besoin du [lieu](#lieu-et-heure).
+
+## Accès à distance
+
+- **CONNEXION À DISTANCE** : joindre le Maestro de n'importe où via Tailscale (créez
+  d'abord un compte Tailscale gratuit). **Activer la connexion à distance** la démarre. D'autres
+  sous-réseaux de votre réseau peuvent être ajoutés, par exemple `192.168.9.0/24`.
+- **ASSISTANCE À DISTANCE** : permet au support, ou à votre assistant IA, de
+  vérifier le Maestro. Il peut seulement lire. **Activer pour 48 heures** nécessite
+  le mot de passe propriétaire ; **Désactiver maintenant** y met fin tout de suite.
+  Tant qu'elle est activée, un bandeau le signale sur chaque page.
+
+## Système
+
+Les mises à jour, et tout ce qui concerne le Maestro lui-même :
+
+| Carte | Ce qu'elle fait |
+| ------------- | ------------------------------ |
+| **Versions et mises à jour** | Trois parties, chacune avec son bouton : **Aragon** (le logiciel du Maestro), **Application vocale** (ce qui se passe après une commande) et **Assistant vocal** (comment les mots sont compris). Ne redémarrez pas et n'éteignez pas le Maestro pendant une mise à jour. L'installation de l'application vocale remplace l'onglet Aragon dans Node-RED : sauvegardez d'abord vos propres modifications. **Versions installées** affiche toutes les versions. |
+| **Logiciel système** | Système d'exploitation, Node-RED et ZRAM (mémoire compressée). Seulement en cas de problème ou à la demande de l'assistance. |
+| **Réseau** | Les adresses IP du Maestro. |
+| **Node-RED** | Ouvre l'éditeur de flux et le tableau de bord, redémarre ou réinitialise Node-RED, rétablit son mot de passe. |
+| **Journaux et surveillance** | **Fichiers journaux** affiche les fichiers journaux. **Netdata Dashboard** affiche en direct des graphiques du processeur, de la mémoire et du réseau. |
+| **Redémarrage et déconnexion** | **Redémarrer l'Aragon** redémarre le Maestro après confirmation ; cela prend quelques minutes. **Eteindre l'Aragon** l'arrête : attendez que le voyant rouge (PWR) soit complètement éteint (jusqu'à 3 minutes) avant de le débrancher. **Se déconnecter partout** met fin aux sessions dans tous les navigateurs. |
+
+## Aide
+
+- **DEPANNAGE** : ce qu'il faut essayer, dans l'ordre, quand quelque
+  chose ne fonctionne pas.
+- **UTILISATION** : comment parler à Aragon (mot clé, une courte pause, puis la
+  commande), et la liste des commandes vocales avec de courtes vidéos.
+- **Guides** : les guides et vidéos d'Aragon, enregistrés sur le Maestro et mis
+  à jour chaque nuit.
+- **Installation** et **A propos** : installer le Maestro, et ce qui reste
+  à la maison ou non.
 
 ## Comment faire pour... ?
 
 | Tâche | Où |
 | ------------- | ------------------------------ |
-| Redémarrer le Maestro | **SYSTÈME** → **Redémarrer l'Aragon**, puis confirmer. Si seule la commande vocale est bloquée, essayez d'abord **COMMANDE VOCALE** → **Redémarrer l'application vocale**. |
-| Éteindre le Maestro | **SYSTÈME** → **Eteindre l'Aragon** ; ne débranchez que lorsque le voyant rouge PWR est éteint. |
-| Changer le mot clé d'un satellite | **SATELLITES** : **Rafraîchir le Satellite**, sélectionner le satellite, **Afficher les détails**, **Mot clé**. |
-| Commander à la voix une nouvelle pièce ou un nouvel appareil | Le nommer dans la passerelle, puis **COMMANDE VOCALE** → **Apprentissage de nouveaux mots**. |
-| Voir pourquoi une commande n'a pas été comprise | **COMMANDE VOCALE** → **Voir ce qui a été entendu**. |
-| Changer la voix du Maestro | **CONFIGURATION** → **Sélectionner la voix**. |
-| Mettre à jour Aragon | **SYSTÈME** → **À propos et mises à jour**. |
-| Obtenir les fichiers journaux | **DEPANNAGE** → **Télécharger**, ou **SYSTÈME** → **Fichiers journaux**. |
-| Joindre le Maestro à distance | **SYSTÈME** → **Connexion à distance**. |
-| Commander la maison depuis Claude ou ChatGPT | **SYSTÈME** → **Aragon Control MCP**, et son **Guide d'installation**. |
-| Faire vérifier le Maestro par le support ou un assistant IA | **SYSTÈME** → **Accès support** → **Activer pour 48 heures**. |
-| Utiliser un service d'IA pour les commandes vocales | **SYSTÈME** → **IA cloud**, et son **Guide d'installation**. |
-| Discuter avec Aragon | **SYSTÈME** → **Chat IA Aragon**. |
-| Changer la langue de la page | **LANGUE**. |
-| Trouver les guides | **AIDE** → **Aide et documentation**, ou doc.heyaragon.com. |
+| Redémarrer le Maestro | **Système** → **Redémarrer l'Aragon**. Si seule la commande vocale est bloquée, essayez d'abord **Reconnaissance vocale** → **Redémarrer l'application vocale**. |
+| Éteindre le Maestro | **Système** → **Eteindre l'Aragon** ; ne débranchez que lorsque le voyant rouge PWR est éteint. |
+| Changer le mot clé d'un satellite | **Satellites** : **Rafraîchir le Satellite**, sélectionner le satellite, **Afficher les détails**, **Mot clé**. |
+| Commander à la voix une nouvelle pièce ou un nouvel appareil | Le nommer dans la passerelle, puis **Passerelle et appareils** → **Apprentissage de nouveaux mots**. |
+| Voir pourquoi une commande n'a pas été comprise | **Reconnaissance vocale** → **Voir ce qui a été entendu**. |
+| Parler une autre langue à Aragon | **Reconnaissance vocale** → **Changer la langue**. Pour d'autres langues que l'anglais, l'allemand et le français : **AI Boost** → **Langue parlée à la maison**. |
+| Changer la langue de la page | **EN**, **DE** ou **FR** en haut à droite. |
+| Changer la voix du Maestro | **Voix** → **Voix**. |
+| Mettre à jour Aragon | **Système** → **Versions et mises à jour**. |
+| Changer le type de passerelle | **Passerelle et appareils** → **Changer le type**. |
+| Régler le lieu ou le fuseau horaire | **Lieu et heure**. |
+| Obtenir les fichiers journaux | **Système** → **Fichiers journaux**. |
+| Créer une automatisation | Avec AI Boost : **Chat IA Aragon** en haut. Sans : **Automatisations**. |
+| Joindre le Maestro à distance | **Accès à distance** → **Activer la connexion à distance**. |
+| Commander la maison par chat | **Chat IA Aragon** en haut (nécessite AI Boost). |
+| Commander la maison depuis Claude ou ChatGPT | **Assistants IA** → **ARAGON CONTROL MCP**, et son **Guide d'installation**. |
+| Faire vérifier le Maestro par le support ou un assistant IA | **Accès à distance** → **ASSISTANCE À DISTANCE**. |
+| Trouver les guides | **Aide** → **Aide et documentation**, ou doc.heyaragon.com. |
