@@ -150,7 +150,7 @@ La fenêtre a un menu à gauche ; chaque entrée ouvre une page avec ses réglag
 
 Pour la mise en service, suivez les chapitres suivants dans cet ordre : langue, gateway, mise à jour, configuration du gateway, satellites.
 
-> **Remarque :** Ce manuel décrit l'interface d'Aragon Maestro à partir de la version 2.13.0, avec le menu à gauche. Si la vôtre est différente, mettez d'abord Aragon à jour : menu **SYSTÈME** → **À propos et mises à jour**, puis le bouton de mise à jour de la première ligne.
+> **Remarque :** Ce manuel décrit l'interface d'Aragon Maestro à partir de la version 2.13.1, avec le menu à gauche. Si la vôtre est différente, mettez d'abord Aragon à jour : menu **SYSTÈME** → **À propos et mises à jour**, puis le bouton de mise à jour de la première ligne.
 
 <h2 id="sprache">Configuration de la langue</h2>
 
@@ -203,8 +203,8 @@ Pour en savoir plus : [guide de l'interface utilisateur, Passerelle et appareils
 
 Dans le menu **Satellites** :
 
-1. Cliquez sur **Rafraîchir le Satellite**. En peu de temps, la liste affiche les adresses IP des satellites trouvés.
-2. Sélectionnez l'une des adresses et cliquez sur **Afficher les détails**.
+1. Cliquez sur **Rafraîchir le Satellite**. En peu de temps, la liste affiche les satellites trouvés, chacun avec sa pièce et son adresse IP. Une ligne jaune demande votre attention, par exemple un satellite sans pièce.
+2. Cliquez sur **Paramètres** à côté du satellite que vous voulez configurer.
 3. Cliquez sur **Jouer un son de test**. Le satellite avec cette adresse IP émet un son.
 4. Sous **Pièce**, sélectionnez la pièce où cet Aragon est installé.
 5. Choisissez le **Mot clé**. Sa langue doit correspondre à celle dans laquelle il est prononcé, car les mots clés ne sont reconnus que s'ils sont prononcés correctement. Les satellites peuvent tout à fait être configurés avec différents mots clés.
@@ -229,7 +229,7 @@ Ensuite, les fonctionnalités suivantes sont possibles :
 Cela a l'avantage que la commande vocale est beaucoup mieux comprise par ARAGON, car le bruit ambiant est réduit
 
 > **Des listes de lecture, des titres de musique et des stations de radio peuvent être lancés par nom**
-Cependant, cette fonction nécessite que les morceaux de musique, les listes ou les stations correspondantes soient enregistrés comme favoris SONOS. Directement dans l'application SONOS, il est possible de donner un nom propre à ces favoris (de préférence en allemand), afin qu'ils soient plus facilement compris par ARAGON. Après avoir défini les favoris, une course d'entraînement des mots doit être effectuée.
+Cependant, cette fonction nécessite que les morceaux de musique, les listes ou les stations correspondantes soient enregistrés comme favoris SONOS. Directement dans l'application SONOS, il est possible de donner un nom propre à ces favoris (de préférence dans la langue des commandes vocales), afin qu'ils soient plus facilement compris par ARAGON. Après avoir défini les favoris, une course d'entraînement des mots doit être effectuée.
 
 > **La sortie vocale des satellites ARAGON peut être redirigée vers la zone SONOS respective**
 sur demande
@@ -263,6 +263,7 @@ Le saut de titre ne fonctionne qu'avec une playlist en cours
 |[proServ by ProKNX](#proServ)|Une passerelle qui permet la configuration complète du contrôle vocal via l'ETS. L'opération de l'installation KNX via l'application et la voix peut donc être effectuée uniquement via une configuration ETS|
 |[X1 by Gira](#x1)|La configuration d'un Gira X1 accessible sur le réseau est lue et peut être contrôlée par la voix|
 |[Homeserver by Gira](#homeserver)|La configuration d'un serveur domestique Gira accessible sur le réseau (à partir de la version 4.10) avec un Quadclient configuré est lue et peut être contrôlée par la voix|
+|EisBär by Alexander Maier|Les appareils d'un serveur EisBär accessible sur le réseau sont lus et peuvent être contrôlés par la voix|
 |Philips HUE|La structure du bâtiment et des fonctions d'un pont HUE est lue et peut être contrôlée par la voix|
 |KNX IoT|Tout appareil qui supporte le protocole IoT de la 3ème partie KNX peut être lu et contrôlé|
 |[all-KNX](#allknx)|Si aucun des serveurs KNX listés ici n'est présent dans votre installation, la communication entre Aragon et le bus KNX peut également être effectuée avec une interface standard KNXNet/IP|
@@ -293,7 +294,7 @@ La fonction est utilisée pour la gradation de la lumière. La commande vocale p
     > **Remarque :** - Le nom de la lumière est reconnu exclusivement pour toute l'installation, c'est-à-dire qu'il n'est pas nécessaire de mentionner le nom de la pièce si l'appareil n'existe qu'une seule fois dans l'installation.
 
 - **Jalousie avec retour d'information en octets**
-C'est la seule fonction qui permet le contrôle et l'interrogation d'un store par la voix. La fonction suppose que l'acteur a été configuré pour le positionnement et le retour d'information sur la position ! Les objets de communication pour le démarrage et l'arrêt ne sont pas utilisés pour la langue.
+C'est la seule fonction qui permet le contrôle et l'interrogation d'un store par la voix. La fonction suppose que l'acteur a été configuré pour le positionnement et le retour d'information sur la position ! Les objets de communication pour le démarrage et l'arrêt ne sont pas utilisés pour la commande vocale.
 
 - **AUX - Commuter - basculer**
 La commande permet les mêmes commandes vocales que la commande "Commuter". La grande différence, cependant, est que cette fonction n'est pas interprétée avec le terme générique "Lumière". Par exemple : *"Éteins la chambre des enfants"* éteindra toutes les fonctions *"Commuter"* et *"Dimmer"*, mais pas une fonction AUX !
@@ -330,7 +331,7 @@ C'est la seule fonction qui permet le contrôle et l'interrogation d'un régulat
 ![GPA-benutzer-de.jpg](./_images/GPA-benutzer-de.jpg)
 
 - Comme les **caractères spéciaux** ne sont pas prononcés, ils doivent être supprimés dans le GPA. Cela inclut en particulier les parenthèses, les points, les tirets et les barres obliques. Les accents sont possibles.
-- Évitez les **abréviations**, car elles ne sont pas prononcées par la langue (par exemple, au lieu de "HWR" -> "Buanderie")
+- Évitez les **abréviations**, car elles ne se prononcent pas (par exemple, au lieu de "HWR" -> "Buanderie")
 - Évitez les **énumérations** (au lieu de "Chambre d'enfant 1", "Chambre d'enfant 2"... mieux vaut utiliser "Max", "Moritz"). Écrivez les chiffres en toutes lettres (Salle de bain 1, Salle de bain 2 -> "Salle de bain un", "Salle de bain deux")
 
 Connectez le maître ARAGON uniquement après un GIRA X1 configuré sur le réseau.
@@ -377,15 +378,15 @@ Les scènes sont des fonctions très puissantes. Ils permettent l'attribution d'
 
 ![statusdez-x1-de.jpg](./_images/statusdez-x1-de.jpg)
 
-Cette fonction permet de demander la valeur par langue. L'unité spécifiée est également annoncée. Une demande possible serait : *"Quel est le statut de l'humidité de l'air?"*, ou *"quelle est la température?"*. Les valeurs flottantes de 2 octets et de 4 octets sont prises en charge.
+Cette fonction permet de demander la valeur par la voix. L'unité spécifiée est également annoncée. Une demande possible serait : *"Quel est le statut de l'humidité de l'air?"*, ou *"quelle est la température?"*. Les valeurs flottantes de 2 octets et de 4 octets sont prises en charge.
 
 ![statusmitvz-x1-de.jpg](./_images/statusmitvz-x1-de.jpg)
 
-Cette fonction permet de demander la valeur par langue. L'unité spécifiée est également annoncée. Une demande possible serait : *"Quelle est la consommation d'énergie?"*
+Cette fonction permet de demander la valeur par la voix. L'unité spécifiée est également annoncée. Une demande possible serait : *"Quelle est la consommation d'énergie?"*
 
 ![statusohnevz-x1-de.jpg](./_images/statusohnevz-x1-de.jpg)
 
-Cette fonction permet de demander la valeur par langue. L'unité spécifiée est également annoncée. Une demande possible serait : *"Quel est le statut du compteur d'eau?"*
+Cette fonction permet de demander la valeur par la voix. L'unité spécifiée est également annoncée. Une demande possible serait : *"Quel est le statut du compteur d'eau?"*
 
 ![prozentwertgeber-x1-de.jpg](./_images/prozentwertgeber-x1-de.jpg)
 
@@ -412,7 +413,7 @@ Dans le **QuadClient**, un utilisateur pour Aragon doit être créé. **L'option
 ![QC_benutzer.jpg](./_images/QC_benutzer.jpg)
 
 - Comme les **caractères spéciaux** ne sont pas prononcés, ils doivent être supprimés dans le QC. Cela comprend en particulier les parenthèses, les points, les tirets et les barres obliques. Les accents sont possibles.
-- Évitez les **abréviations**, car elles ne sont pas prononcées en langue (par exemple, au lieu de "HWR" -> "Buanderie")
+- Évitez les **abréviations**, car elles ne se prononcent pas (par exemple, au lieu de "HWR" -> "Buanderie")
 - Évitez les **énumérations** (au lieu de "Chambre d'enfant 1", "Chambre d'enfant 2"... mieux vaut utiliser "Max", "Moritz"). Écrivez les chiffres en toutes lettres (Salle de bain 1, Salle de bain 2 -> "Salle de bain un", "Salle de bain deux")
 
 Connectez le ARAGON Master à un serveur domestique GIRA configuré dans le réseau uniquement après. 

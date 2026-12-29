@@ -91,7 +91,7 @@ Every combination of WL and PoE Satellite is possible. All Aragon devices must b
 
 - Fully customizable. Personal words and phrases can be easily learned and understood by the assistant
 - Commands can be formulated in thousands of variations
-- ProKNX can take into account special customer needs in the language vocabulary
+- ProKNX can take into account special customer needs in the vocabulary
 - The system is interoperable and can work with other systems
 
 ***
@@ -150,7 +150,7 @@ The window has a menu at the left; each entry opens a page with its settings. On
 
 For the commissioning, follow the next chapters in this order: language, gateway, update, configuration of the gateway, satellites.
 
-> **Note:** This manual describes the window of Aragon Maestro 2.13.0 and later, with the menu at the left. If yours looks different, please update Aragon first: menu **SYSTEM** → **About & Updates**, then the update button in the first line.
+> **Note:** This manual describes the window of Aragon Maestro 2.13.1 and later, with the menu at the left. If yours looks different, please update Aragon first: menu **SYSTEM** → **About & Updates**, then the update button in the first line.
 
 <h2 id="sprache">Language Setting</h2>
 
@@ -203,8 +203,8 @@ More about this: [User Interface Guide, Gateway and devices](ui-guide.md#gateway
 
 In the menu **Satellites**:
 
-1. Click **Refresh Satellites**. Within a short time, the list shows the IP addresses of the satellites found.
-2. Select one of the addresses and click **Show Details**.
+1. Click **Refresh Satellites**. Within a short time, the list shows the satellites found, each with its room and its IP address. A yellow line needs your attention, for example a satellite without a room.
+2. Click **Settings** beside the satellite that you want to set up.
 3. Click **Play a test sound**. The satellite with this IP address emits a tone.
 4. Under **Room**, select the room where this Aragon is installed.
 5. Choose the **Wakeword**. Its language should correspond to the language in which it is spoken, as wake words are only recognized when they are pronounced correctly. The satellites can be configured with different wake words.
@@ -229,7 +229,7 @@ Subsequently, the following functionalities are enabled:
 This has the advantage that the spoken command is understood much better by ARAGON afterwards, as the ambient noise is reduced
 
 > **Playlists, music titles and radio stations can be started by name**
-However, this function requires that the corresponding music pieces or lists or stations be saved as SONOS favorites. Directly in the SONOS app, it is possible to give these favorites their own name (preferably in German), so that they are easier understood by ARAGON. After setting the favorites, a training run of the words must be carried out.
+However, this function requires that the corresponding music pieces or lists or stations be saved as SONOS favorites. Directly in the SONOS app, it is possible to give these favorites their own name (preferably in the language of the voice commands), so that they are easier understood by ARAGON. After setting the favorites, a training run of the words must be carried out.
 
 > **The voice output of the ARAGON satellites can be redirected to the respective SONOS zone** 
 on request
@@ -263,6 +263,7 @@ The title jump only works with a running playlist
 |[proServ by ProKNX](#proServ)|A gateway that allows the entire configuration of voice control via the ETS. Operation of the KNX installation via app and voice can thus be carried out solely via an ETS configuration|
 |[X1 by Gira](#x1)|The configuration of a Gira X1 accessible on the network is read out and can be operated with voice|
 |[Homeserver by Gira](#homeserver)|The configuration of a Gira Homeserver (from Vers. 4.10) with configured Quadclient accessible on the network is read out and can be operated with voice|
+|EisBär by Alexander Maier|The devices of an EisBär server accessible on the network are read out and can be operated with voice|
 |Philips HUE|The building and function structure of a HUE Bridge is read out and can be operated by voice|
 |KNX IoT|Any device that supports the KNX 3rd Party IoT protocol can be read out and operated|
 |[all-KNX](#allknx)|If there is no one of the listed KNX servers in your installation, the communication between Aragon and the KNX bus can also be carried out with a standard KNXNet/IP interface|
@@ -293,25 +294,25 @@ The function is used for dimming the light. The voice command allows *switching*
     > **Note:** - The name of the light is recognized exclusively for the entire installation, i.e. you do not have to say the room name if the device only exists once in the installation.
 
 - **Blinds with byte feedback**
-This is the only function that allows voice control and query of a blind. The function assumes that the actuator for positioning and feedback of the position has been configured! The communication objects for start and stop are not used for the language.
+This is the only function that allows voice control and query of a blind. The function assumes that the actuator for positioning and feedback of the position has been configured! The communication objects for start and stop are not used for voice control.
 
 - **AUX - Switching - toggling**
 The command allows the identical voice commands as the "Switching" command. The big difference, however, is that this function is not interpreted with the generic term "light". Example: *"Turn off the children's room"* will turn off all "Switching" and "Dimming" functions, but not an AUX function!
 
 - **Status - 2 Bytes Floating Point Value**
-This function allows querying the value by language. The specified unit is also announced. A possible query could be: *"What is the status of the humidity?"*, or *"what is the temperature?"*
+This function allows querying the value by voice. The specified unit is also announced. A possible query could be: *"What is the status of the humidity?"*, or *"what is the temperature?"*
 
 - **Status - 4 Bytes Unsigned**
-This function allows querying the value by language. The specified unit is also announced. A possible query could be: *"What is the status of the water meter?"*
+This function allows querying the value by voice. The specified unit is also announced. A possible query could be: *"What is the status of the water meter?"*
 
 - **Status - 4 Bytes Signed**
-This function allows querying the value by language. The specified unit is also announced. A possible query could be: *"What is the energy consumption?"*
+This function allows querying the value by voice. The specified unit is also announced. A possible query could be: *"What is the energy consumption?"*
 
 - **Status - 4 Bytes Floating Point Value**
-This function allows querying the value by language. The specified unit is also announced. A possible query could be: *"What is the status of the current?"*
+This function allows querying the value by voice. The specified unit is also announced. A possible query could be: *"What is the status of the current?"*
 
 - **RTR with 1Bit Operating Mode**
-This is the only function that allows control and query of a room temperature controller by language. Regardless of the set name of the function, it can be queried *"what is the thermostat"* or *"what is the temperature"*. The response will announce both the actual and the current set temperature. The set temperature can also be adjusted, both absolutely and relatively (e.g. *"increase the temperature a bit"* or *"set the thermostat to 21 degrees"*)
+This is the only function that allows control and query of a room temperature controller by voice. Regardless of the set name of the function, it can be queried *"what is the thermostat"* or *"what is the temperature"*. The response will announce both the actual and the current set temperature. The set temperature can also be adjusted, both absolutely and relatively (e.g. *"increase the temperature a bit"* or *"set the thermostat to 21 degrees"*)
 
 - **Scenes**
 ...are very powerful functions. They allow assigning a scene number to a scene name. When the scene name is spoken, the corresponding number (KNX compliant "-1") is written to the bus. No spoken "addition" is required, it is sufficient to pronounce the name as set (e.g. *"Call the elevator"*, *"activate yellow"* or *"good night"*)
@@ -365,7 +366,7 @@ The command allows the identical voice commands as the "Switch" command. The big
 
 ![shutter-x1-de.jpg](./_images/shutter-x1-de.jpg)
 
-This function allows the control and query of a blind by voice. The function requires that the actuator has been configured for positioning and feedback of the position and the corresponding group addresses have been declared in the GPA! The addresses for start and stop are not used for the language.
+This function allows the control and query of a blind by voice. The function requires that the actuator has been configured for positioning and feedback of the position and the corresponding group addresses have been declared in the GPA! The addresses for start and stop are not used for voice control.
 
 ![heizen-x1-de.jpg](./_images/heizen-x1-de.jpg)
 
@@ -377,15 +378,15 @@ Scenes are very powerful functions. They allow the assignment of a scene number 
 
 ![statusdez-x1-de.jpg](./_images/statusdez-x1-de.jpg)
 
-This function allows the value to be queried by language. The specified unit is also announced. A possible query would be: *"What is the status of the humidity?"*, or *"what is the temperature?"*. Both 2Byte float and 4Byte float values are supported.
+This function allows the value to be queried by voice. The specified unit is also announced. A possible query would be: *"What is the status of the humidity?"*, or *"what is the temperature?"*. Both 2Byte float and 4Byte float values are supported.
 
 ![statusmitvz-x1-de.jpg](./_images/statusmitvz-x1-de.jpg)
 
-This function allows the value to be queried by language. The specified unit is also announced. A possible query would be: *"What is the energy consumption?"*
+This function allows the value to be queried by voice. The specified unit is also announced. A possible query would be: *"What is the energy consumption?"*
 
 ![statusohnevz-x1-de.jpg](./_images/statusohnevz-x1-de.jpg)
 
-This function allows the value to be queried by language. The specified unit is also announced. A possible query would be: *"What is the status of the water meter?"*
+This function allows the value to be queried by voice. The specified unit is also announced. A possible query would be: *"What is the status of the water meter?"*
 
 ![prozentwertgeber-x1-de.jpg](./_images/prozentwertgeber-x1-de.jpg)
 
@@ -447,7 +448,7 @@ The command allows the identical voice commands as the "Switch plus" command. Th
 
 **Roller shutter awning roof window**
 
-This function template allows the control and query of a roller shutter by voice. The function assumes that the actuator for positioning and the feedback of the position has been configured and the corresponding group addresses have been declared! The addresses for start and stop are not used for the language.
+This function template allows the control and query of a roller shutter by voice. The function assumes that the actuator for positioning and the feedback of the position has been configured and the corresponding group addresses have been declared! The addresses for start and stop are not used for voice control.
 
 **Heating plus**
 
@@ -633,18 +634,18 @@ Operating multiple lighting circuits:
 
 Operating individual blinds:
 
-- *Open/Close the roller shutter* -> The hanging with the name "roller shutter" in the zone assigned to the satellite is moved to the respective end position
-- *Extend the awning in the outdoor area* -> The hanging with the name "awning" in the "outdoor area" zone is extended
-- *Open/Close the blind a little* -> The hanging with the name "blind" in the zone assigned to the satellite is opened/closed by 20%
-- *Position/move the {FUNCTION} in {ZONE} to 20%* -> The addressed hanging in the specified room is set to 20%. (100% means completely closed)
+- *Open/Close the roller shutter* -> The blind with the name "roller shutter" in the zone assigned to the satellite is moved to the respective end position
+- *Extend the awning in the outdoor area* -> The blind with the name "awning" in the "outdoor area" zone is extended
+- *Open/Close the blind a little* -> The blind with the name "blind" in the zone assigned to the satellite is opened/closed by 20%
+- *Position/move the {FUNCTION} in {ZONE} to 20%* -> The addressed blind in the specified room is set to 20%. (100% means completely closed)
 
 Operating several blinds:
 
-- *Open/Close the roller shutters* -> All functions defined as hanging in the zone assigned to the satellite are moved to the respective end position
-- *Open/Close the blinds in the whole house* -> All functions defined as hanging in the entire installation are moved to the respective end position
-- *Close the {zone}* -> All functions defined as hanging in the corresponding room are closed
+- *Open/Close the roller shutters* -> All functions defined as blinds in the zone assigned to the satellite are moved to the respective end position
+- *Open/Close the blinds in the whole house* -> All functions defined as blinds in the entire installation are moved to the respective end position
+- *Close the {zone}* -> All functions defined as blinds in the corresponding room are closed
 
-> **Wildcard**: The names "roller shutters", "blinds", "rollos" (only in the plural) are placeholders for all motor drives in the room or in the house. "Raise all roller shutters" therefore searches for all hanging functions in the room and moves them to the upper end position. If there are both roller shutters and motor-driven mosquito protection in a room, both systems would be opened with this command.
+> **Wildcard**: The names "roller shutters", "blinds", "rollos" (only in the plural) are placeholders for all motor drives in the room or in the house. "Raise all roller shutters" therefore searches for all blinds in the room and moves them to the upper end position. If there are both roller shutters and motor-driven mosquito protection in a room, both systems would be opened with this command.
 
 > **Doors, gates, motorized screens**: These devices are not addressed with the wildcard names.
 

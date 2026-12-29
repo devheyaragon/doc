@@ -153,7 +153,7 @@ Das Fenster hat links ein Menü; jeder Eintrag öffnet eine Seite mit den zugeh�
 
 Gehen Sie für die Inbetriebnahme die folgenden Kapitel der Reihe nach durch: Sprache, Gateway, Update, Konfiguration des Gateways, Satelliten.
 
-> **Hinweis:** Dieses Handbuch beschreibt die Oberfläche ab Aragon Maestro 2.13.0, mit dem Menü links. Sieht sie bei Ihnen anders aus, aktualisieren Sie bitte zuerst Aragon: Menü **SYSTEM** → **Über & Updates**, dann die Schaltfläche für das Update in der ersten Zeile.
+> **Hinweis:** Dieses Handbuch beschreibt die Oberfläche ab Aragon Maestro 2.13.1, mit dem Menü links. Sieht sie bei Ihnen anders aus, aktualisieren Sie bitte zuerst Aragon: Menü **SYSTEM** → **Über & Updates**, dann die Schaltfläche für das Update in der ersten Zeile.
 
 <h2 id="sprache">Einstellung der Sprache</h2>
 
@@ -206,8 +206,8 @@ Mehr dazu: [Anleitung zur Benutzeroberfläche, Gateway und Geräte](ui-guide.de.
 
 Im Menü **Satelliten**:
 
-1. Klicken Sie auf **Satellitensuche**. Innerhalb kurzer Zeit zeigt die Liste die IP-Adressen der gefundenen Satelliten.
-2. Wählen Sie eine der Adressen aus und klicken Sie auf **...mehr dazu**.
+1. Klicken Sie auf **Satellitensuche**. Innerhalb kurzer Zeit zeigt die Liste die gefundenen Satelliten, jeden mit seinem Raum und seiner IP-Adresse. Eine gelbe Zeile braucht Ihre Aufmerksamkeit, zum Beispiel ein Satellit ohne Raum.
+2. Klicken Sie neben dem Satelliten, den Sie einrichten wollen, auf **Einstellungen**.
 3. Klicken Sie auf **Testsignal ausgeben**. Der Satellit mit dieser IP-Adresse gibt einen Ton aus.
 4. Wählen Sie unter **Raum** den Raum, in dem dieser Aragon installiert ist.
 5. Wählen Sie das **Wakeword**. Seine Sprache sollte der Sprache entsprechen, in der es gesprochen wird, da Wakewords nur erkannt werden, wenn sie korrekt ausgesprochen werden. Die Satelliten können durchaus mit unterschiedlichen Wakewords konfiguriert werden.
@@ -267,6 +267,7 @@ Der Titelsprung funkioniert nur bei laufender Playlist
 |[LUXORliving by Theben](#luxorliving)|Unterstützt die Bedienung und die Abfrage einer LUXORliving Installation von Theben per Sprache (KNX Installation ganz ohne ETS)|
 |[X1 by Gira](#x1)|Es wird die Konfiguration eines im Netzwerk zugänglichen Gira X1 ausgelesen und kann mit Sprache bedient werden|
 |[Homeserver by Gira](#homeserver)|Es wird die Konfiguration eines im Netzwerk zugänglichen Gira Homeservers (ab Vers. 4.10) mit konfiguriertem Quadclient ausgelesen und kann mit Sprache bedient werden|
+|EisBär by Alexander Maier|Die Geräte eines im Netzwerk zugänglichen EisBär-Servers werden ausgelesen und können mit Sprache bedient werden|
 |Philips HUE|Die Gebäude- und Funktionsstruktur einer HUE Bridge wird ausgelesen und kann per Sprache bedient werden|
 |KNX IoT|Jedes Gerät, welches das KNX 3rd Party IoT Protokoll unterstützt, kann ausgelesen und bedient werden|
 |[all-KNX](#allknx)|Sollte es in Ihrer Installation keinen der hier augelisteteten KNX-Server geben, kann die Kommunikation zwischen Aragon und dem KNX Bus auch mit einer Standard KNXNet/IP Schnittstelle erfolgen|

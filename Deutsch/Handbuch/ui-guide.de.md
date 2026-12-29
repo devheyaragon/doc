@@ -6,7 +6,7 @@ KI-Assistenten, die Fragen zu Aragon beantworten. Die **fett** geschriebenen
 Namen sind die Wörter, die auf der deutschen Seite stehen; die Seite gibt es
 auch auf Englisch und Französisch.
 
-Sie beschreibt die Seite ab Aragon Maestro 2.13.0, mit dem Menü links. Sieht
+Sie beschreibt die Seite ab Aragon Maestro 2.13.1, mit dem Menü links. Sieht
 Deine Seite anders aus, aktualisiere zuerst Aragon: Menü **SYSTEM** → **Über &
 Updates**, dann die Schaltfläche für das Update in der ersten Zeile.
 
@@ -64,7 +64,7 @@ zu prüfen. Grau: ausgeschaltet oder nicht bekannt.
 | Kachel | Gelb bedeutet |
 | ------------- | ------------------------------ |
 | **Gateway** | Es gibt keine Verbindung zum Gateway. |
-| **Satelliten** | Es wurde kein Satellit gefunden. |
+| **Satelliten** | Es wurde kein Satellit gefunden, oder einer ist zu prüfen, zum Beispiel weil er keinen Raum hat. |
 | **Standort** | Es ist kein Standort festgelegt, oder er muss noch geprüft werden. |
 | **Sprache der Sprachbefehle** | Es ist nicht die Sprache dieser Seite. Das ist in Ordnung, wenn Du es so möchtest. |
 | **Updates** | Eine neue Version ist verfügbar. |
@@ -88,8 +88,11 @@ zu prüfen. Grau: ausgeschaltet oder nicht bekannt.
 1. Schließe den Satelliten an (PoE-Kabel, oder USB-Strom und Ethernet beim
    WL-Modell). Nach etwa einer Minute spielt er einen Ton.
 2. Klicke auf **Satellitensuche**. Die Liste darunter zeigt die gefundenen
-   Satelliten mit ihrer IP-Adresse.
-3. Wähle einen Satelliten aus und klicke auf **...mehr dazu**. Der Dialog
+   Satelliten, jeden mit seinem Raum und seiner IP-Adresse. Eine gelbe Zeile
+   sagt, was zu prüfen ist: Es ist kein Raum zugewiesen, ein anderer Satellit
+   hat denselben Raum, der Raum ist nicht in der Raumliste des Gateways, oder
+   der Satellit antwortet nicht.
+3. Klicke neben einem Satelliten auf **Einstellungen**. Der Dialog
    **Satellit Einstellungen** öffnet sich.
 4. **Geräuschidentifikation**: Wähle die Räume, in denen Geräusche erkannt
    werden. Dafür braucht es mindestens einen Satelliten, dessen **Wakeword
@@ -100,7 +103,7 @@ In **Satellit Einstellungen**:
 
 | Einstellung oder Schaltfläche | Was sie macht |
 | ------------- | ------------------------------ |
-| **Raum** | Der Raum, in dem der Satellit steht. |
+| **Raum** | Der Raum, in dem der Satellit steht. Jeder Satellit braucht einen eigenen Raum. |
 | **Lautstärke** | Lautstärke des Satelliten. |
 | **Wakeword** | Das Wort, das den Satelliten aufweckt. Wähle eines, dessen Sprache zur Sprache des Satelliten passt. |
 | **Wakeword System**, **Wakeword Aussprache**, **Empfindlichkeit:** | Wie das Wakeword erkannt wird. |
@@ -253,7 +256,7 @@ Updates und alles, was den Maestro selbst betrifft:
 | ------------- | ------------------------------ |
 | Den Maestro neu starten | **System** → **Neustarten Aragon**. Hängt nur die Sprachsteuerung, versuche zuerst **Spracherkennung** → **Neustart der Sprachroutine**. |
 | Den Maestro ausschalten | **System** → **Ausschalten**; den Stecker erst ziehen, wenn die rote PWR-LED aus ist. |
-| Das Wakeword eines Satelliten ändern | **Satelliten**: **Satellitensuche**, den Satelliten auswählen, **...mehr dazu**, **Wakeword**. |
+| Das Wakeword eines Satelliten ändern | **Satelliten**: **Satellitensuche**, neben dem Satelliten **Einstellungen**, **Wakeword**. |
 | Einen neuen Raum oder ein neues Gerät per Sprache steuern | Im Gateway benennen, dann **Gateway und Geräte** → **Trainieren neuer Wörter**. |
 | Sehen, warum ein Befehl nicht verstanden wurde | **Spracherkennung** → **Sehen was verstanden wird**. |
 | In einer anderen Sprache mit Aragon sprechen | **Spracherkennung** → **Sprache ändern**. Für andere Sprachen als Englisch, Deutsch und Französisch: **AI Boost** → **Zu Hause gesprochene Sprache**. |

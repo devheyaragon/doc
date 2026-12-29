@@ -5,7 +5,7 @@ carte, et où les trouver. Il est écrit pour vous et pour les assistants IA qui
 répondent aux questions sur Aragon. Les noms en **gras** sont les mots affichés
 sur la page en français ; la page existe aussi en anglais et en allemand.
 
-Il décrit la page d'Aragon Maestro à partir de la version 2.13.0, avec le menu à
+Il décrit la page d'Aragon Maestro à partir de la version 2.13.1, avec le menu à
 gauche. Si votre page est différente, mettez d'abord Aragon à jour : menu
 **SYSTÈME** → **À propos et mises à jour**, puis le bouton de mise à jour de la
 première ligne.
@@ -64,7 +64,7 @@ ou inconnu.
 | Tuile | Jaune signifie |
 | ------------- | ------------------------------ |
 | **Passerelle** | Il n'y a pas de connexion à la passerelle. |
-| **Satellites** | Aucun satellite n'a été trouvé. |
+| **Satellites** | Aucun satellite n'a été trouvé, ou l'un d'eux est à vérifier, par exemple parce qu'il n'a pas de pièce. |
 | **Lieu** | Aucun lieu n'est défini, ou il reste à vérifier. |
 | **Langue des commandes vocales** | Ce n'est pas la langue de cette page. C'est normal si vous le souhaitez ainsi. |
 | **Mises à jour** | Une nouvelle version est disponible. |
@@ -88,9 +88,12 @@ ou inconnu.
 1. Branchez le satellite (câble PoE, ou alimentation USB et Ethernet pour le
    modèle WL). Après environ une minute, il émet un son.
 2. Cliquez sur **Rafraîchir le Satellite**. La liste en dessous affiche les
-   satellites trouvés, par adresse IP.
-3. Sélectionnez un satellite et cliquez sur **Afficher les détails**. La
-   boîte de dialogue **Paramètres du satellite** s'ouvre.
+   satellites trouvés, chacun avec sa pièce et son adresse IP. Une ligne jaune
+   indique ce qu'il faut vérifier : aucune pièce n'est attribuée, un autre
+   satellite a la même pièce, la pièce n'est pas dans la liste des pièces de
+   la passerelle, ou le satellite ne répond pas.
+3. Cliquez sur **Paramètres** à côté d'un satellite. La boîte de dialogue
+   **Paramètres du satellite** s'ouvre.
 4. **Événements Sonores** : choisissez les pièces où les sons sont détectés.
    Il faut au moins un satellite dont le **Système de mots-clés** est réglé
    sur centralisé.
@@ -100,7 +103,7 @@ Dans **Paramètres du satellite** :
 
 | Réglage ou bouton | Ce qu'il fait |
 | ------------- | ------------------------------ |
-| **Pièce** | La pièce où se trouve le satellite. |
+| **Pièce** | La pièce où se trouve le satellite. Chaque satellite a besoin de sa propre pièce. |
 | **Volume** | Le volume du satellite. |
 | **Mot clé** | Le mot qui réveille le satellite. Choisissez-en un dont la langue correspond à celle du satellite. |
 | **Système de mots-clés**, **Prononciation mot clé**, **Sensibilité:** | Comment le mot clé est détecté. |
@@ -248,7 +251,7 @@ Les mises à jour, et tout ce qui concerne le Maestro lui-même :
 | ------------- | ------------------------------ |
 | Redémarrer le Maestro | **Système** → **Redémarrer l'Aragon**. Si seule la commande vocale est bloquée, essayez d'abord **Reconnaissance vocale** → **Redémarrer l'application vocale**. |
 | Éteindre le Maestro | **Système** → **Eteindre l'Aragon** ; ne débranchez que lorsque le voyant rouge PWR est éteint. |
-| Changer le mot clé d'un satellite | **Satellites** : **Rafraîchir le Satellite**, sélectionner le satellite, **Afficher les détails**, **Mot clé**. |
+| Changer le mot clé d'un satellite | **Satellites** : **Rafraîchir le Satellite**, **Paramètres** à côté du satellite, **Mot clé**. |
 | Commander à la voix une nouvelle pièce ou un nouvel appareil | Le nommer dans la passerelle, puis **Passerelle et appareils** → **Apprentissage de nouveaux mots**. |
 | Voir pourquoi une commande n'a pas été comprise | **Reconnaissance vocale** → **Voir ce qui a été entendu**. |
 | Parler une autre langue à Aragon | **Reconnaissance vocale** → **Changer la langue**. Pour d'autres langues que l'anglais, l'allemand et le français : **AI Boost** → **Langue parlée à la maison**. |

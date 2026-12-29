@@ -5,7 +5,7 @@ where to find it. It is written for you and for AI assistants that answer
 questions about Aragon. The names in **bold** are the words shown on the page
 in English; the page also exists in German and French.
 
-It describes the page of Aragon Maestro 2.13.0 and later, with the menu at the
+It describes the page of Aragon Maestro 2.13.1 and later, with the menu at the
 left. If your page looks different, update Aragon first: menu **SYSTEM** →
 **About & Updates**, then the update button in the first line.
 
@@ -63,7 +63,7 @@ that it is off or not known.
 | Tile | Yellow means |
 | ------------- | ------------------------------ |
 | **Gateway** | There is no connection to the gateway. |
-| **Satellites** | No satellite was found. |
+| **Satellites** | No satellite was found, or one of them needs a check, for example because it has no room. |
 | **Location** | No location is set, or it still has to be checked. |
 | **Language of the voice commands** | It is not the language of this page. This is fine if you want it so. |
 | **Updates** | A new version is available. |
@@ -85,9 +85,11 @@ that it is off or not known.
 1. Connect the satellite (PoE cable, or USB power and Ethernet for the WL
    model). After about a minute it plays a sound.
 2. Click **Refresh Satellites**. The list below shows the satellites found,
-   by IP address.
-3. Select a satellite and click **Show Details**. The dialog **Satellite
-   Settings** opens.
+   each with its room and its IP address. A yellow line says what to check:
+   no room is assigned, another satellite has the same room, the room is not
+   in the list of rooms of the gateway, or the satellite does not answer.
+3. Click **Settings** beside a satellite. The dialog **Satellite Settings**
+   opens.
 4. **Sound Events**: choose the rooms where sounds are detected. It needs at
    least one satellite whose **Wakeword system** is set to Centralized.
    **Sound Event Charts** shows the sounds that were detected.
@@ -96,7 +98,7 @@ In **Satellite Settings**:
 
 | Setting or button | What it does |
 | ------------- | ------------------------------ |
-| **Room** | The room the satellite is in. |
+| **Room** | The room the satellite is in. Each satellite needs a room of its own. |
 | **Volume** | Loudness of the satellite. |
 | **Wakeword** | The word that wakes the satellite. Choose one whose language matches the satellite's language. |
 | **Wakeword system**, **Wakeword pronouciation**, **Sensitivity:** | How the wake word is detected. |
@@ -241,7 +243,7 @@ Updates, and everything about the Maestro itself:
 | ------------- | ------------------------------ |
 | Restart the Maestro | **System** → **Reboot Aragon**. If only voice control is stuck, first try **Recognition** → **Restart Voice App**. |
 | Switch the Maestro off | **System** → **Power-off**; unplug only when the red PWR LED is off. |
-| Change a satellite's wake word | **Satellites**: **Refresh Satellites**, select the satellite, **Show Details**, **Wakeword**. |
+| Change a satellite's wake word | **Satellites**: **Refresh Satellites**, **Settings** beside the satellite, **Wakeword**. |
 | Use a new room or device by voice | Name it in the gateway, then **Gateway and devices** → **Train new words**. |
 | See why a command was not understood | **Recognition** → **See what's heard**. |
 | Speak another language to Aragon | **Recognition** → **Change the language**. For languages other than English, German and French: **AI Boost** → **Language spoken at home**. |
