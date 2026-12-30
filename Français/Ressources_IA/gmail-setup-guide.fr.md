@@ -56,7 +56,10 @@ Google ne donne des mots de passe d'application qu'aux comptes avec la validatio
 1. Ouvrez <https://myaccount.google.com/apppasswords> avec le même compte.
 2. Saisissez un nom, par exemple *Aragon*, et cliquez sur **Créer**.
 3. Google affiche 16 caractères en quatre groupes. Copiez-les : Google ne les affiche que
-   cette seule fois. Dans le Maestro, ils fonctionnent avec ou sans les espaces.
+   cette seule fois.
+4. Saisissez l'adresse Gmail et le mot de passe d'application sur la page web du Maestro :
+   **Alarmes**, **Comptes**, **Gmail pour les e-mails**, puis **Enregistrer**. Avec ou sans
+   les espaces, les deux fonctionnent.
 
 Si la page indique que les mots de passe d'application ne sont pas disponibles, vérifiez
 l'étape 2 et la liste de l'étape 1.

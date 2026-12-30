@@ -544,7 +544,8 @@ satellite names. Each example says what it needs, if more than a usual Maestro.
 
 ### Alarms to phones
 
-These need the alarm service to be set up with your contacts: see
+These need the alarm service to be set up with your contacts, on the page **Alarms** of the
+Maestro: see
 [Aragon Alarm Service](alarm-service-user-guide.md).
 
 - "When the water sensor in the kitchen detects water, send an emergency alarm
@@ -555,8 +556,8 @@ These need the alarm service to be set up with your contacts: see
 
 ### Emails
 
-These need Gmail to be set up in the alarm service, with the addresses that
-routines may write to: see [Aragon Alarm Service](alarm-service-user-guide.md).
+These need Gmail to be set up on the page **Alarms** of the Maestro. A routine can only write
+to the email address of a contact there: see [Aragon Alarm Service](alarm-service-user-guide.md).
 
 - "Every day at 6:00, send an email to anna@example.com with a report of any
   issues on the Aragon system." You get a short summary, also when there are no

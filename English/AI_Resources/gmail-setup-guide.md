@@ -52,7 +52,9 @@ Google gives app passwords only to accounts with 2-Step Verification.
 1. Open <https://myaccount.google.com/apppasswords> with the same account.
 2. Enter a name, for example *Aragon*, and click **Create**.
 3. Google shows 16 characters in four groups. Copy them: Google shows them only
-   this once. With or without the spaces, both work in the Maestro.
+   this once.
+4. Enter the Gmail address and the app password on the Maestro's web page: **Alarms**,
+   **Accounts**, **Gmail for emails**, then **Save**. With or without the spaces, both work.
 
 If the page says that app passwords are not available, check Step 2 and the list in
 Step 1.

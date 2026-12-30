@@ -591,7 +591,8 @@ faut plus qu'un Maestro habituel.
 
 ### Alarmes sur le téléphone
 
-Le service d'alarme doit être configuré avec vos contacts : voir
+Le service d'alarme doit être configuré avec vos contacts, sur la page **Alarmes** du Maestro :
+voir
 [Service d'alarme Aragon](alarm-service-user-guide.fr.md).
 
 - « Quand le capteur d'eau de la cuisine détecte de l'eau, envoie une alarme
@@ -602,8 +603,8 @@ Le service d'alarme doit être configuré avec vos contacts : voir
 
 ### E-mails
 
-Gmail doit être configuré dans le service d'alarme, avec les adresses auxquelles les
-routines peuvent écrire : voir [Service d'alarme Aragon](alarm-service-user-guide.fr.md).
+Gmail doit être configuré sur la page **Alarmes** du Maestro. Une routine ne peut écrire qu'à
+l'adresse e-mail d'un contact de cette page : voir [Service d'alarme Aragon](alarm-service-user-guide.fr.md).
 
 - « Chaque jour à 6h, envoie un e-mail à anna@example.com avec un rapport sur les
   problèmes du système Aragon. » Vous recevez un court résumé, même sans problème :

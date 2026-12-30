@@ -584,7 +584,8 @@ mehr als einen üblichen Maestro braucht.
 
 ### Alarme aufs Smartphone
 
-Dafür muss der Alarmdienst mit Deinen Kontakten eingerichtet sein: siehe
+Dafür muss der Alarmdienst mit Deinen Kontakten eingerichtet sein, auf der Seite **Alarme** des
+Maestro: siehe
 [Aragon-Alarmdienst](alarm-service-user-guide.de.md).
 
 - „Wenn der Wassersensor in der Küche Wasser meldet, sende einen Notfallalarm
@@ -595,8 +596,8 @@ Dafür muss der Alarmdienst mit Deinen Kontakten eingerichtet sein: siehe
 
 ### E-Mails
 
-Dafür muss im Alarmdienst Gmail eingerichtet sein, mit den Adressen, an die
-Routinen schreiben dürfen: siehe [Aragon-Alarmdienst](alarm-service-user-guide.de.md).
+Dafür muss auf der Seite **Alarme** des Maestro Gmail eingerichtet sein. Eine Routine kann nur
+an die E-Mail-Adresse eines Kontakts schreiben, der dort steht: siehe [Aragon-Alarmdienst](alarm-service-user-guide.de.md).
 
 - „Sende jeden Tag um 6 Uhr eine E-Mail an anna@example.com mit einem Bericht über
   Probleme des Aragon-Systems.“ Du erhältst eine kurze Zusammenfassung, auch wenn es

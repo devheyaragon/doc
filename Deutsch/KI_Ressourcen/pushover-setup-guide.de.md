@@ -40,7 +40,8 @@ Jede Person, die Alarme erhalten soll, macht das auf ihrem eigenen Smartphone.
 3. Finde Deinen **User Key**: 30 Buchstaben und Ziffern. Pushover schickt ihn per
    E-Mail. Er steht auch in der App unter **Settings** und nach der Anmeldung oben
    auf <https://pushover.net>.
-4. Gib den User Key der Person, die den Maestro einrichtet.
+4. Gib den User Key der Person, die den Maestro einrichtet. Er kommt auf die Webseite des
+   Maestro: **Alarme**, **Kontakte**, **Kontakt hinzufügen**.
 
 Ein Konto kann mehrere Geräte haben, zum Beispiel ein Smartphone und ein Tablet. Die
 Alarme kommen auf allen an.
@@ -56,6 +57,8 @@ Das macht nur eine Person, für das ganze Zuhause.
    Die übrigen Felder und das Symbol sind freiwillig.
 4. Stimme den Bedingungen zu und klicke auf **Create Application**.
 5. Kopiere den **API Token**: 30 Buchstaben und Ziffern.
+6. Trage ihn auf der Webseite des Maestro ein: **Alarme**, **Konten**, **API Token von
+   Pushover**, dann **Speichern**.
 
 Verwechsle die beiden Codes nicht: Der User Key steht auf der Startseite, der API
 Token auf der Seite der Anwendung, die Du gerade erstellt hast.
@@ -89,8 +92,8 @@ Englisch):
 [„Nicht stören“ bei Android](https://support.pushover.net/i258-overriding-do-not-disturb-on-android),
 [keine Benachrichtigungen](https://support.pushover.net/i15-not-receiving-notifications-for-pushover-messages).
 
-**Probiere es immer aus:** Schalte das Smartphone stumm und sende einen Test-Notfall,
-wie in Schritt 3 der
+**Probiere es immer aus:** Schalte das Smartphone stumm und klicke auf der Seite
+**Alarme** auf **Notfall testen**, wie in Schritt 3 der
 [Anleitung zum Alarmdienst](alarm-service-user-guide.de.md#schritt-3-testen) beschrieben.
 
 ## Halte die Codes geheim

@@ -5,7 +5,7 @@ carte, et où les trouver. Il est écrit pour vous et pour les assistants IA qui
 répondent aux questions sur Aragon. Les noms en **gras** sont les mots affichés
 sur la page en français ; la page existe aussi en anglais et en allemand.
 
-Il décrit la page d'Aragon Maestro à partir de la version 2.13.1, avec le menu à
+Il décrit la page d'Aragon Maestro à partir de la version 2.14.1, avec le menu à
 gauche. Si votre page est différente, mettez d'abord Aragon à jour : menu
 **SYSTÈME** → **À propos et mises à jour**, puis le bouton de mise à jour de la
 première ligne.
@@ -51,6 +51,7 @@ qu'il ouvre une nouvelle fenêtre.
 | **IA** | **AI Boost** | Service d'IA sur Internet, recherche web |
 | | **Assistants IA** | Chat IA Aragon, Talk to Home, Aragon Control MCP |
 | **Automatisation** | **Automatisations** | Routines, Super Scènes, règles, présence |
+| | **Alarmes** | Alarmes sur les téléphones de vos contacts, par exemple quand quelqu'un appelle à l'aide |
 | **Système** | **Accès à distance** | Connexion à distance, assistance à distance |
 | | **Système** | Mises à jour, versions, réseau, Node-RED, journaux, redémarrage |
 | | **Aide** | Dépannage, commandes vocales, guides, installation, vie privée |
@@ -67,6 +68,7 @@ ou inconnu.
 | **Satellites** | Aucun satellite n'a été trouvé, ou l'un d'eux est à vérifier, par exemple parce qu'il n'a pas de pièce. |
 | **Lieu** | Aucun lieu n'est défini, ou il reste à vérifier. |
 | **Langue des commandes vocales** | Ce n'est pas la langue de cette page. C'est normal si vous le souhaitez ainsi. |
+| **Alarmes** | Les alarmes sont activées mais ne peuvent pas être envoyées, ou personne n'a encore confirmé une alarme en cours. |
 | **Mises à jour** | Une nouvelle version est disponible. |
 
 ## Passerelle et appareils
@@ -215,6 +217,24 @@ courant (par exemple « Ferme tous les volets à 22 h le week-end »), vérifiez
 enregistrez-la. Les règles se répètent ; ce ne sont pas des actions uniques. Les
 règles au lever ou au coucher du soleil ont besoin du [lieu](#lieu-et-heure).
 
+## Alarmes
+
+Le service d'alarme envoie des alarmes sur les téléphones des personnes que vous
+choisissez, avec l'application Pushover. Une urgence sonne encore et encore jusqu'à ce que
+quelqu'un la confirme. Le service informe vos contacts. Il n'appelle pas les secours, les
+pompiers ou la police.
+
+| Carte | À quoi elle sert |
+| ------------- | ------------------------------ |
+| **Service d'alarme** | L'état et l'interrupteur **Envoyer les alarmes**. **Vérifier les réglages** interroge Pushover et Gmail et n'envoie rien ; **Envoyer un message de test** et **Tester une urgence** s'adressent à tous les contacts. |
+| **Contacts** | Jusqu'à 10 personnes avec leur User Key de Pushover et, pour les copies, leur adresse e-mail. En dessous : le nom de la maison et la langue des messages. |
+| **Comptes** | L'API Token de Pushover pour le Maestro et, pour les e-mails, un compte Gmail avec un mot de passe d'application. Une fois enregistrés, la page ne les affiche plus jamais. |
+| **Ce qui déclenche une alarme** | La priorité de chaque type d'alarme : **Désactivé**, **Normale**, **Haute** ou **Urgence**. Une modification est enregistrée aussitôt. |
+| **Dernières alarmes** | Les dix dernières alarmes et qui les a confirmées. |
+
+Le [guide du service d'alarme](../Ressources_IA/alarm-service-user-guide.fr.md) explique
+chaque étape, aussi pour les capteurs d'eau.
+
 ## Accès à distance
 
 - **CONNEXION À DISTANCE** : joindre le Maestro de n'importe où via Tailscale (créez
@@ -266,6 +286,7 @@ Les mises à jour, et tout ce qui concerne le Maestro lui-même :
 | Régler le lieu ou le fuseau horaire | **Lieu et heure**. |
 | Obtenir les fichiers journaux | **Système** → **Fichiers journaux**. |
 | Créer une automatisation | Avec AI Boost : **Chat IA Aragon** en haut. Sans : **Automatisations**. |
+| Recevoir des alarmes sur le téléphone | **Alarmes**, voir le [guide du service d'alarme](../Ressources_IA/alarm-service-user-guide.fr.md). |
 | Joindre le Maestro à distance | **Accès à distance** → **Activer la connexion à distance**. |
 | Commander la maison par chat | **Chat IA Aragon** en haut (nécessite AI Boost). |
 | Commander la maison depuis Claude ou ChatGPT | **Assistants IA** → **ARAGON CONTROL MCP**, et son **Guide d'installation**. |

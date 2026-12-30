@@ -16,40 +16,40 @@ meldet. Ein Notfall ertönt immer wieder, bis jemand ihn bestätigt.
 - [Was bei einem Notfall geschieht](#was-bei-einem-notfall-geschieht)
 - [Einrichten](#einrichten)
 - [Alle Einstellungen](#alle-einstellungen)
-- [Wasser- und andere KNX-Sensoren](#wasser--und-andere-knx-sensoren)
 - [Alarme und E-Mails aus Routinen](#alarme-und-e-mails-aus-routinen)
+- [Wasser- und andere KNX-Sensoren](#wasser--und-andere-knx-sensoren)
 - [Wenn etwas nicht funktioniert](#wenn-etwas-nicht-funktioniert)
 - [Gut zu wissen](#gut-zu-wissen)
+- [Für Installateure](#für-installateure)
 
 ## Was Du brauchst
 
-- **aragon-maestro 2.11.0** und **aragon-ai 2.3.26** oder neuer.
+- **aragon-maestro 2.14.1** und **aragon-ai 2.3.26** oder neuer.
 - **Pushover** auf dem Smartphone jeder Person, die alarmiert werden soll, und einen
   API Token: siehe [Pushover einrichten](pushover-setup-guide.de.md).
 - Freiwillig, für E-Mails: ein Gmail-Konto mit App-Passwort, siehe
   [Gmail einrichten](gmail-setup-guide.de.md).
-- **Zugang zum Maestro als root.** Der Alarmdienst hat noch keine Seite in der
-  Weboberfläche des Maestro. Vorläufig wird er in einer Datei auf dem Maestro
-  eingerichtet. Wenn Du damit nicht vertraut bist, frage Deinen Installateur.
+- Für Wasser- und andere KNX-Sensoren: Dein Installateur, siehe
+  [Wasser- und andere KNX-Sensoren](#wasser--und-andere-knx-sensoren).
 
 ## Was einen Alarm auslöst
 
 | Ereignis | Priorität am Anfang | Voraussetzung |
 |--------|----|-------|
-| **Hilferuf**: Jemand sagt „Hilfe“ und bestätigt es oder antwortet nicht | emergency | Voice Application vom 19.12.2026 oder neuer |
-| **KNX-Sensor**, zum Beispiel Wasser | emergency | reines KNX-Gateway (all-KNX) mit dem Aragon-KNX-Dienst |
-| **Abwesenheit**: lange keine Bewegung, obwohl Aktivität erwartet wurde | high | Aktivitätsüberwachung auf dem Maestro eingerichtet |
-| **Routine** mit einem Alarm | wie in der Routine, sonst high | AI Boost zum Erstellen der Routine |
-| **Ungewöhnliches Geräusch** | off | Geräuscherkennung |
+| **Hilferuf**: Jemand sagt „Hilfe“ und bestätigt es oder antwortet nicht | Notfall | Voice Application vom 19.12.2026 oder neuer |
+| **KNX-Sensor**, zum Beispiel Wasser | Notfall | reines KNX-Gateway (all-KNX) mit dem Aragon-KNX-Dienst |
+| **Abwesenheit**: lange keine Bewegung, obwohl Aktivität erwartet wurde | Hoch | Aktivitätsüberwachung auf dem Maestro eingerichtet |
+| **Routine** mit einem Alarm | wie in der Routine, sonst Hoch | AI Boost zum Erstellen der Routine |
+| **Ungewöhnliches Geräusch** | Aus | Geräuscherkennung |
 
 Die Priorität bestimmt, wie deutlich der Alarm ist:
 
 | Priorität | Auf dem Smartphone |
 |---|---------|
-| `normal` | eine Nachricht; ohne Ton während der Ruhezeit, die in Pushover eingestellt ist |
-| `high` (hoch) | eine Nachricht mit Ton, auch während der Ruhezeit |
-| `emergency` (Notfall) | wiederholt sich, bis jemand bestätigt |
-| `off` (aus) | kein Alarm |
+| **Normal** | eine Nachricht; ohne Ton während der Ruhezeit, die in Pushover eingestellt ist |
+| **Hoch** | eine Nachricht mit Ton, auch während der Ruhezeit |
+| **Notfall** | wiederholt sich, bis jemand bestätigt |
+| **Aus** | kein Alarm |
 
 Die Ruhezeit („Quiet Hours“) ist eine Einstellung in Pushover. Die Stummschaltung und
 „Nicht stören“ des Smartphones sind etwas anderes: siehe
@@ -83,136 +83,151 @@ Per E-Mail lässt sich ein Alarm nicht bestätigen.
 
 ## Einrichten
 
-### Schritt 1: Die Einstellungsdatei anlegen
+Öffne die Webseite Deines Maestro und wähle im Menü **Alarme**.
 
-Melde Dich als root am Maestro an und gib ein:
+### Schritt 1: Deine Einstellungen eintragen
 
-```
-cd /opt/aragon-maestro/aragon-alarm
-ls /etc/aragon-alarm/config.json
-```
+1. **Konten, API Token von Pushover:** Trage den Token ein und klicke auf **Speichern**.
+2. **Kontakte, Kontakt hinzufügen:** der Name, der User Key von Pushover und, wenn Du
+   möchtest, eine E-Mail-Adresse. Wiederhole das für jede Person.
+3. **Die Nachrichten:** der Name Deines Zuhauses und die Sprache der Alarme, dann
+   **Speichern**.
+4. Nur für E-Mails, **Konten, Gmail für E-Mails:** die Gmail-Adresse und das App-Passwort,
+   dann **Speichern**.
 
-Gibt es die Datei noch nicht, lege sie aus dem Beispiel an. (Gibt es sie schon,
-überspringe diesen Befehl: Er würde Deine Einstellungen ersetzen.)
+Die Seite zeigt den Token, die User Keys und das App-Passwort nie wieder an, sondern nur,
+dass sie gesetzt sind. Um einen Kontakt später zu ändern, klicke auf **Bearbeiten**; lass
+das Feld für den User Key leer, um den Key zu behalten.
 
-```
-install -m 600 config.example.json /etc/aragon-alarm/config.json
-```
+### Schritt 2: Einschalten und prüfen
 
-### Schritt 2: Deine Einstellungen eintragen
+1. Schalte **Alarme senden** ein. Nach einigen Sekunden steht im Status „Ein,
+   Smartphones: 2“.
+2. Klicke auf **Einstellungen prüfen**. Dabei wird nichts gesendet. Jede Zeile sollte
+   grün sein:
 
-Öffne die Datei:
+   - Anna: OK, Geräte: annas-phone
+   - Ben: OK, Geräte: pixel
+   - Gmail: OK
 
-```
-nano /etc/aragon-alarm/config.json
-```
-
-Fülle sie so aus. Ersetze die Texte in Großbuchstaben durch Deine eigenen Codes:
-
-```json
-{
-  "enabled": true,
-  "app_token": "DEIN-PUSHOVER-API-TOKEN",
-  "home_name": "Haus Müller",
-  "language": "de",
-  "gmail": {
-    "address": "mueller.home@gmail.com",
-    "app_password": "DEIN-APP-PASSWORT"
-  },
-  "email_only": [],
-  "contacts": [
-    {
-      "name": "Anna",
-      "user_key": "USER-KEY-VON-ANNA",
-      "email": "anna@example.com"
-    },
-    {
-      "name": "Ben",
-      "user_key": "USER-KEY-VON-BEN",
-      "email": ""
-    }
-  ],
-  "types": {
-    "help_call": "emergency",
-    "absence": "high",
-    "sound": "off",
-    "custom": "high"
-  },
-  "knx": []
-}
-```
-
-- **Ohne E-Mail:** Lass `address`, `app_password` und das `email` der Kontakte leer
-  (`""`).
-- Jeder Text steht in geraden Anführungszeichen (`"`). Zwischen zwei Einträgen steht
-  ein Komma, nach dem letzten keines.
-
-Speichere mit **Strg+O** und **Enter**, schließe mit **Strg+X**. Die Einstellungen
-gelten nach wenigen Sekunden, ohne Neustart.
-
-Prüfe sie dann, und zwar jedes Mal, wenn Du etwas änderst. Dabei wird nichts gesendet:
-
-```
-venv/bin/python alarm_cmd.py check
-```
-
-Jede Zeile sollte mit `OK` beginnen:
-
-```
-OK    Anna: devices annas-phone
-OK    Ben: devices pixel
-OK    Gmail login, 1 contact(s), 0 other recipient(s)
-```
+Mache diese Prüfung jedes Mal, wenn Du etwas änderst.
 
 ### Schritt 3: Testen
 
 Sag Deinen Kontakten vorher Bescheid: **Ein Test geht an alle.**
 
 1. Schalte ein Smartphone stumm, so wie es nachts wäre.
-2. Sende einen Test-Notfall:
-
-   ```
-   venv/bin/python alarm_cmd.py test emergency
-   ```
-
+2. Klicke auf **Notfall testen** und bestätige.
 3. Die Smartphones zeigen „Testalarm“. Warte eine Minute: Er ertönt noch einmal.
 4. Bestätige ihn auf einem Smartphone. Die anderen erhalten „Bestätigt von ...“.
-5. Sieh Dir das Ergebnis an:
+5. Sieh auf der Seite unter **Letzte Alarme** nach: „Bestätigt von“ und der Name.
 
-   ```
-   venv/bin/python alarm_cmd.py list
-   ```
-
-   Die letzte Zeile zeigt `acknowledged by` und den Namen.
-
-`alarm_cmd.py test` ohne „emergency“ sendet eine einzelne normale Nachricht, zum
-Beispiel nachdem Du einen Kontakt hinzugefügt hast.
+**Testnachricht senden** sendet eine einzelne normale Nachricht, zum Beispiel nachdem Du
+einen Kontakt hinzugefügt hast.
 
 Wiederhole den Test von Zeit zu Zeit und wenn jemand ein neues Smartphone hat.
 
 ## Alle Einstellungen
 
-| Einstellung | Bedeutung |
+| Auf der Seite | Bedeutung |
 |---|------------|
-| `enabled` | `true`: ein. `false`: Der Dienst sendet nichts |
-| `app_token` | der API Token von Pushover |
-| `home_name` | steht am Anfang jedes Titels, nützlich bei mehr als einem Zuhause. Kann leer bleiben |
-| `language` | Sprache der Nachrichten: `en`, `de` oder `fr` |
-| `gmail` | Gmail-Adresse und App-Passwort zum Senden. Ohne E-Mail beide leer lassen |
-| `email_only` | Adressen, an die Routinen schreiben dürfen, die aber keine Alarme erhalten, zum Beispiel `["service@example.com"]` |
-| `contacts` | bis zu 10 Personen. `name` erscheint beim Bestätigen; `user_key` für Alarme auf dem Smartphone; `email` für Kopien. Ein Kontakt braucht mindestens eines der beiden |
-| `types` | Priorität jeder Alarmart: `off`, `normal`, `high` oder `emergency`. `custom` ist ein Alarm einer Routine, die keine Priorität nennt |
-| `knx` | Sensoren, die einen Alarm auslösen, siehe unten |
+| **Alarme senden** | Aus: Der Dienst sendet nichts, auch keine E-Mails aus Routinen. Ein Alarm, der schon offen ist, läuft weiter, bis jemand ihn bestätigt |
+| **Kontakte** | bis zu 10 Personen. Der Name erscheint beim Bestätigen, der User Key ist für Alarme auf dem Smartphone, die E-Mail-Adresse für Kopien. Ein Kontakt braucht mindestens eines der beiden |
+| **Name des Zuhauses** | steht am Anfang jedes Titels, nützlich bei mehr als einem Zuhause. Kann leer bleiben |
+| **Sprache der Nachrichten** | Englisch, Deutsch oder Französisch. Sie ist unabhängig von der Sprache der Seite |
+| **API Token von Pushover** | weist Deinen Maestro als Absender aus. Einer für das Zuhause |
+| **Gmail für E-Mails** | das Konto, das die Kopien der Alarme und die E-Mails aus Routinen sendet. Kann leer bleiben |
+| **Was einen Alarm auslöst** | die Priorität jeder Alarmart, siehe [Was einen Alarm auslöst](#was-einen-alarm-auslöst). **Routine** ist ein Alarm einer Routine, die keine Priorität nennt. Eine Änderung wird sofort gespeichert |
 
-Mindestens ein Kontakt braucht einen `user_key`. E-Mail allein löst keinen Alarm auf
+Mindestens ein Kontakt braucht einen User Key. E-Mail allein löst keinen Alarm auf
 einem Smartphone aus, und niemand könnte ihn bestätigen.
 
 Verwende den eigenen User Key jeder Person, nicht den Key einer Pushover-Gruppe: Dann
 siehst Du, wer bestätigt hat.
 
+## Alarme und E-Mails aus Routinen
+
+Im Aragon-Chat kannst Du Routinen erstellen, die einen Alarm oder eine E-Mail senden:
+
+- „Wenn die Gefriertruhe im Keller 30 Minuten lang über -10 Grad liegt, sende einen Alarm
+  ‚Die Gefriertruhe wird warm‘.“
+- „Sende jeden Tag um 6 Uhr eine E-Mail an anna@example.com mit einem Bericht über
+  Probleme des Aragon-Systems.“
+
+Ein Alarm geht an alle Kontakte. Eine E-Mail geht nur an die E-Mail-Adresse eines
+Kontakts oder an eine Adresse, die Dein Installateur eingetragen hat, siehe
+[Für Installateure](#für-installateure). Mehr Beispiele: [Aragon Routines](routines-user-guide.de.md#alarme-aufs-smartphone).
+
+- Dieselbe Routine löst innerhalb von 10 Minuten keinen zweiten Alarm aus.
+- Routinen können bis zu 10 E-Mails pro Stunde senden.
+
 ## Wasser- und andere KNX-Sensoren
 
-Trage unter `knx` jeden Sensor einzeln ein:
+Ein KNX-Sensor kann auf zwei Arten einen Alarm auslösen. Verwende für jeden Sensor nur
+eine davon, sonst kommt jeder Alarm doppelt.
+
+- **Eine Routine** (siehe oben), wenn Aragon den Sensor aus dem Gateway kennt.
+- **Die Einstellungsdatei auf dem Maestro**, mit einem reinen KNX-Gateway (all-KNX). Das
+  ist sicherer: Sie bemerkt auch ein Leck, das während eines Neustarts des Maestro
+  begonnen hat. Die Seite hat noch keine Felder für diese Sensoren, sie zeigt nur, wie
+  viele es sind. Dein Installateur trägt sie ein, siehe
+  [Für Installateure](#für-installateure).
+
+Ein Sensor in der Einstellungsdatei löst einen Alarm aus, bis er wieder im Normalzustand
+ist. Ein unbestätigter Alarm endet nicht, wenn der Sensor wieder normal meldet: Jemand
+sollte nachsehen.
+
+Teste jeden Sensor wirklich, zum Beispiel mit einem feuchten Tuch am Wassersensor.
+
+## Wenn etwas nicht funktioniert
+
+Sieh Dir oben auf der Seite **Alarme** den Status an und klicke auf **Einstellungen
+prüfen**. Die Kachel **Alarme** in der **Übersicht** zeigt denselben Status: Sie ist gelb,
+wenn Alarme eingeschaltet sind, aber nicht gesendet werden können, oder wenn noch niemand
+einen offenen Alarm bestätigt hat.
+
+| Was Du siehst | Was Du tun kannst |
+|------|---------|
+| „Keine Alarme auf den Smartphones: Der API Token von Pushover fehlt“ oder „... Kein Kontakt hat einen User Key“ | trage sie ein |
+| „Pushover lehnt den User Key ab ...“ neben einem Kontakt | der User Key ist falsch, oder die Person hat kein aktives Gerät in Pushover |
+| „Pushover lehnt den API Token ab“ | trage den API Token noch einmal ein. Er steht auf der Seite Deiner Anwendung auf pushover.net, der User Key ist ein anderer Code |
+| „Google lehnt die Adresse oder das App-Passwort ab“ | erstelle ein neues App-Passwort. Es gilt nicht mehr, wenn das Google-Passwort geändert wurde |
+| „Alarme werden gesendet, E-Mails aber nicht“ | prüfe die Einstellungen von Gmail |
+| „Der Alarmdienst läuft nicht“ | starte den Maestro neu. Bleibt es dabei, wende Dich an den Support |
+| „Die Einstellungsdatei auf dem Maestro hat einen Fehler“ | die Datei wurde von Hand geändert: Bitte Deinen Installateur, sie zu korrigieren |
+| Alles OK, aber das Smartphone bleibt stumm | siehe [Pushover einrichten, Schritt 3](pushover-setup-guide.de.md#schritt-3-einen-notfall-auch-nachts-hören) |
+| Alles OK, aber es kommt gar keine Nachricht | prüfe in Pushover, ob das Smartphone aktiv ist und die Testzeit nicht abgelaufen ist |
+| Jeder Alarm kommt doppelt | Deine Pushover-Codes stehen auch im Node-RED-Flow (Tab HOOKS, Knoten „Token & Key“): Entferne sie dort. Oder ein Sensor steht in einer Routine und in der Einstellungsdatei |
+| Die E-Mail kommt nicht an | sieh im Spam-Ordner nach |
+
+Auch der Systembericht im Aragon-Chat zeigt, wenn mit dem Alarmdienst etwas nicht stimmt
+(„Ist mit dem Maestro alles in Ordnung?“). Kommt Dein täglicher Bericht per E-Mail nicht
+mehr, frage dort nach.
+
+## Gut zu wissen
+
+- **Kein Internet zu Hause:** Der Maestro versucht es einen Tag lang weiter. Die Nachricht
+  zeigt, wann das Ereignis war, nicht nur, wann sie ankam.
+- **Neustart des Maestro:** Ein offener Alarm läuft danach weiter.
+- **Ein Sensor, der defekt ist oder keine Verbindung hat, löst keinen Alarm aus.**
+- **Deine Daten:** Der Name des Zuhauses, der Raum und das Ereignis laufen über Pushover,
+  bei E-Mail über Google. Sag Deinen Kontakten, dass Du ihre Daten eingetragen hast.
+- **Deine Codes** stehen auf dem Maestro in einer Datei, die nur root lesen kann.
+- **Ausschalten:** Schalte **Alarme senden** aus.
+
+## Für Installateure
+
+Die Seite speichert ihre Einstellungen in `/etc/aragon-alarm/config.json`. Zwei Dinge
+stehen nur in dieser Datei: KNX-Sensoren und zusätzliche Adressen für E-Mails aus
+Routinen. Richte zuerst die Seite ein, melde Dich dann als root am Maestro an und öffne die
+Datei:
+
+```
+nano /etc/aragon-alarm/config.json
+```
+
+**KNX-Sensoren** (reines KNX-Gateway mit dem Aragon-KNX-Dienst): unter `knx` ein Eintrag
+für jeden Sensor:
 
 ```json
 "knx": [
@@ -231,89 +246,34 @@ Trage unter `knx` jeden Sensor einzeln ein:
 ]
 ```
 
-- `address`: die Gruppenadresse, auf der der Sensor meldet. Dein Installateur findet
-  sie in der ETS.
+- `address`: die Gruppenadresse, auf der der Sensor meldet, aus der ETS.
 - `name`: erscheint im Alarm, zum Beispiel „Wassersensor Küche meldet einen Alarm.“
 - `alarm_value`: `true`, wenn der Sensor bei Alarm 1 sendet, `false`, wenn er 0 sendet.
-- `priority`: wie in der Tabelle oben.
+- `priority`: `off`, `normal`, `high` oder `emergency`.
 
-Ein Sensor löst einen Alarm aus, bis er wieder im Normalzustand ist. Ein unbestätigter
-Alarm endet nicht, wenn der Sensor wieder normal meldet: Jemand sollte nachsehen.
+**Adressen nur für Routinen:** `"email_only": ["service@example.com"]`. Routinen dürfen an sie
+schreiben, sie erhalten aber keine Kopien der Alarme.
 
-Teste jeden Sensor wirklich, zum Beispiel mit einem feuchten Tuch am Wassersensor.
+Jeder Text steht in geraden Anführungszeichen (`"`). Zwischen zwei Einträgen steht ein
+Komma, nach dem letzten keines. Speichere mit **Strg+O** und **Enter**, schließe mit
+**Strg+X**. Die Einstellungen gelten nach wenigen Sekunden. Öffne dann die Seite
+**Alarme** und prüfe, dass sie keinen Fehler zeigt: Mit einem Fehler in der Datei verwendet
+der Dienst die letzten richtigen Einstellungen nur bis zum nächsten Neustart, und der
+Maestro startet jede Nacht neu. Danach werden keine Alarme mehr gesendet.
 
-## Alarme und E-Mails aus Routinen
+Kopiere die Datei nicht in E-Mails oder Chats: Sie enthält die Codes.
 
-Im Aragon-Chat kannst Du Routinen erstellen, die einen Alarm oder eine E-Mail senden:
-
-- „Wenn die Gefriertruhe im Keller 30 Minuten lang über -10 Grad liegt, sende einen Alarm
-  ‚Die Gefriertruhe wird warm‘.“
-- „Sende jeden Tag um 6 Uhr eine E-Mail an anna@example.com mit einem Bericht über
-  Probleme des Aragon-Systems.“
-
-Ein Alarm geht an alle Kontakte. Eine E-Mail geht nur an Adressen in den Einstellungen:
-das `email` eines Kontakts oder eine Adresse unter `email_only`. Mehr Beispiele:
-[Aragon Routines](routines-user-guide.de.md#alarme-aufs-smartphone).
-
-- Verwende für einen Wassersensor entweder die Einstellung `knx` oder eine Routine,
-  nicht beides. Sonst kommt jeder Alarm doppelt. Die Einstellung `knx` ist sicherer:
-  Sie bemerkt auch ein Leck, das während eines Neustarts des Maestro begonnen hat.
-- Dieselbe Routine löst innerhalb von 10 Minuten keinen zweiten Alarm aus.
-- Routinen können bis zu 10 E-Mails pro Stunde senden.
-
-So probierst Du den Bericht ohne Routine aus:
-
-```
-venv/bin/python alarm_cmd.py report anna@example.com
-```
-
-Er kommt nach einer bis drei Minuten an. Mit `detailed` am Ende enthält der Bericht jede
-einzelne Prüfung.
-
-## Wenn etwas nicht funktioniert
-
-Führe zuerst die Prüfung aus:
+Für den Support, ebenfalls als root:
 
 ```
 cd /opt/aragon-maestro/aragon-alarm
 venv/bin/python alarm_cmd.py check
-```
-
-| Was Du siehst | Was Du tun kannst |
-|------|---------|
-| `config.json is not valid JSON (line 12)` | sieh Dir diese Zeile und die davor an: Oft fehlt ein Komma oder ein Anführungszeichen |
-| `app_token must be 30 letters and digits` | der API Token ist unvollständig, oder der Beispieltext steht noch da |
-| `switched off, or app_token or contacts are missing` | setze `enabled` auf `true`; trage den Token und mindestens einen `user_key` ein |
-| `FAIL` neben dem Namen eines Kontakts | der User Key ist falsch, der API Token ist falsch (dann bei allen), oder die Person hat kein aktives Gerät in Pushover |
-| `Gmail refused the address or app password` | erstelle ein neues App-Passwort. Es gilt nicht mehr, wenn das Google-Passwort geändert wurde |
-| `email contacts, but gmail address or app_password is missing` | fülle `gmail` aus oder entferne das `email` der Kontakte |
-| Alles `OK`, aber das Smartphone bleibt stumm | siehe [Pushover einrichten, Schritt 3](pushover-setup-guide.de.md#schritt-3-einen-notfall-auch-nachts-hören) |
-| Alles `OK`, aber es kommt gar keine Nachricht | prüfe in Pushover, ob das Smartphone aktiv ist und die Testzeit nicht abgelaufen ist |
-| Jeder Alarm kommt doppelt | der Maestro sendet auch Pushover-Nachrichten aus einem eigenen Node-RED-Reiter: Schalte diesen Reiter aus |
-| Die E-Mail kommt nicht an | sieh im Spam-Ordner nach |
-
-**Führe die Prüfung nach jeder Änderung aus.** Hat die Einstellungsdatei einen Fehler,
-verwendet der Dienst die letzten richtigen Einstellungen nur bis zum nächsten Neustart,
-und der Maestro startet jede Nacht neu. Danach werden keine Alarme und keine E-Mails mehr
-gesendet, bis der Fehler behoben ist. Der Systembericht im Aragon-Chat zeigt einen solchen
-Fehler („Ist mit dem Maestro alles in Ordnung?“). Kommt Dein täglicher Bericht per E-Mail
-nicht mehr, frage dort nach.
-
-Mehr Einzelheiten für den Support:
-
-```
+venv/bin/python alarm_cmd.py list
+venv/bin/python alarm_cmd.py report anna@example.com
 systemctl status aragon-alarm
 journalctl -u aragon-alarm -n 50
 ```
 
-## Gut zu wissen
-
-- **Kein Internet zu Hause:** Der Maestro versucht es einen Tag lang weiter. Die Nachricht
-  zeigt, wann das Ereignis war, nicht nur, wann sie ankam.
-- **Neustart des Maestro:** Ein offener Alarm läuft danach weiter.
-- **Ein Sensor, der defekt ist oder keine Verbindung hat, löst keinen Alarm aus.**
-- **Deine Daten:** Der Name des Zuhauses, der Raum und das Ereignis laufen über Pushover,
-  bei E-Mail über Google. Sag Deinen Kontakten, dass Du ihre Daten eingetragen hast.
-- **Deine Codes** stehen in der Einstellungsdatei, die nur root lesen kann. Kopiere die
-  Datei nicht in E-Mails oder Chats.
-- **Ausschalten:** Setze `enabled` auf `false`.
+`check` und `list` zeigen dasselbe wie die Seite. `report` sendet den Systembericht ohne
+Routine; er kommt nach einer bis drei Minuten an. Mit `detailed` am Ende enthält er jede
+einzelne Prüfung.

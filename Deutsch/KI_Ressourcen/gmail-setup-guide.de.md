@@ -56,7 +56,10 @@ Google gibt App-Passwörter nur für Konten mit 2-Faktor-Authentifizierung.
 1. Öffne <https://myaccount.google.com/apppasswords> mit demselben Konto.
 2. Gib einen Namen ein, zum Beispiel *Aragon*, und klicke auf **Erstellen**.
 3. Google zeigt 16 Zeichen in vier Gruppen. Kopiere sie: Google zeigt sie nur dieses
-   eine Mal. Im Maestro funktioniert beides, mit und ohne Leerzeichen.
+   eine Mal.
+4. Trage die Gmail-Adresse und das App-Passwort auf der Webseite des Maestro ein:
+   **Alarme**, **Konten**, **Gmail für E-Mails**, dann **Speichern**. Mit oder ohne
+   Leerzeichen, beides funktioniert.
 
 Sagt die Seite, dass App-Passwörter nicht verfügbar sind, prüfe Schritt 2 und die
 Liste in Schritt 1.

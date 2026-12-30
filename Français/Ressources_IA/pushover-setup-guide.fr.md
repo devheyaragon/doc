@@ -39,7 +39,8 @@ Chaque personne qui doit recevoir des alarmes le fait sur son propre téléphone
 3. Trouvez votre **User Key** : 30 lettres et chiffres. Pushover l'envoie par e-mail.
    Elle se trouve aussi dans l'application sous **Settings** et, une fois connecté, en
    haut de la page <https://pushover.net>.
-4. Donnez la User Key à la personne qui configure le Maestro.
+4. Donnez la User Key à la personne qui configure le Maestro. Elle se saisit sur la page web
+   du Maestro : **Alarmes**, **Contacts**, **Ajouter un contact**.
 
 Un compte peut avoir plusieurs appareils, par exemple un téléphone et une tablette.
 Les alarmes arrivent sur tous.
@@ -55,6 +56,8 @@ Une seule personne le fait, pour toute la maison.
    Les autres champs et l'icône sont facultatifs.
 4. Acceptez les conditions et cliquez sur **Create Application**.
 5. Copiez l'**API Token** : 30 lettres et chiffres.
+6. Saisissez-le sur la page web du Maestro : **Alarmes**, **Comptes**, **API Token de
+   Pushover**, puis **Enregistrer**.
 
 Ne confondez pas les deux codes : la User Key est sur la page d'accueil, l'API Token
 est sur la page de l'application que vous venez de créer.
@@ -87,8 +90,8 @@ Les menus varient selon le fabricant et la version. Aide de Pushover (en anglais
 [« Ne pas déranger » sur Android](https://support.pushover.net/i258-overriding-do-not-disturb-on-android),
 [aucune notification](https://support.pushover.net/i15-not-receiving-notifications-for-pushover-messages).
 
-**Faites toujours un essai :** mettez le téléphone en mode silencieux et envoyez une
-urgence de test, comme à l'étape 3 du
+**Faites toujours un essai :** mettez le téléphone en mode silencieux et cliquez sur
+**Tester une urgence** sur la page **Alarmes**, comme à l'étape 3 du
 [guide du service d'alarme](alarm-service-user-guide.fr.md#étape-3-tester).
 
 ## Gardez les codes secrets

@@ -6,7 +6,7 @@ KI-Assistenten, die Fragen zu Aragon beantworten. Die **fett** geschriebenen
 Namen sind die Wörter, die auf der deutschen Seite stehen; die Seite gibt es
 auch auf Englisch und Französisch.
 
-Sie beschreibt die Seite ab Aragon Maestro 2.13.1, mit dem Menü links. Sieht
+Sie beschreibt die Seite ab Aragon Maestro 2.14.1, mit dem Menü links. Sieht
 Deine Seite anders aus, aktualisiere zuerst Aragon: Menü **SYSTEM** → **Über &
 Updates**, dann die Schaltfläche für das Update in der ersten Zeile.
 
@@ -51,6 +51,7 @@ bedeutet, dass sie ein neues Fenster öffnet.
 | **KI** | **AI Boost** | KI-Dienst im Internet, Websuche |
 | | **KI-Assistenten** | Aragon KI-Chat, Talk to Home, Aragon Control MCP |
 | **Automatisierung** | **Automatisierungen** | Routinen, Superszenen, Regeln, Anwesenheit |
+| | **Alarme** | Alarme auf den Smartphones Deiner Kontakte, zum Beispiel wenn jemand um Hilfe ruft |
 | **System** | **Fernzugriff** | Fernzugriff, Fern-Support |
 | | **System** | Updates, Versionen, Netzwerk, Node-RED, Log-Dateien, Neustart |
 | | **Hilfe** | Problembehebung, Sprachbefehle, Anleitungen, Installation, Privatsphäre |
@@ -67,6 +68,7 @@ zu prüfen. Grau: ausgeschaltet oder nicht bekannt.
 | **Satelliten** | Es wurde kein Satellit gefunden, oder einer ist zu prüfen, zum Beispiel weil er keinen Raum hat. |
 | **Standort** | Es ist kein Standort festgelegt, oder er muss noch geprüft werden. |
 | **Sprache der Sprachbefehle** | Es ist nicht die Sprache dieser Seite. Das ist in Ordnung, wenn Du es so möchtest. |
+| **Alarme** | Alarme sind eingeschaltet, können aber nicht gesendet werden, oder noch niemand hat einen offenen Alarm bestätigt. |
 | **Updates** | Eine neue Version ist verfügbar. |
 
 ## Gateway und Geräte
@@ -218,6 +220,24 @@ Wochenende“), prüfe sie und speichere sie. Regeln wiederholen sich; es sind k
 einmaligen Aktionen. Regeln bei Sonnenaufgang oder Sonnenuntergang brauchen den
 [Standort](#standort-und-uhrzeit).
 
+## Alarme
+
+Der Alarmdienst sendet Alarme über die App Pushover auf die Smartphones der Personen,
+die Du auswählst. Ein Notfall ertönt immer wieder, bis jemand ihn bestätigt. Der
+Dienst informiert Deine Kontakte. Er ruft nicht den Rettungsdienst, die Feuerwehr oder
+die Polizei.
+
+| Karte | Wofür sie ist |
+| -------------------- | ------------------------------ |
+| **Alarmdienst** | Der Status und der Schalter **Alarme senden**. **Einstellungen prüfen** fragt Pushover und Gmail und sendet nichts; **Testnachricht senden** und **Notfall testen** gehen an alle Kontakte. |
+| **Kontakte** | Bis zu 10 Personen mit ihrem User Key von Pushover und, für Kopien, ihrer E-Mail-Adresse. Darunter: der Name des Zuhauses und die Sprache der Nachrichten. |
+| **Konten** | Der API Token von Pushover für den Maestro und, für E-Mails, ein Gmail-Konto mit App-Passwort. Nach dem Speichern zeigt die Seite sie nie wieder an. |
+| **Was einen Alarm auslöst** | Die Priorität jeder Alarmart: **Aus**, **Normal**, **Hoch** oder **Notfall**. Eine Änderung wird sofort gespeichert. |
+| **Letzte Alarme** | Die letzten zehn Alarme und wer sie bestätigt hat. |
+
+Die [Anleitung zum Alarmdienst](../KI_Ressourcen/alarm-service-user-guide.de.md) erklärt
+jeden Schritt, auch für Wassersensoren.
+
 ## Fernzugriff
 
 - **FERNZUGRIFF**: den Maestro von überall über Tailscale erreichen (lege
@@ -271,6 +291,7 @@ Updates und alles, was den Maestro selbst betrifft:
 | Standort oder Zeitzone einstellen | **Standort und Uhrzeit**. |
 | Die Log-Dateien holen | **System** → **Log-Dateien**. |
 | Eine Automatisierung anlegen | Mit AI Boost: **Aragon KI-Chat** oben. Ohne: **Automatisierungen**. |
+| Alarme auf dem Smartphone erhalten | **Alarme**, siehe [Anleitung zum Alarmdienst](../KI_Ressourcen/alarm-service-user-guide.de.md). |
 | Den Maestro von unterwegs erreichen | **Fernzugriff** → **Fernzugriff aktivieren**. |
 | Das Zuhause per Chat steuern | **Aragon KI-Chat** oben (braucht AI Boost). |
 | Das Zuhause aus Claude oder ChatGPT steuern | **KI-Assistenten** → **ARAGON CONTROL MCP** und dort die **Einrichtungsanleitung**. |

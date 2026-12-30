@@ -5,7 +5,7 @@ where to find it. It is written for you and for AI assistants that answer
 questions about Aragon. The names in **bold** are the words shown on the page
 in English; the page also exists in German and French.
 
-It describes the page of Aragon Maestro 2.13.1 and later, with the menu at the
+It describes the page of Aragon Maestro 2.14.1 and later, with the menu at the
 left. If your page looks different, update Aragon first: menu **SYSTEM** →
 **About & Updates**, then the update button in the first line.
 
@@ -50,6 +50,7 @@ window.
 | **AI** | **AI Boost** | AI service on the internet, web search |
 | | **AI assistants** | Aragon AI Chat, Talk to Home, Aragon Control MCP |
 | **Automation** | **Automations** | Routines, Super Scenes, rules, presence |
+| | **Alarms** | Alarms on the phones of your contacts, for example when somebody calls for help |
 | **System** | **Remote access** | Remote Connection, remote support |
 | | **System** | Updates, versions, network, Node-RED, log files, restart |
 | | **Help** | Troubleshooting, voice commands, guides, installation, privacy |
@@ -66,6 +67,7 @@ that it is off or not known.
 | **Satellites** | No satellite was found, or one of them needs a check, for example because it has no room. |
 | **Location** | No location is set, or it still has to be checked. |
 | **Language of the voice commands** | It is not the language of this page. This is fine if you want it so. |
+| **Alarms** | Alarms are switched on but cannot be sent, or nobody has confirmed an open alarm yet. |
 | **Updates** | A new version is available. |
 
 ## Gateway and devices
@@ -207,6 +209,24 @@ commands of all four.
 Rules repeat; they are not one-time actions. Rules at sunrise or sunset need the
 [location](#location-and-time).
 
+## Alarms
+
+The alarm service sends alarms to the phones of the people you choose, through the
+app Pushover. An emergency sounds again and again until somebody confirms it. The
+service informs your contacts. It does not call the ambulance, the fire brigade or
+the police.
+
+| Card | What it is for |
+| ------------- | ------------------------------ |
+| **Alarm service** | The status and the switch **Send alarms**. **Check the settings** asks Pushover and Gmail and sends nothing; **Send a test message** and **Test an emergency** go to all contacts. |
+| **Contacts** | Up to 10 people, with their Pushover user key and, for copies, their email address. Below: the name of the home and the language of the messages. |
+| **Accounts** | The Pushover API token of the Maestro and, for emails, a Gmail account with an app password. The page never shows them again after you saved them. |
+| **What raises an alarm** | The priority of each kind of alarm: **Off**, **Normal**, **High** or **Emergency**. A change is saved at once. |
+| **Last alarms** | The last ten alarms and who confirmed them. |
+
+The [Alarm Service guide](../AI_Resources/alarm-service-user-guide.md) explains every
+step, also for water sensors.
+
 ## Remote access
 
 - **REMOTE CONNECTION**: reach the Maestro from anywhere through Tailscale (sign
@@ -258,6 +278,7 @@ Updates, and everything about the Maestro itself:
 | Set the location or the time zone | **Location and time**. |
 | Get the log files | **System** → **Logfiles**. |
 | Make an automation | With AI Boost: **Aragon AI Chat** at the top. Without: **Automations**. |
+| Get alarms on the phone | **Alarms**, see the [Alarm Service guide](../AI_Resources/alarm-service-user-guide.md). |
 | Reach the Maestro from away | **Remote access** → **Enable Remote Connection**. |
 | Control the home by chat | **Aragon AI Chat** at the top (needs AI Boost). |
 | Control the home from Claude or ChatGPT | **AI assistants** → **ARAGON CONTROL MCP**, and its **Setup Guide**. |
