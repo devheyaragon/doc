@@ -129,3 +129,11 @@ The Maestro then handles commands by itself.
 | On, but Aragon Control MCP is not running | Start it in the **Aragon Control MCP** section. |
 | On, but the AI service could not be reached just now | Check the internet connection. The Maestro works by itself meanwhile and tries again later. |
 | Not responding | Restart the Maestro. If it stays, contact your installer. |
+
+## "The assistant is warming up"
+
+You may hear "The assistant is warming up. Please try again in a moment." when you ask a
+question and the AI service does not answer. The question then goes to the small AI on
+the Maestro itself. After a restart of the Maestro, it needs a few minutes before its
+first answer. It gets ready in the background: wait a few minutes and ask again. Commands
+that the Maestro understands by itself work all the time.

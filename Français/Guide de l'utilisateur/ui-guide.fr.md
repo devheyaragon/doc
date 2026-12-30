@@ -5,7 +5,7 @@ carte, et où les trouver. Il est écrit pour vous et pour les assistants IA qui
 répondent aux questions sur Aragon. Les noms en **gras** sont les mots affichés
 sur la page en français ; la page existe aussi en anglais et en allemand.
 
-Il décrit la page d'Aragon Maestro à partir de la version 2.14.1, avec le menu à
+Il décrit la page d'Aragon Maestro à partir de la version 2.15.1, avec le menu à
 gauche. Si votre page est différente, mettez d'abord Aragon à jour : menu
 **SYSTÈME** → **À propos et mises à jour**, puis le bouton de mise à jour de la
 première ligne.
@@ -43,7 +43,7 @@ qu'il ouvre une nouvelle fenêtre.
 | Groupe | Page | Ce que vous y trouvez |
 | ------------- | ------------- | ------------------------------ |
 | | **Aperçu** | L'état des éléments les plus importants en un coup d'œil |
-| **Maison** | **Passerelle et appareils** | Connexion à votre maison connectée, nouveaux mots, type de passerelle |
+| **Maison** | **Passerelle et appareils** | Connexion à votre maison connectée, nouveaux mots, interface KNX, type de passerelle |
 | | **Satellites** | Satellites et événements sonores |
 | | **Lieu et heure** | Ville, fuseau horaire et heure |
 | **Voix** | **Reconnaissance vocale** | Ce qu'Aragon entend, langue des commandes vocales, réglages fins |
@@ -65,10 +65,11 @@ ou inconnu.
 | Tuile | Jaune signifie |
 | ------------- | ------------------------------ |
 | **Passerelle** | Il n'y a pas de connexion à la passerelle. |
+| **Interface KNX** | Le Maestro n'a pas de connexion à l'interface KNX. La tuile n'existe que si l'interface est activée. |
 | **Satellites** | Aucun satellite n'a été trouvé, ou l'un d'eux est à vérifier, par exemple parce qu'il n'a pas de pièce. |
 | **Lieu** | Aucun lieu n'est défini, ou il reste à vérifier. |
 | **Langue des commandes vocales** | Ce n'est pas la langue de cette page. C'est normal si vous le souhaitez ainsi. |
-| **Alarmes** | Les alarmes sont activées mais ne peuvent pas être envoyées, ou personne n'a encore confirmé une alarme en cours. |
+| **Alarmes** | Les alarmes sont activées mais ne peuvent pas être envoyées, les capteurs KNX n'ont pas de connexion, ou personne n'a encore confirmé une alarme en cours. |
 | **Mises à jour** | Une nouvelle version est disponible. |
 
 ## Passerelle et appareils
@@ -81,9 +82,33 @@ ou inconnu.
   scènes. À lancer après avoir ajouté ou renommé une pièce ou un appareil dans la
   passerelle. Cela prend une à deux minutes. Vous pouvez y inclure vos favoris
   SONOS.
+- **Interface KNX** : une deuxième connexion, directement à KNX, à côté de votre
+  passerelle, voir [ci-dessous](#interface-knx). La carte n'existe pas avec une passerelle
+  entièrement KNX (all-KNX), qui est elle-même connectée à KNX.
 - **Changer le type** : passe à un autre type de passerelle.
 - **Oublier les paramètres** : efface les paramètres de toutes les passerelles
   (adresses, noms d'utilisateur, mots de passe).
+
+### Interface KNX
+
+Avec une passerelle qui n'est pas entièrement KNX, par exemple un Jung SVS ou un Gira X1,
+le Maestro peut aussi écouter KNX directement. Alors
+
+- des capteurs KNX, par exemple des capteurs d'eau, peuvent déclencher des
+  [alarmes](#alarmes), et
+- des [routines](#automatisations) peuvent réagir à une adresse de groupe KNX.
+
+Les commandes vocales passent toujours par votre passerelle.
+
+Saisissez l'adresse IP d'une interface KNX IP et activez **Utiliser une interface KNX**. Ce
+peut être la même adresse que celle de la passerelle, si celle-ci est aussi une interface
+KNX IP. Après quelques secondes, l'état indique **Connecté**. Sinon :
+
+| État | Que faire |
+| ------------- | ------------------------------ |
+| Injoignable | Vérifiez l'adresse IP et que l'interface est sous tension. KNX Secure n'est pas pris en charge. |
+| Plus de connexion libre | Une interface KNX IP ne sert que quelques appareils ou programmes à la fois. Fermez-en un, par exemple l'ETS, ou utilisez une autre interface. |
+| Le service KNX ne fonctionne pas | Redémarrez le Maestro. Si cela persiste, contactez l'assistance. |
 
 ## Satellites
 
@@ -124,7 +149,9 @@ Dans **Paramètres du satellite** :
 
 **Paramètres de localisation** : la grande ville la plus proche. Elle est utilisée pour la
 météo, pour le lever et le coucher du soleil, et pour les règles et les routines.
-**Modifier** ouvre la recherche d'une ville.
+**Modifier** ouvre la recherche d'une ville. Lancez ensuite **Apprentissage de nouveaux
+mots** (page [Passerelle et appareils](#passerelle-et-appareils)) : Aragon comprend alors
+aussi le nom de la ville dans « Quel temps fait-il à ... ? »
 
 Certains Maestros ont été livrés avec Valbonne, France comme lieu. La page demande
 alors si c'est exact : cliquez sur **Oui, c'est exact**, ou changez le lieu.
@@ -157,7 +184,7 @@ commandes peuvent aussi être dites dans d'autres langues.
 - **Voix de la langue parlée à la maison** : pour une maison où l'on parle une
   autre langue que celle du Maestro. Il faut AI Boost, où vous choisissez cette
   langue. Ici, vous installez, choisissez et testez la voix.
-- **VOIX EN LIGNE** : une voix naturelle de KugelAudio, payée à l'usage,
+- **VOIX EN LIGNE** : une voix naturelle de KugelAudio (maintenant elbic), payée à l'usage,
   avec votre propre clé API. Tout ce que dit le Maestro est alors envoyé à KugelAudio
   sous forme de texte. **Utiliser** choisit une voix pour une langue,
   **Tester** la fait entendre.
@@ -228,8 +255,9 @@ pompiers ou la police.
 | ------------- | ------------------------------ |
 | **Service d'alarme** | L'état et l'interrupteur **Envoyer les alarmes**. **Vérifier les réglages** interroge Pushover et Gmail et n'envoie rien ; **Envoyer un message de test** et **Tester une urgence** s'adressent à tous les contacts. |
 | **Contacts** | Jusqu'à 10 personnes avec leur User Key de Pushover et, pour les copies, leur adresse e-mail. En dessous : le nom de la maison et la langue des messages. |
-| **Comptes** | L'API Token de Pushover pour le Maestro et, pour les e-mails, un compte Gmail avec un mot de passe d'application. Une fois enregistrés, la page ne les affiche plus jamais. |
+| **Comptes** | L'API Token de Pushover pour le Maestro et, pour les e-mails, un compte Gmail avec un mot de passe d'application. Une fois enregistrés, la page ne les affiche plus jamais. En dessous : d'autres adresses e-mail auxquelles les routines peuvent écrire. |
 | **Ce qui déclenche une alarme** | La priorité de chaque type d'alarme : **Désactivé**, **Normale**, **Haute** ou **Urgence**. Une modification est enregistrée aussitôt. |
+| **Capteurs KNX** | Des capteurs qui déclenchent une alarme, par exemple des capteurs d'eau : nom, adresse de groupe et priorité. **Lire la valeur** montre ce qu'un capteur signale en ce moment. Il faut une passerelle entièrement KNX (all-KNX) ou une [interface KNX](#interface-knx). |
 | **Dernières alarmes** | Les dix dernières alarmes et qui les a confirmées. |
 
 Le [guide du service d'alarme](../Ressources_IA/alarm-service-user-guide.fr.md) explique
@@ -287,6 +315,8 @@ Les mises à jour, et tout ce qui concerne le Maestro lui-même :
 | Obtenir les fichiers journaux | **Système** → **Fichiers journaux**. |
 | Créer une automatisation | Avec AI Boost : **Chat IA Aragon** en haut. Sans : **Automatisations**. |
 | Recevoir des alarmes sur le téléphone | **Alarmes**, voir le [guide du service d'alarme](../Ressources_IA/alarm-service-user-guide.fr.md). |
+| Recevoir une alarme d'un capteur d'eau ou d'un autre capteur KNX | **Alarmes** → **Capteurs KNX** → **Ajouter un capteur**. |
+| Connecter le Maestro à KNX à côté d'une autre passerelle | **Passerelle et appareils** → **Interface KNX**. |
 | Joindre le Maestro à distance | **Accès à distance** → **Activer la connexion à distance**. |
 | Commander la maison par chat | **Chat IA Aragon** en haut (nécessite AI Boost). |
 | Commander la maison depuis Claude ou ChatGPT | **Assistants IA** → **ARAGON CONTROL MCP**, et son **Guide d'installation**. |

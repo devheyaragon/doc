@@ -85,7 +85,7 @@ Every combination of WL and PoE Satellite is possible. All Aragon devices must b
 - Voice recognition and evaluation runs on the device
 - No internet account, no "skill" needs to be activated
 - As long as the two optional online services are off, the spoken word is neither transmitted nor recorded: what is said at home, stays at home
-- Optional: with **AI Boost**, commands that Aragon does not understand itself are sent as a recording to an AI service in Paris (Scaleway); with **Always use AI Boost**, every command is. With the **online voice**, everything Aragon says is sent as text to KugelAudio. Both stay off until you switch them on with your own API key
+- Optional: with **AI Boost**, commands that Aragon does not understand itself are sent as a recording to an AI service in Paris (Scaleway); with **Always use AI Boost**, every command is. With the **online voice**, everything Aragon says is sent as text to KugelAudio (now called elbic). Both stay off until you switch them on with your own API key
 
 ## Flexibility
 
@@ -272,6 +272,10 @@ The title jump only works with a running playlist
 |[SVS by Jung](#svs)|Supports the operation of the Smart Visu Server from Jung by voice|
 |LUXORliving by Theben|Supports the operation and the query of a LUXORliving installation from Theben by voice (KNX installation completely without ETS)|
 |Option ENOCEAN|This option allows in addition to one of the above defined standard gateways also the use of sensors and actuators that support the Enocean standard|
+
+**KNX interface next to a gateway:** With every gateway except all-KNX, the Aragon Master can in addition be connected to KNX itself, through a KNX IP interface. KNX sensors can then raise alarms on the phone, and routines can react to a group address. The devices for the voice commands still come from the gateway. It is set up in the menu **Gateway and devices** under **KNX interface**.
+
+More about this: [User Interface Guide, KNX interface](ui-guide.md#knx-interface)
 
 ***
 
@@ -501,7 +505,7 @@ After changes have been made, they must be adopted using the **"SAVE AND APPLY"*
 
 The names defined in this way must still be trained by ARAGON. This is done via the menu **Gateway and devices** → **Train new words**.
 
-> **IMPORTANT:** Please permanently save these settings as part of the project documentation. Although they are stored "non-volatile" in the device, they will be overwritten if the Voice Application is reinstalled (menu **System**). The file can be saved via the link **"Download active gatewayDescriptionFile.json"** which is located below the **"SAVE AND APPLY"** button.
+> **IMPORTANT:** Please permanently save these settings as part of the project documentation. They are stored "non-volatile" in the device and stay there when the Voice Application is installed again, but a hard reset of Node-RED (menu **System**) can delete them. The file can be saved via the link **"Download active gatewayDescriptionFile.json"** which is located below the **"SAVE AND APPLY"** button.
 
 The GDF Editor displays the image of the active variable declaration. The saved GDF file can be copied into the "German" node, thus enabling a backup.
 

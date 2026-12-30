@@ -88,7 +88,7 @@ Jede Kombination aus WL und PoE Satellite ist möglich. Alle Aragon-Geräte müs
 - Die Spracherkennung und Auswertung läuft auf dem Gerät
 - Kein Internetkonto, kein „Skill“ muss aktiviert werden
 - Solange die zwei optionalen Online-Dienste ausgeschaltet sind, wird das Gesprochene weder übertragen noch aufgezeichnet: Was zu Hause gesagt wird, bleibt zu Hause
-- Optional: Mit **AI Boost** gehen Befehle, die Aragon nicht selbst versteht, als Aufnahme an einen KI-Dienst in Paris (Scaleway); mit **Immer AI Boost verwenden** jeder Befehl. Mit der **Online-Stimme** geht alles, was Aragon sagt, als Text an KugelAudio. Beide bleiben ausgeschaltet, bis Sie sie mit einem eigenen API-Schlüssel einschalten
+- Optional: Mit **AI Boost** gehen Befehle, die Aragon nicht selbst versteht, als Aufnahme an einen KI-Dienst in Paris (Scaleway); mit **Immer AI Boost verwenden** jeder Befehl. Mit der **Online-Stimme** geht alles, was Aragon sagt, als Text an KugelAudio (jetzt elbic). Beide bleiben ausgeschaltet, bis Sie sie mit einem eigenen API-Schlüssel einschalten
 
 ## Flexibilität
 
@@ -275,6 +275,10 @@ Der Titelsprung funkioniert nur bei laufender Playlist
 |YOUVI by PEAKnx|Unterstützt die Bedienung der YOUVI Visualisierung per Sprache|
 |[SVS by Jung](#svs)|Unterstützt die Bedienung des Smart Visu Servers von Jung per Sprache|
 |Option ENOCEAN|Diese Option ermöglicht zusätzlich zu einem der oben festgelegten Standard Gateways auch die Verwendung von Sensoren und Aktoren, die den Enocean Standard unterstützen|
+
+**KNX-Schnittstelle neben einem Gateway:** Mit jedem Gateway außer all-KNX kann der Aragon Master zusätzlich selbst mit KNX verbunden werden, über eine KNX-IP-Schnittstelle. Dann können KNX-Sensoren Alarme auf dem Smartphone auslösen, und Routinen können auf eine Gruppenadresse reagieren. Die Geräte für die Sprachbefehle kommen weiterhin aus dem Gateway. Eingerichtet wird sie im Menü **Gateway und Geräte** unter **KNX-Schnittstelle**.
+
+Mehr dazu: [Anleitung zur Benutzeroberfläche, KNX-Schnittstelle](ui-guide.de.md#knx-schnittstelle)
 
 ***
 
@@ -535,7 +539,7 @@ Nach durchgeführten Änderungen müssen diese über die Schaltfläche **"SAVE A
 
 Die so definierten Namen müssen durch ARAGON noch trainiert werden. Dies erfolgt über das Menü **Gateway und Geräte** → **Trainieren neuer Wörter**. 
 
-> **WICHTIG:** Diese Einstellungen bitte im Rahmen der Projektdokumentation dauerhaft sichern. Sie sind zwar "nicht flüchtig" im Gerät abgelegt, werden jedoch überschrieben, wenn die Sprachanwendung neu installiert wird (Menü **System**). Die Datei kann gesichert werden über den Link **"Download active gatewayDescriptionFile.json"** der sich unterhalb der Schaltfläche **"SAVE AND APPLY"** befindet.
+> **WICHTIG:** Diese Einstellungen bitte im Rahmen der Projektdokumentation dauerhaft sichern. Sie sind "nicht flüchtig" im Gerät abgelegt und bleiben erhalten, wenn die Sprachanwendung neu installiert wird, können aber durch einen Hard-Reset von Node-RED (Menü **System**) gelöscht werden. Die Datei kann gesichert werden über den Link **"Download active gatewayDescriptionFile.json"** der sich unterhalb der Schaltfläche **"SAVE AND APPLY"** befindet.
 
 Der GDF Editor zeigt das Abbild der aktiven Variablendeklaration. Die gesicherte GDF-Datei kann in den "German" Knoten kopiert werden, und ermöglicht damit eine Rücksicherung.
 

@@ -6,7 +6,7 @@ KI-Assistenten, die Fragen zu Aragon beantworten. Die **fett** geschriebenen
 Namen sind die Wörter, die auf der deutschen Seite stehen; die Seite gibt es
 auch auf Englisch und Französisch.
 
-Sie beschreibt die Seite ab Aragon Maestro 2.14.1, mit dem Menü links. Sieht
+Sie beschreibt die Seite ab Aragon Maestro 2.15.1, mit dem Menü links. Sieht
 Deine Seite anders aus, aktualisiere zuerst Aragon: Menü **SYSTEM** → **Über &
 Updates**, dann die Schaltfläche für das Update in der ersten Zeile.
 
@@ -43,7 +43,7 @@ bedeutet, dass sie ein neues Fenster öffnet.
 | Gruppe | Seite | Was Du dort findest |
 | ------------- | ------------- | ------------------------------ |
 | | **Übersicht** | Der Zustand der wichtigsten Teile auf einen Blick |
-| **Zuhause** | **Gateway und Geräte** | Verbindung zu Deinem Smart Home, neue Wörter, Gateway-Typ |
+| **Zuhause** | **Gateway und Geräte** | Verbindung zu Deinem Smart Home, neue Wörter, KNX-Schnittstelle, Gateway-Typ |
 | | **Satelliten** | Satelliten und Geräuscherkennung |
 | | **Standort und Uhrzeit** | Stadt, Zeitzone und Uhrzeit |
 | **Sprache** | **Spracherkennung** | Was Aragon hört, Sprache der Sprachbefehle, Feineinstellung |
@@ -65,10 +65,11 @@ zu prüfen. Grau: ausgeschaltet oder nicht bekannt.
 | Kachel | Gelb bedeutet |
 | ------------- | ------------------------------ |
 | **Gateway** | Es gibt keine Verbindung zum Gateway. |
+| **KNX-Schnittstelle** | Der Maestro hat keine Verbindung zur KNX-Schnittstelle. Die Kachel gibt es nur, wenn die Schnittstelle eingeschaltet ist. |
 | **Satelliten** | Es wurde kein Satellit gefunden, oder einer ist zu prüfen, zum Beispiel weil er keinen Raum hat. |
 | **Standort** | Es ist kein Standort festgelegt, oder er muss noch geprüft werden. |
 | **Sprache der Sprachbefehle** | Es ist nicht die Sprache dieser Seite. Das ist in Ordnung, wenn Du es so möchtest. |
-| **Alarme** | Alarme sind eingeschaltet, können aber nicht gesendet werden, oder noch niemand hat einen offenen Alarm bestätigt. |
+| **Alarme** | Alarme sind eingeschaltet, können aber nicht gesendet werden, die KNX-Sensoren haben keine Verbindung, oder noch niemand hat einen offenen Alarm bestätigt. |
 | **Updates** | Eine neue Version ist verfügbar. |
 
 ## Gateway und Geräte
@@ -81,9 +82,33 @@ zu prüfen. Grau: ausgeschaltet oder nicht bekannt.
   bei. Starte es, nachdem Du im Gateway einen Raum oder ein Gerät hinzugefügt
   oder umbenannt hast. Es dauert ein bis zwei Minuten. SONOS-Favoriten können
   dazugenommen werden.
+- **KNX-Schnittstelle**: eine zweite Verbindung neben Deinem Gateway, direkt zu KNX, siehe
+  [unten](#knx-schnittstelle). Mit einem reinen KNX-Gateway (all-KNX) gibt es die Karte
+  nicht: Es ist selbst mit KNX verbunden.
 - **Typ ändern**: wechselt zu einem anderen Gateway-Typ.
 - **Einstellungen vergessen**: löscht die Einstellungen aller Gateways (Adressen,
   Benutzernamen, Passwörter).
+
+### KNX-Schnittstelle
+
+Mit einem Gateway, das nicht all-KNX ist, zum Beispiel einem Jung SVS oder einem Gira X1,
+kann der Maestro KNX zusätzlich direkt hören. Dann können
+
+- KNX-Sensoren, zum Beispiel Wassersensoren, [Alarme](#alarme) auslösen und
+- [Routinen](#automatisierungen) auf eine KNX-Gruppenadresse reagieren.
+
+Sprachbefehle laufen weiterhin über Dein Gateway.
+
+Trage die IP-Adresse einer KNX-IP-Schnittstelle ein und schalte **Eine KNX-Schnittstelle
+verwenden** ein. Es darf dieselbe Adresse wie die des Gateways sein, wenn das Gateway auch
+eine KNX-IP-Schnittstelle ist. Nach einigen Sekunden steht der Status auf **Verbunden**.
+Wenn nicht:
+
+| Status | Was zu tun ist |
+| ------------- | ------------------------------ |
+| Nicht erreichbar | Prüfe die IP-Adresse und ob die Schnittstelle eingeschaltet ist. KNX Secure wird nicht unterstützt. |
+| Keine freie Verbindung | Eine KNX-IP-Schnittstelle bedient nur wenige Geräte oder Programme gleichzeitig. Schließe eines davon, zum Beispiel die ETS, oder verwende eine andere Schnittstelle. |
+| Der KNX-Dienst läuft nicht | Starte den Maestro neu. Bleibt es dabei, wende Dich an den Support. |
 
 ## Satelliten
 
@@ -123,7 +148,9 @@ In **Satellit Einstellungen**:
 
 **Standort-Einstellungen**: die nächstgelegene größere Stadt. Sie wird für das
 Wetter, für Sonnenaufgang und Sonnenuntergang und für Regeln und Routinen
-verwendet. **Ändern** öffnet die Suche nach einer Stadt.
+verwendet. **Ändern** öffnet die Suche nach einer Stadt. Starte danach **Trainieren
+neuer Wörter** (Seite [Gateway und Geräte](#gateway-und-geräte)): Dann versteht Aragon den
+Namen der Stadt auch in „Wie ist das Wetter in ...?“
 
 Einige Maestros wurden mit Valbonne, Frankreich als Standort ausgeliefert. Die
 Seite fragt dann, ob das stimmt: Klicke auf **Ja, das stimmt** oder
@@ -158,7 +185,7 @@ Boost kannst Du Befehle auch in anderen Sprachen sprechen.
   andere Sprache als die des Maestro gesprochen wird. Sie braucht AI Boost; dort
   wählst Du diese Sprache. Hier installierst, wählst und testest Du die Stimme
   dafür.
-- **ONLINE-STIMME**: eine natürliche Stimme von KugelAudio, nach Verbrauch
+- **ONLINE-STIMME**: eine natürliche Stimme von KugelAudio (jetzt elbic), nach Verbrauch
   bezahlt, mit Deinem eigenen API-Schlüssel. Alles, was der Maestro sagt, geht
   dann als Text an KugelAudio. **Verwenden** wählt eine Stimme für
   eine Sprache, **Testen** spielt sie ab.
@@ -231,8 +258,9 @@ die Polizei.
 | -------------------- | ------------------------------ |
 | **Alarmdienst** | Der Status und der Schalter **Alarme senden**. **Einstellungen prüfen** fragt Pushover und Gmail und sendet nichts; **Testnachricht senden** und **Notfall testen** gehen an alle Kontakte. |
 | **Kontakte** | Bis zu 10 Personen mit ihrem User Key von Pushover und, für Kopien, ihrer E-Mail-Adresse. Darunter: der Name des Zuhauses und die Sprache der Nachrichten. |
-| **Konten** | Der API Token von Pushover für den Maestro und, für E-Mails, ein Gmail-Konto mit App-Passwort. Nach dem Speichern zeigt die Seite sie nie wieder an. |
+| **Konten** | Der API Token von Pushover für den Maestro und, für E-Mails, ein Gmail-Konto mit App-Passwort. Nach dem Speichern zeigt die Seite sie nie wieder an. Darunter: weitere E-Mail-Adressen, an die Routinen schreiben dürfen. |
 | **Was einen Alarm auslöst** | Die Priorität jeder Alarmart: **Aus**, **Normal**, **Hoch** oder **Notfall**. Eine Änderung wird sofort gespeichert. |
+| **KNX-Sensoren** | Sensoren, die einen Alarm auslösen, zum Beispiel Wassersensoren: Name, Gruppenadresse und Priorität. **Wert lesen** zeigt, was ein Sensor gerade meldet. Braucht ein reines KNX-Gateway (all-KNX) oder eine [KNX-Schnittstelle](#knx-schnittstelle). |
 | **Letzte Alarme** | Die letzten zehn Alarme und wer sie bestätigt hat. |
 
 Die [Anleitung zum Alarmdienst](../KI_Ressourcen/alarm-service-user-guide.de.md) erklärt
@@ -292,6 +320,8 @@ Updates und alles, was den Maestro selbst betrifft:
 | Die Log-Dateien holen | **System** → **Log-Dateien**. |
 | Eine Automatisierung anlegen | Mit AI Boost: **Aragon KI-Chat** oben. Ohne: **Automatisierungen**. |
 | Alarme auf dem Smartphone erhalten | **Alarme**, siehe [Anleitung zum Alarmdienst](../KI_Ressourcen/alarm-service-user-guide.de.md). |
+| Einen Alarm von einem Wassersensor oder einem anderen KNX-Sensor erhalten | **Alarme** → **KNX-Sensoren** → **Sensor hinzufügen**. |
+| Den Maestro neben einem anderen Gateway mit KNX verbinden | **Gateway und Geräte** → **KNX-Schnittstelle**. |
 | Den Maestro von unterwegs erreichen | **Fernzugriff** → **Fernzugriff aktivieren**. |
 | Das Zuhause per Chat steuern | **Aragon KI-Chat** oben (braucht AI Boost). |
 | Das Zuhause aus Claude oder ChatGPT steuern | **KI-Assistenten** → **ARAGON CONTROL MCP** und dort die **Einrichtungsanleitung**. |

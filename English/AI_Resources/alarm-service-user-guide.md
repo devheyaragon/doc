@@ -20,24 +20,23 @@ An emergency sounds again and again until somebody confirms it.
 - [Water and other KNX sensors](#water-and-other-knx-sensors)
 - [If something does not work](#if-something-does-not-work)
 - [Good to know](#good-to-know)
-- [For installers](#for-installers)
 
 ## What you need
 
-- **aragon-maestro 2.14.1** and **aragon-ai 2.3.26** or later.
+- **aragon-maestro 2.15.1** and **aragon-ai 2.3.32** or later.
 - **Pushover** on the phone of every person who should be alerted, and one API
   token: see [Setting Up Pushover](pushover-setup-guide.md).
 - Optional, for emails: a Gmail account with an app password, see
   [Setting Up Gmail](gmail-setup-guide.md).
-- For water and other KNX sensors: your installer, see
-  [Water and other KNX sensors](#water-and-other-knx-sensors).
+- For water and other KNX sensors: their group addresses, which your installer finds in the
+  ETS project, see [Water and other KNX sensors](#water-and-other-knx-sensors).
 
 ## What triggers an alarm
 
 | Event | Priority at first | Needed |
 |--------|---|-------|
 | **Help call**: someone says "help", and confirms it or does not answer | Emergency | Voice Application of 2026-12-19 or later |
-| **KNX sensor**, for example water | Emergency | all-KNX gateway with the Aragon KNX service |
+| **KNX sensor**, for example water | Emergency | a connection to KNX: an all-KNX gateway, or a KNX interface next to another gateway |
 | **Absence**: no movement for a long time although activity was expected | High | activity monitoring set up on the Maestro |
 | **Routine** with an alarm | as the routine says, otherwise High | AI Boost to create the routine |
 | **Unusual sound** | Off | Sound Event Detection |
@@ -134,6 +133,8 @@ Repeat the test from time to time, and when somebody has a new phone.
 | **Language of the messages** | English, German or French. It is separate from the language of the page |
 | **Pushover API token** | identifies your Maestro as the sender. One for the home |
 | **Gmail for emails** | the account that sends the copies of the alarms and the emails of routines. Can stay empty |
+| **Emails of routines** | other email addresses that routines may write to, up to 10, separated by commas. They get no alarms. Can stay empty |
+| **KNX sensors** | see [Water and other KNX sensors](#water-and-other-knx-sensors) |
 | **What raises an alarm** | the priority of each kind of alarm, see [What triggers an alarm](#what-triggers-an-alarm). **Routine** is an alarm of a routine that does not name a priority. A change is saved at once |
 
 At least one contact needs a user key. Email alone raises no alarm on a phone, and
@@ -152,7 +153,7 @@ In the Aragon chat you can create routines that send an alarm or an email:
   on the Aragon system."
 
 An alarm goes to all contacts. An email goes only to the email address of a contact,
-or to an address that your installer added, see [For installers](#for-installers).
+or to an address that you entered under **Accounts**, **Emails of routines**.
 More examples: [Aragon Routines](routines-user-guide.md#alarms-to-phones).
 
 - The same routine raises no second alarm within 10 minutes.
@@ -163,14 +164,47 @@ More examples: [Aragon Routines](routines-user-guide.md#alarms-to-phones).
 A KNX sensor can raise an alarm in two ways. Use only one of them for each sensor,
 otherwise every alarm comes twice.
 
-- **A routine** (see above), when Aragon knows the sensor from the gateway.
-- **The settings file on the Maestro**, with an all-KNX gateway. This is the safer
-  choice: it also notices a leak that began while the Maestro was restarting. The page
-  has no fields for these sensors yet, it only shows how many there are. Your installer
-  enters them, see [For installers](#for-installers).
+- **The page Alarms**, card **KNX sensors**. This is the safer choice: it also notices a
+  leak that began while the Maestro was restarting.
+- **A routine** (see above), when Aragon knows the sensor from an all-KNX gateway. Use it
+  when the alarm depends on something else, for example only at night.
 
-A sensor in the settings file raises one alarm until it is back to normal. Going back to
-normal does not stop an alarm that nobody has confirmed: somebody should have a look.
+### The connection to KNX
+
+With an all-KNX gateway, the connection is already there. With any other gateway, the
+Maestro needs a **KNX interface** next to it: open **Gateway and devices**, enter the IP
+address of a KNX IP interface under **KNX interface** and switch it on. The status should
+say **Connected**. KNX Secure is not supported.
+
+### Add a sensor
+
+1. Open **Alarms** and click **Add a sensor** under **KNX sensors**.
+2. **Name:** it appears in the alarm, for example "Water sensor cellar reports an alarm."
+3. **Group address:** the address on which the sensor reports, for example 4/1/12. It must
+   be an address with on/off values.
+4. Click **Read value** while the sensor is dry (or quiet), and compare:
+
+   | Answer | Meaning |
+   |----|-------|
+   | "No alarm." | right |
+   | "This would raise an alarm now." | the sensor works the other way round: choose **0 (inverted)** under **The sensor reports an alarm with** |
+   | "This address has no on/off values." | it is another address of the sensor, for example for its temperature |
+   | "No answer." | the address is wrong, or the sensor cannot be read: your installer can set the read flag in the ETS. You can save it anyway, but then a leak that began during a restart is only noticed when the sensor sends again |
+
+5. **Priority:** **Emergency** repeats until somebody confirms it.
+6. Click **Save**. It applies at once: a sensor that reports an alarm at this moment raises
+   it immediately.
+
+Up to 30 sensors are possible.
+
+### What happens
+
+A sensor raises one alarm until it is back to normal. Going back to normal does not stop
+an alarm that nobody has confirmed: somebody should have a look.
+
+When the connection to KNX is lost, the sensors cannot raise an alarm. The page **Alarms**
+then says so, and the tile **Alarms** on the **Overview** is yellow. Your contacts get no
+message about it.
 
 Test each sensor for real, for example with a damp cloth on the water sensor.
 
@@ -187,15 +221,16 @@ switched on but cannot be sent, or when nobody has confirmed an open alarm yet.
 | "Pushover refuses the API token" | enter the API token again. It is on the page of your application at pushover.net, the user key is another code |
 | "Google refuses the address or the app password" | create a new app password. It stops working when the Google password was changed |
 | "Alarms are sent, but emails are not" | check the Gmail settings |
+| "KNX is not connected: the KNX sensors cannot raise an alarm" | look at the KNX interface, or with an all-KNX gateway at the gateway, under **Gateway and devices**. The warning goes away by itself, usually within a minute after KNX is back |
 | "The alarm service is not running" | restart the Maestro. If it stays, contact support |
 | "The settings file on the Maestro has a mistake" | the file was changed by hand: ask your installer to correct it |
 | Everything OK, but the phone is silent | see [Setting Up Pushover, Step 3](pushover-setup-guide.md#step-3-make-sure-you-hear-an-emergency-at-night) |
 | Everything OK, but no message at all | check in Pushover that the phone is active and the trial has not ended |
-| Every alarm comes twice | your Pushover codes are also in the Node-RED flow (tab HOOKS, node "Token & Key"): remove them there. Or a sensor is in a routine and in the settings file |
+| Every alarm comes twice | your Pushover codes are also in the Node-RED flow (tab HOOKS, node "Token & Key"): remove them there. Or a sensor is in a routine and under **KNX sensors**: keep only one of them |
 | The email does not arrive | look in the spam folder |
 
 The system report in the Aragon chat also shows when something is wrong with the alarm
-service ("Is everything OK with the Maestro?"). If your daily report by email stops
+service or the KNX interface ("Is everything OK with the Maestro?"). If your daily report by email stops
 coming, ask there.
 
 ## Good to know
@@ -208,65 +243,3 @@ coming, ask there.
   with email through Google. Tell your contacts that you entered their data.
 - **Your codes** are stored on the Maestro in a file that only root can read.
 - **Turning it off:** switch off **Send alarms**.
-
-## For installers
-
-The page saves its settings in `/etc/aragon-alarm/config.json`. Two things are only in
-this file: KNX sensors and extra addresses for the emails of routines. Set up the page
-first, then log in to the Maestro as root and open the file:
-
-```
-nano /etc/aragon-alarm/config.json
-```
-
-**KNX sensors** (all-KNX gateway with the Aragon KNX service): one entry for each sensor
-under `knx`:
-
-```json
-"knx": [
-  {
-    "address": "1/2/3",
-    "name": "Water sensor kitchen",
-    "alarm_value": true,
-    "priority": "emergency"
-  },
-  {
-    "address": "1/2/4",
-    "name": "Water sensor cellar",
-    "alarm_value": true,
-    "priority": "emergency"
-  }
-]
-```
-
-- `address`: the group address on which the sensor reports, from ETS.
-- `name`: shown in the alarm, for example "Water sensor kitchen reports an alarm."
-- `alarm_value`: `true` if the sensor sends 1 in an alarm, `false` if it sends 0.
-- `priority`: `off`, `normal`, `high` or `emergency`.
-
-**Addresses for routines only:** `"email_only": ["service@example.com"]`. Routines may write
-to them, but they get no copies of the alarms.
-
-Every text stands in quotation marks. There is a comma between two entries, but none
-after the last one. Save with **Ctrl+O** and **Enter**, close with **Ctrl+X**. The
-settings apply within seconds. Then open the page **Alarms** and check that it shows no
-mistake: with a mistake in the file, the service uses the last correct settings only
-until the next restart, and the Maestro restarts every night. After that, no alarms are
-sent.
-
-Do not copy the file into emails or chats: it holds the codes.
-
-For support, also as root:
-
-```
-cd /opt/aragon-maestro/aragon-alarm
-venv/bin/python alarm_cmd.py check
-venv/bin/python alarm_cmd.py list
-venv/bin/python alarm_cmd.py report anna@example.com
-systemctl status aragon-alarm
-journalctl -u aragon-alarm -n 50
-```
-
-`check` and `list` show the same as the page. `report` sends the system report without a
-routine; it arrives within one to three minutes. Add `detailed` at the end for the report
-with every check.

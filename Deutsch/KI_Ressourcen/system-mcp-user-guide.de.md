@@ -30,7 +30,7 @@ Es gibt zwei Wege, ihn zu nutzen:
 | Änderungen | Sprachwechsel, Sprachtraining, gespeicherte AI-Boost-Einstellungen, Neustarts (und was sie ausgelöst hat), Anmeldungen, das letzte Update und was es geändert hat |
 | Leistung | CPU, Arbeitsspeicher, Auslagerung und Temperatur der letzten Stunden, und welches Programm eine Spitze verursacht hat |
 | Sprache | Wie viele Sprachbefehle an AI Boost gingen, wie schnell die Antworten kamen, Wiederholungen (nur Zahlen) |
-| KNX-Gateway | Gateway-Typ und Adresse, ob die Verbindung funktioniert, die Geräte und Räume, die Aragon davon geladen hat |
+| KNX-Gateway | Gateway-Typ und Adresse, ob die Verbindung funktioniert, die Geräte und Räume, die Aragon davon geladen hat; die KNX-Schnittstelle neben einem anderen Gateway |
 | Satelliten | Raum, Aktivierungswort, Firmware und Netzwerkverbindung jedes Satelliten; Satelliten, die der Maestro nicht findet |
 | Einrichtung | Die Schritte der Inbetriebnahme aus dem Handbuch, jeder mit dem Stand dieses Maestro, und der nächste Schritt |
 | Anleitungen | Aragons eigene Anleitungen und Videos, damit die Antwort Dich auf die richtige Seite verweisen kann |

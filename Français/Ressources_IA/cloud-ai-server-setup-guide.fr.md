@@ -141,3 +141,12 @@ expiré. » Le Maestro traite alors les commandes lui-même.
 | Activé, mais Aragon Control MCP n'est pas démarré | Le démarrer dans la section **Aragon Control MCP**. |
 | Activé, mais le service d'IA n'a pas pu être joint à l'instant | Vérifier la connexion Internet. Le Maestro fonctionne seul en attendant et réessaie plus tard. |
 | Ne répond pas | Redémarrer le Maestro. Si cela persiste, contacter votre installateur. |
+
+## « L'assistant est en cours de démarrage »
+
+« L'assistant est en cours de démarrage. Veuillez réessayer dans un instant. » : vous
+entendez cette phrase quand vous posez une question et que le service d'IA ne répond pas. La
+question va alors à la petite IA du Maestro lui-même. Après un redémarrage du Maestro, il
+lui faut quelques minutes avant sa première réponse. Elle se prépare en arrière-plan :
+attendez quelques minutes et posez de nouveau la question. Les commandes que le Maestro
+comprend lui-même fonctionnent tout le temps.

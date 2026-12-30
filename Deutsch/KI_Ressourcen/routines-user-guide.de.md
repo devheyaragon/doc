@@ -23,6 +23,7 @@ das Nennen der offenen Fenster brauchen aragon-ai 2.3.22; das Warten bis zum End
 Voice Application vom 24.12.2026 oder neuer. Ein Gerät wieder so einzustellen wie vorher, braucht aragon-ai 2.3.23.
 Zufällige Uhrzeiten, Zeiträume, Zählen und Wartezeiten über eine Stunde brauchen aragon-ai 2.3.25.
 Alarme aufs Smartphone und E-Mails brauchen aragon-ai 2.3.26 und aragon-maestro 2.11.0.
+KNX-Gruppenadressen mit einem Gateway, das nicht all-KNX ist, brauchen aragon-ai 2.3.32 und aragon-maestro 2.15.1.
 
 ## Inhalt
 
@@ -78,6 +79,8 @@ Alarme aufs Smartphone und E-Mails brauchen aragon-ai 2.3.26 und aragon-maestro 
   (all-KNX) mit dem Aragon-KNX-Dienst. Routinen, die zu einer Uhrzeit, bei
   Sonnenaufgang oder -untergang oder auf einen gesprochenen Satz laufen,
   funktionieren mit jedem Gateway.
+- Für Routinen auf eine **KNX-Gruppenadresse** mit einem anderen Gateway: eine
+  **KNX-Schnittstelle**, eingerichtet auf der Maestro-Seite unter **Gateway und Geräte**.
 
 ## Eine Routine erstellen
 
@@ -231,6 +234,9 @@ Stunden, die Du willst, zum Beispiel im Sommer und im Winter.
 oder Schalter reagiert, nicht auf Sprachbefehle, Apps oder andere Automationen.
 Ohne diesen Zusatz reagiert die Routine auf jede Änderung.
 
+Ein Neustart des Maestro ist keine Änderung: War das Fenster vorher offen und ist es danach
+noch offen, läuft „Wenn das Fenster geöffnet wird, …“ nicht noch einmal.
+
 ### Wenn ein Wert eine Schwelle überschreitet
 
 Für Sensoren und Dimmer: Temperatur, Helligkeit, Wind, die Stufe eines Dimmers.
@@ -260,6 +266,13 @@ einen Rollladen oder ein anderes Gerät beschreibst du stattdessen das Gerät
 selbst und braucht keine Adresse. Der Chat fragt nach der Gruppenadresse und
 ihrem Datenpunkttyp; der Installateur findet beide im ETS-Projekt. Eine
 Ein/Aus-Adresse braucht aragon-ai 2.3.8 oder neuer.
+
+„Erhält“ bedeutet, dass ein Wert an die Adresse gesendet wird, auch wenn es derselbe Wert
+wie vorher ist. Wird die Adresse nur gelesen, zum Beispiel mit **Wert lesen** auf der Seite
+**Alarme**, läuft die Routine nicht.
+
+Mit einem Gateway, das nicht all-KNX ist, braucht das eine KNX-Schnittstelle, siehe
+[Was Du brauchst](#was-du-brauchst).
 
 ### Auf einen eigenen gesprochenen Satz
 
@@ -597,7 +610,9 @@ Maestro: siehe
 ### E-Mails
 
 Dafür muss auf der Seite **Alarme** des Maestro Gmail eingerichtet sein. Eine Routine kann nur
-an die E-Mail-Adresse eines Kontakts schreiben, der dort steht: siehe [Aragon-Alarmdienst](alarm-service-user-guide.de.md).
+an die E-Mail-Adresse eines Kontakts schreiben, der dort steht, oder an eine Adresse unter
+**E-Mails aus Routinen**: siehe
+[Aragon-Alarmdienst](alarm-service-user-guide.de.md#alarme-und-e-mails-aus-routinen).
 
 - „Sende jeden Tag um 6 Uhr eine E-Mail an anna@example.com mit einem Bericht über
   Probleme des Aragon-Systems.“ Du erhältst eine kurze Zusammenfassung, auch wenn es
@@ -674,6 +689,9 @@ Routine.
 - **Noch nichts stellt das Gerät zurück**, oder noch nichts merkt sich den Wert:
   Die zweite von zwei zusammengehörenden Routinen fehlt noch. Speicherst Du
   beide, ist alles in Ordnung.
+- **KNX ist nicht verbunden**: Eine Routine auf eine Gruppenadresse läuft erst, wenn KNX
+  verbunden ist. Mit einem Gateway, das nicht all-KNX ist, richte zuerst die
+  KNX-Schnittstelle ein, siehe [Was Du brauchst](#was-du-brauchst).
 - **Eine ältere Voice Application**: Das Warten bis zum Ende des Gesprächs
   dauert dann immer die volle Zeit. Aktualisiere sie auf der Maestro-Seite.
 - **Ein Satz an die KI, während AI Boost aus ist**: Es würden nur die eigenen

@@ -5,7 +5,7 @@ where to find it. It is written for you and for AI assistants that answer
 questions about Aragon. The names in **bold** are the words shown on the page
 in English; the page also exists in German and French.
 
-It describes the page of Aragon Maestro 2.14.1 and later, with the menu at the
+It describes the page of Aragon Maestro 2.15.1 and later, with the menu at the
 left. If your page looks different, update Aragon first: menu **SYSTEM** →
 **About & Updates**, then the update button in the first line.
 
@@ -42,7 +42,7 @@ window.
 | Group | Page | What you find there |
 | ------------- | ------------- | ------------------------------ |
 | | **Overview** | The state of the most important parts at a glance |
-| **Home** | **Gateway and devices** | Connection to your smart home, new words, type of gateway |
+| **Home** | **Gateway and devices** | Connection to your smart home, new words, KNX interface, type of gateway |
 | | **Satellites** | Satellites and sound events |
 | | **Location and time** | City, time zone and time |
 | **Voice** | **Recognition** | What Aragon hears, language of the voice commands, fine-tuning |
@@ -64,10 +64,11 @@ that it is off or not known.
 | Tile | Yellow means |
 | ------------- | ------------------------------ |
 | **Gateway** | There is no connection to the gateway. |
+| **KNX interface** | The Maestro has no connection to the KNX interface. The tile is there only when the interface is switched on. |
 | **Satellites** | No satellite was found, or one of them needs a check, for example because it has no room. |
 | **Location** | No location is set, or it still has to be checked. |
 | **Language of the voice commands** | It is not the language of this page. This is fine if you want it so. |
-| **Alarms** | Alarms are switched on but cannot be sent, or nobody has confirmed an open alarm yet. |
+| **Alarms** | Alarms are switched on but cannot be sent, the KNX sensors have no connection, or nobody has confirmed an open alarm yet. |
 | **Updates** | A new version is available. |
 
 ## Gateway and devices
@@ -78,9 +79,32 @@ that it is off or not known.
 - **Train new words**: teaches Aragon the names of your rooms, devices and
   scenes. Run it after you add or rename a room or device in the gateway. It
   takes a minute or two. You can include SONOS favorites.
+- **KNX interface**: a second connection, straight to KNX, next to your gateway, see
+  [below](#knx-interface). The card is not there with an all-KNX gateway, which is
+  connected to KNX itself.
 - **Change the type**: switches to another type of gateway.
 - **Forget settings**: clears the settings of all gateways (addresses,
   user names, passwords).
+
+### KNX interface
+
+With a gateway that is not all-KNX, for example a Jung SVS or a Gira X1, the Maestro
+can also hear KNX directly. Then
+
+- KNX sensors, such as water sensors, can raise [alarms](#alarms), and
+- [routines](#automations) can react to a KNX group address.
+
+Voice commands still go through your gateway.
+
+Enter the IP address of a KNX IP interface and switch on **Use a KNX interface**. It may
+be the same address as that of the gateway, if the gateway is also a KNX IP interface.
+After a few seconds the status says **Connected**. If not:
+
+| Status | What to do |
+| ------------- | ------------------------------ |
+| Cannot be reached | Check the IP address, and that the interface is switched on. KNX Secure is not supported. |
+| No free connection | A KNX IP interface serves only a few devices or programs at the same time. Close one of them, for example the ETS, or use another interface. |
+| The KNX service is not running | Restart the Maestro. If it stays, contact support. |
 
 ## Satellites
 
@@ -118,7 +142,9 @@ In **Satellite Settings**:
 
 **Location Settings**: the nearest larger city. It is used for the weather, for
 sunrise and sunset, and for rules and routines. **Change** opens the
-search for a city.
+search for a city. Afterwards, run **Train new words** (page
+[Gateway and devices](#gateway-and-devices)): then Aragon also understands the name of
+the city in "What's the weather in ...?"
 
 Some Maestros were delivered with Valbonne, France as their location. The page
 then asks whether it is right: click **Yes, this is correct**, or change it.
@@ -151,7 +177,7 @@ spoken in other languages too.
 - **Voice of the language spoken at home**: for homes that speak another
   language than the Maestro's. It needs AI Boost, where you choose that
   language. Here you install, choose and test the voice for it.
-- **ONLINE VOICE**: a natural voice from KugelAudio, paid by use, with
+- **ONLINE VOICE**: a natural voice from KugelAudio (now called elbic), paid by use, with
   your own API key. Everything the Maestro says is then sent to KugelAudio as
   text. **Use** chooses a voice for a language,
   **Test** plays it.
@@ -220,8 +246,9 @@ the police.
 | ------------- | ------------------------------ |
 | **Alarm service** | The status and the switch **Send alarms**. **Check the settings** asks Pushover and Gmail and sends nothing; **Send a test message** and **Test an emergency** go to all contacts. |
 | **Contacts** | Up to 10 people, with their Pushover user key and, for copies, their email address. Below: the name of the home and the language of the messages. |
-| **Accounts** | The Pushover API token of the Maestro and, for emails, a Gmail account with an app password. The page never shows them again after you saved them. |
+| **Accounts** | The Pushover API token of the Maestro and, for emails, a Gmail account with an app password. The page never shows them again after you saved them. Below: other email addresses that routines may write to. |
 | **What raises an alarm** | The priority of each kind of alarm: **Off**, **Normal**, **High** or **Emergency**. A change is saved at once. |
+| **KNX sensors** | Sensors that raise an alarm, for example water sensors: name, group address and priority. **Read value** shows what a sensor reports now. Needs an all-KNX gateway or a [KNX interface](#knx-interface). |
 | **Last alarms** | The last ten alarms and who confirmed them. |
 
 The [Alarm Service guide](../AI_Resources/alarm-service-user-guide.md) explains every
@@ -279,6 +306,8 @@ Updates, and everything about the Maestro itself:
 | Get the log files | **System** → **Logfiles**. |
 | Make an automation | With AI Boost: **Aragon AI Chat** at the top. Without: **Automations**. |
 | Get alarms on the phone | **Alarms**, see the [Alarm Service guide](../AI_Resources/alarm-service-user-guide.md). |
+| Get an alarm from a water sensor or another KNX sensor | **Alarms** → **KNX sensors** → **Add a sensor**. |
+| Connect the Maestro to KNX next to another gateway | **Gateway and devices** → **KNX interface**. |
 | Reach the Maestro from away | **Remote access** → **Enable Remote Connection**. |
 | Control the home by chat | **Aragon AI Chat** at the top (needs AI Boost). |
 | Control the home from Claude or ChatGPT | **AI assistants** → **ARAGON CONTROL MCP**, and its **Setup Guide**. |

@@ -29,7 +29,7 @@ There are two ways to use it:
 | Changes | Language switches, voice training, AI Boost settings saved, reboots (and what started them), sign-ins, the last update and what it changed |
 | Performance | CPU, memory, swap and temperature over the last hours, and which program caused a peak |
 | Speech | How many voice commands went to AI Boost, how fast the answers came, retries (counts only) |
-| KNX gateway | Gateway type and address, whether the connection works, the devices and rooms Aragon loaded from it |
+| KNX gateway | Gateway type and address, whether the connection works, the devices and rooms Aragon loaded from it; the KNX interface next to another gateway |
 | Satellites | Each satellite's room, wake word, firmware and network connection; satellites the Maestro cannot find |
 | Setup | The setup steps of the user guide, each with this Maestro's status, and the next step to do |
 | Guides | Aragon's own guides and videos, so the answer can point you to the right page |

@@ -21,16 +21,16 @@ confirme.
 - [Capteurs d'eau et autres capteurs KNX](#capteurs-deau-et-autres-capteurs-knx)
 - [Si quelque chose ne fonctionne pas](#si-quelque-chose-ne-fonctionne-pas)
 - [Bon à savoir](#bon-à-savoir)
-- [Pour les installateurs](#pour-les-installateurs)
 
 ## Ce dont vous avez besoin
 
-- **aragon-maestro 2.14.1** et **aragon-ai 2.3.26** ou plus récent.
+- **aragon-maestro 2.15.1** et **aragon-ai 2.3.32** ou plus récent.
 - **Pushover** sur le téléphone de chaque personne à alerter, et un API Token : voir
   [Configurer Pushover](pushover-setup-guide.fr.md).
 - Facultatif, pour les e-mails : un compte Gmail avec un mot de passe d'application, voir
   [Configurer Gmail](gmail-setup-guide.fr.md).
-- Pour les capteurs d'eau et les autres capteurs KNX : votre installateur, voir
+- Pour les capteurs d'eau et les autres capteurs KNX : leurs adresses de groupe, que votre
+  installateur trouve dans le projet ETS, voir
   [Capteurs d'eau et autres capteurs KNX](#capteurs-deau-et-autres-capteurs-knx).
 
 ## Ce qui déclenche une alarme
@@ -38,7 +38,7 @@ confirme.
 | Événement | Priorité au départ | Condition |
 |--------|----|-------|
 | **Appel à l'aide** : quelqu'un dit « aide » et le confirme, ou ne répond pas | Urgence | Voice Application du 19/12/2026 ou plus récente |
-| **Capteur KNX**, par exemple d'eau | Urgence | passerelle entièrement KNX (all-KNX) avec le service KNX Aragon |
+| **Capteur KNX**, par exemple d'eau | Urgence | une connexion à KNX : une passerelle entièrement KNX (all-KNX), ou une interface KNX à côté d'une autre passerelle |
 | **Absence** : aucun mouvement depuis longtemps alors qu'une activité était attendue | Haute | surveillance de l'activité configurée sur le Maestro |
 | **Routine** avec une alarme | comme dans la routine, sinon Haute | AI Boost pour créer la routine |
 | **Son inhabituel** | Désactivé | détection des sons |
@@ -138,6 +138,8 @@ Refaites le test de temps en temps, et quand quelqu'un a un nouveau téléphone.
 | **Langue des messages** | anglais, allemand ou français. Elle est indépendante de la langue de la page |
 | **API Token de Pushover** | identifie votre Maestro comme expéditeur. Un seul pour la maison |
 | **Gmail pour les e-mails** | le compte qui envoie les copies des alarmes et les e-mails des routines. Peut rester vide |
+| **E-mails des routines** | d'autres adresses e-mail auxquelles les routines peuvent écrire, 10 au maximum, séparées par des virgules. Elles ne reçoivent pas d'alarmes. Peut rester vide |
+| **Capteurs KNX** | voir [Capteurs d'eau et autres capteurs KNX](#capteurs-deau-et-autres-capteurs-knx) |
 | **Ce qui déclenche une alarme** | la priorité de chaque type d'alarme, voir [Ce qui déclenche une alarme](#ce-qui-déclenche-une-alarme). **Routine** est une alarme d'une routine qui n'indique pas de priorité. Une modification est enregistrée aussitôt |
 
 Au moins un contact a besoin d'une User Key. L'e-mail seul ne déclenche pas d'alarme sur
@@ -156,8 +158,7 @@ Dans le chat Aragon, vous pouvez créer des routines qui envoient une alarme ou 
   du système Aragon. »
 
 Une alarme va à tous les contacts. Un e-mail ne va qu'à l'adresse e-mail d'un contact,
-ou à une adresse ajoutée par votre installateur, voir
-[Pour les installateurs](#pour-les-installateurs).
+ou à une adresse que vous avez saisie sous **Comptes**, **E-mails des routines**.
 Plus d'exemples : [Aragon Routines](routines-user-guide.fr.md#alarmes-sur-le-téléphone).
 
 - La même routine ne déclenche pas de deuxième alarme dans les 10 minutes.
@@ -168,16 +169,49 @@ Plus d'exemples : [Aragon Routines](routines-user-guide.fr.md#alarmes-sur-le-té
 Un capteur KNX peut déclencher une alarme de deux façons. N'en utilisez qu'une par capteur,
 sinon chaque alarme arrive deux fois.
 
-- **Une routine** (voir plus haut), si Aragon connaît le capteur par la passerelle.
-- **Le fichier de réglages sur le Maestro**, avec une passerelle entièrement KNX (all-KNX).
-  C'est le choix le plus sûr : il remarque aussi une fuite qui a commencé pendant un
-  redémarrage du Maestro. La page n'a pas encore de champs pour ces capteurs, elle affiche
-  seulement leur nombre. Votre installateur les saisit, voir
-  [Pour les installateurs](#pour-les-installateurs).
+- **La page Alarmes**, carte **Capteurs KNX**. C'est le choix le plus sûr : une fuite qui a
+  commencé pendant un redémarrage du Maestro est aussi remarquée.
+- **Une routine** (voir plus haut), si Aragon connaît le capteur par une passerelle
+  entièrement KNX (all-KNX). Utilisez-la si l'alarme dépend d'autre chose, par exemple
+  seulement la nuit.
 
-Un capteur du fichier de réglages déclenche une seule alarme jusqu'à son retour à la
-normale. Ce retour n'arrête pas une alarme que personne n'a confirmée : quelqu'un doit
-aller voir.
+### La connexion à KNX
+
+Avec une passerelle entièrement KNX (all-KNX), la connexion existe déjà. Avec toute autre
+passerelle, il faut au Maestro une **interface KNX** à côté : ouvrez **Passerelle et
+appareils**, saisissez sous **Interface KNX** l'adresse IP d'une interface KNX IP et
+activez-la. L'état doit être **Connecté**. KNX Secure n'est pas pris en charge.
+
+### Ajouter un capteur
+
+1. Ouvrez **Alarmes** et cliquez sur **Ajouter un capteur** sous **Capteurs KNX**.
+2. **Nom :** il figure dans l'alarme, par exemple « Capteur d'eau cave signale une
+   alarme. »
+3. **Adresse de groupe :** l'adresse sur laquelle le capteur envoie son état, par exemple
+   4/1/12. Ce doit être une adresse avec des valeurs marche/arrêt.
+4. Cliquez sur **Lire la valeur** tant que le capteur est sec (ou au repos), et comparez :
+
+   | Réponse | Signification |
+   |----|-------|
+   | « Pas d'alarme. » | c'est juste |
+   | « Cela déclencherait une alarme maintenant. » | le capteur fonctionne à l'inverse : choisissez **0 (inversé)** sous **Le capteur signale une alarme avec** |
+   | « Cette adresse n'a pas de valeurs marche/arrêt. » | c'est une autre adresse du capteur, par exemple pour sa température |
+   | « Pas de réponse. » | l'adresse est fausse, ou le capteur ne peut pas être lu : votre installateur peut activer le drapeau de lecture dans l'ETS. Vous pouvez quand même enregistrer, mais une fuite qui a commencé pendant un redémarrage n'est alors remarquée que lorsque le capteur envoie de nouveau |
+
+5. **Priorité :** **Urgence** se répète jusqu'à ce que quelqu'un confirme.
+6. Cliquez sur **Enregistrer**. Le réglage s'applique aussitôt : un capteur qui signale une
+   alarme à ce moment la déclenche immédiatement.
+
+30 capteurs sont possibles au maximum.
+
+### Ce qui se passe
+
+Un capteur déclenche une seule alarme jusqu'à son retour à la normale. Ce retour n'arrête
+pas une alarme que personne n'a confirmée : quelqu'un doit aller voir.
+
+Si la connexion à KNX est interrompue, les capteurs ne peuvent pas déclencher d'alarme. La
+page **Alarmes** l'indique alors, et la tuile **Alarmes** de l'**Aperçu** est jaune. Vos
+contacts ne reçoivent pas de message à ce sujet.
 
 Testez chaque capteur pour de vrai, par exemple avec un chiffon humide sur le capteur
 d'eau.
@@ -196,15 +230,16 @@ en cours.
 | « Pushover refuse l'API Token » | saisissez de nouveau l'API Token. Il se trouve sur la page de votre application sur pushover.net, la User Key est un autre code |
 | « Google refuse l'adresse ou le mot de passe d'application » | créez un nouveau mot de passe d'application. Il cesse de fonctionner quand le mot de passe Google a été changé |
 | « Les alarmes sont envoyées, mais pas les e-mails » | vérifiez les réglages de Gmail |
+| « KNX n'est pas connecté : les capteurs KNX ne peuvent pas déclencher d'alarme » | regardez sous **Passerelle et appareils** l'interface KNX, ou la passerelle si elle est entièrement KNX. L'avertissement disparaît de lui-même, en général moins d'une minute après le retour de KNX |
 | « Le service d'alarme ne fonctionne pas » | redémarrez le Maestro. Si cela persiste, contactez l'assistance |
 | « Le fichier de réglages sur le Maestro contient une erreur » | le fichier a été modifié à la main : demandez à votre installateur de le corriger |
 | Tout est OK, mais le téléphone reste muet | voir [Configurer Pushover, étape 3](pushover-setup-guide.fr.md#étape-3-entendre-une-urgence-même-la-nuit) |
 | Tout est OK, mais aucun message n'arrive | vérifiez dans Pushover que le téléphone est actif et que l'essai n'est pas terminé |
-| Chaque alarme arrive deux fois | vos codes Pushover sont aussi dans le flow Node-RED (onglet HOOKS, nœud « Token & Key ») : supprimez-les à cet endroit. Ou un capteur est dans une routine et dans le fichier de réglages |
+| Chaque alarme arrive deux fois | vos codes Pushover sont aussi dans le flow Node-RED (onglet HOOKS, nœud « Token & Key ») : supprimez-les à cet endroit. Ou un capteur est dans une routine et sous **Capteurs KNX** : n'en gardez qu'un des deux |
 | L'e-mail n'arrive pas | regardez dans le dossier spam |
 
 Le rapport du système dans le chat Aragon indique aussi quand quelque chose ne va pas avec le
-service d'alarme (« Est-ce que tout va bien avec le Maestro ? »). Si votre rapport quotidien
+service d'alarme ou l'interface KNX (« Est-ce que tout va bien avec le Maestro ? »). Si votre rapport quotidien
 par e-mail n'arrive plus, posez-y la question.
 
 ## Bon à savoir
@@ -217,67 +252,3 @@ par e-mail n'arrive plus, posez-y la question.
   l'e-mail par Google. Dites à vos contacts que vous avez saisi leurs données.
 - **Vos codes** sont sur le Maestro dans un fichier que seul root peut lire.
 - **Désactiver :** désactivez **Envoyer les alarmes**.
-
-## Pour les installateurs
-
-La page enregistre ses réglages dans `/etc/aragon-alarm/config.json`. Deux choses ne sont
-que dans ce fichier : les capteurs KNX et des adresses supplémentaires pour les e-mails des
-routines. Configurez d'abord la page, puis connectez-vous au Maestro en tant que root et
-ouvrez le fichier :
-
-```
-nano /etc/aragon-alarm/config.json
-```
-
-**Capteurs KNX** (passerelle entièrement KNX avec le service KNX Aragon) : un élément par
-capteur sous `knx` :
-
-```json
-"knx": [
-  {
-    "address": "1/2/3",
-    "name": "Capteur d'eau cuisine",
-    "alarm_value": true,
-    "priority": "emergency"
-  },
-  {
-    "address": "1/2/4",
-    "name": "Capteur d'eau cave",
-    "alarm_value": true,
-    "priority": "emergency"
-  }
-]
-```
-
-- `address` : l'adresse de groupe sur laquelle le capteur envoie son état, dans ETS.
-- `name` : affiché dans l'alarme, par exemple « Capteur d'eau cuisine signale une
-  alarme. »
-- `alarm_value` : `true` si le capteur envoie 1 en cas d'alarme, `false` s'il envoie 0.
-- `priority` : `off`, `normal`, `high` ou `emergency`.
-
-**Adresses seulement pour les routines :** `"email_only": ["service@example.com"]`. Les
-routines peuvent leur écrire, mais elles ne reçoivent pas de copies des alarmes.
-
-Chaque texte est entre guillemets droits (`"`). Il y a une virgule entre deux éléments,
-mais aucune après le dernier. Enregistrez avec **Ctrl+O** et **Entrée**, fermez avec
-**Ctrl+X**. Les réglages s'appliquent en quelques secondes. Ouvrez ensuite la page
-**Alarmes** et vérifiez qu'elle n'affiche pas d'erreur : avec une erreur dans le fichier, le
-service n'utilise les derniers réglages corrects que jusqu'au prochain redémarrage, et le
-Maestro redémarre chaque nuit. Ensuite, aucune alarme n'est envoyée.
-
-Ne copiez pas ce fichier dans des e-mails ou des chats : il contient les codes.
-
-Pour l'assistance, également en tant que root :
-
-```
-cd /opt/aragon-maestro/aragon-alarm
-venv/bin/python alarm_cmd.py check
-venv/bin/python alarm_cmd.py list
-venv/bin/python alarm_cmd.py report anna@example.com
-systemctl status aragon-alarm
-journalctl -u aragon-alarm -n 50
-```
-
-`check` et `list` affichent la même chose que la page. `report` envoie le rapport du système
-sans routine ; il arrive en une à trois minutes. Ajoutez `detailed` à la fin pour le rapport
-avec chaque contrôle.

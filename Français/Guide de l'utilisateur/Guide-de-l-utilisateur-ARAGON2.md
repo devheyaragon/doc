@@ -85,7 +85,7 @@ Toute combinaison de WL et de Satellite PoE est possible. Tous les appareils Ara
 - La reconnaissance et l'évaluation de la parole se font sur l'appareil
 - Aucun compte Internet, aucune "compétence" n'a besoin d'être activée
 - Tant que les deux services en ligne facultatifs sont désactivés, ce qui est dit n'est ni transmis ni enregistré : ce qui est dit à la maison reste à la maison
-- Facultatif : avec **AI Boost**, les commandes qu'Aragon ne comprend pas lui-même sont envoyées, sous forme d'enregistrement, à un service d'IA à Paris (Scaleway) ; avec **Toujours utiliser AI Boost**, toutes les commandes le sont. Avec la **voix en ligne**, tout ce que dit Aragon est envoyé sous forme de texte à KugelAudio. Les deux restent désactivés jusqu'à ce que vous les activiez avec votre propre clé API
+- Facultatif : avec **AI Boost**, les commandes qu'Aragon ne comprend pas lui-même sont envoyées, sous forme d'enregistrement, à un service d'IA à Paris (Scaleway) ; avec **Toujours utiliser AI Boost**, toutes les commandes le sont. Avec la **voix en ligne**, tout ce que dit Aragon est envoyé sous forme de texte à KugelAudio (maintenant elbic). Les deux restent désactivés jusqu'à ce que vous les activiez avec votre propre clé API
 
 ## Flexibilité
 
@@ -272,6 +272,10 @@ Le saut de titre ne fonctionne qu'avec une playlist en cours
 |[SVS by Jung](#svs)|Supporte le contrôle du Smart Visu Server de Jung par la voix|
 |LUXORliving by Theben|Supporte le contrôle et l'interrogation d'une installation LUXORliving de Theben par la voix (installation KNX sans ETS)|
 |Option ENOCEAN|Cette option permet en plus de l'une des passerelles standard définies ci-dessus l'utilisation de capteurs et d'acteurs qui supportent la norme Enocean|
+
+**Interface KNX à côté d'une passerelle :** Avec toutes les passerelles sauf all-KNX, l'Aragon Master peut en plus être connecté lui-même à KNX, par une interface KNX IP. Des capteurs KNX peuvent alors déclencher des alarmes sur le téléphone, et des routines peuvent réagir à une adresse de groupe. Les appareils pour les commandes vocales viennent toujours de la passerelle. Elle se configure dans le menu **Passerelle et appareils** sous **Interface KNX**.
+
+En savoir plus : [Guide de l'interface utilisateur, Interface KNX](ui-guide.fr.md#interface-knx)
 
 ***
 
@@ -502,7 +506,7 @@ Après avoir effectué des modifications, celles-ci doivent être appliquées en
 
 Les noms ainsi définis doivent encore être entraînés par ARAGON. Cela se fait via le menu **Passerelle et appareils** → **Apprentissage de nouveaux mots**.
 
-> **IMPORTANT :** Veuillez sauvegarder ces paramètres de manière permanente dans le cadre de la documentation du projet. Bien qu'ils soient stockés de manière "non volatile" dans l'appareil, ils seront écrasés si l'application vocale est réinstallée (menu **Système**). Le fichier peut être sauvegardé via le lien **"Download active gatewayDescriptionFile.json"** qui se trouve sous le bouton **"SAVE AND APPLY"**.
+> **IMPORTANT :** Veuillez sauvegarder ces paramètres de manière permanente dans le cadre de la documentation du projet. Ils sont stockés de manière "non volatile" dans l'appareil et sont conservés si l'application vocale est réinstallée, mais une réinitialisation complète de Node-RED (menu **Système**) peut les effacer. Le fichier peut être sauvegardé via le lien **"Download active gatewayDescriptionFile.json"** qui se trouve sous le bouton **"SAVE AND APPLY"**.
 
 L'éditeur GDF affiche l'image de la déclaration de variable active. Le fichier GDF sauvegardé peut être copié dans le nœud "German", permettant ainsi une restauration.
 

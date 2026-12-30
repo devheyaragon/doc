@@ -141,3 +141,11 @@ möglicherweise abgelaufen.“ Der Maestro verarbeitet die Befehle dann selbst.
 | Ein, aber Aragon Control MCP läuft nicht | Im Abschnitt **Aragon Control MCP** starten. |
 | Ein, aber der KI-Dienst war gerade nicht erreichbar | Internetverbindung prüfen. Der Maestro arbeitet inzwischen selbst und versucht es später erneut. |
 | Antwortet nicht | Maestro neu starten. Bleibt es so, wenden Sie sich an Ihren Installateur. |
+
+## „Der Assistent startet gerade“
+
+„Der Assistent startet gerade. Bitte versuchen Sie es gleich erneut.“ hören Sie, wenn Sie
+eine Frage stellen und der KI-Dienst nicht antwortet. Die Frage geht dann an die kleine KI
+auf dem Maestro selbst. Nach einem Neustart des Maestro braucht sie einige Minuten bis zur
+ersten Antwort. Sie macht sich im Hintergrund bereit: Warten Sie einige Minuten und fragen
+Sie noch einmal. Befehle, die der Maestro selbst versteht, funktionieren die ganze Zeit.

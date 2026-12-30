@@ -20,7 +20,8 @@ missing, need aragon-ai 2.3.19 or later. The wake word as a trigger, "any window
 open windows need aragon-ai 2.3.22; waiting until the conversation is over also needs the Voice Application of
 2026-12-24 or later. Setting a device back to how it was before needs aragon-ai 2.3.23. Random times,
 periods, counting and waits of more than one hour need aragon-ai 2.3.25. Alarms to phones and emails need
-aragon-ai 2.3.26 and aragon-maestro 2.11.0.
+aragon-ai 2.3.26 and aragon-maestro 2.11.0. KNX group addresses with a gateway that is not all-KNX need
+aragon-ai 2.3.32 and aragon-maestro 2.15.1.
 
 ## Contents
 
@@ -76,6 +77,8 @@ aragon-ai 2.3.26 and aragon-maestro 2.11.0.
   a temperature, a window contact): an all-KNX gateway with the Aragon KNX
   service. Routines that run at a time, at sunrise or sunset, or on a spoken
   phrase work with every gateway.
+- For routines on a **KNX group address** with another gateway: a **KNX interface**, set
+  up on the Maestro page under **Gateway and devices**.
 
 ## Making a routine
 
@@ -218,6 +221,9 @@ want, for example in summer and winter.
 button or switch, not to voice commands, apps or other automations. Without it,
 the routine reacts to every change.
 
+A restart of the Maestro is not a change: when the window was open before and is still
+open afterwards, "When the window opens, ..." does not run again.
+
 ### When a value crosses a level
 
 For sensors and dimmers: temperature, brightness, wind, a dimmer's level.
@@ -244,6 +250,13 @@ describe the device instead ("When the Sofa light is turned on, ..."): the chat
 watches the device itself and does not need an address. The chat asks for the
 group address and its data point type; the installer finds them in the ETS
 project. An on/off address needs aragon-ai 2.3.8 or later.
+
+"Receives" means that a value is sent to the address, also when it is the same value as
+before. When the address is only read, for example with **Read value** on the page
+**Alarms**, the routine does not run.
+
+With a gateway that is not all-KNX, this needs a KNX interface, see
+[What you need](#what-you-need).
 
 ### On a spoken phrase of your own
 
@@ -557,7 +570,8 @@ Maestro: see
 ### Emails
 
 These need Gmail to be set up on the page **Alarms** of the Maestro. A routine can only write
-to the email address of a contact there: see [Aragon Alarm Service](alarm-service-user-guide.md).
+to the email address of a contact there, or to an address under **Emails of routines**: see
+[Aragon Alarm Service](alarm-service-user-guide.md#alarms-and-emails-from-routines).
 
 - "Every day at 6:00, send an email to anna@example.com with a report of any
   issues on the Aragon system." You get a short summary, also when there are no
@@ -627,6 +641,9 @@ A change goes through the same preview and "yes" as a new routine.
 - **Nothing sets the device back yet**, or nothing remembers it yet: the second
   of two routines that belong together is still missing. If you save both, all
   is well.
+- **KNX is not connected**: a routine on a group address does not run until it is. With a
+  gateway that is not all-KNX, set up the KNX interface first, see
+  [What you need](#what-you-need).
 - **An older Voice Application**: waiting until the conversation is over then
   always takes the full time. Update it on the Maestro page.
 - **A sentence for the AI while AI Boost is off**: only the Maestro's own

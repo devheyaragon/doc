@@ -29,7 +29,7 @@ Il y a deux façons de l'utiliser :
 | Changements | Changements de langue, entraînement vocal, réglages d'AI Boost enregistrés, redémarrages (et leur cause), connexions, la dernière mise à jour et ce qu'elle a changé |
 | Performances | Processeur, mémoire, swap et température des dernières heures, et le programme à l'origine d'un pic |
 | Parole | Nombre de commandes vocales envoyées à AI Boost, rapidité des réponses, nouvelles tentatives (nombres uniquement) |
-| Passerelle KNX | Type et adresse de la passerelle, état de la connexion, les appareils et pièces qu'Aragon en a chargés |
+| Passerelle KNX | Type et adresse de la passerelle, état de la connexion, les appareils et pièces qu'Aragon en a chargés ; l'interface KNX à côté d'une autre passerelle |
 | Satellites | Pièce, mot d'activation, firmware et connexion réseau de chaque satellite ; les satellites que le Maestro ne trouve pas |
 | Mise en service | Les étapes de mise en service du guide de l'utilisateur, chacune avec l'état de ce Maestro, et la prochaine étape |
 | Guides | Les guides et vidéos d'Aragon, pour que la réponse vous renvoie à la bonne page |

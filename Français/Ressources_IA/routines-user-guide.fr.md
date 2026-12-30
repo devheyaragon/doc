@@ -22,7 +22,8 @@ Le mot d'activation comme déclencheur, « une fenêtre est ouverte » et l'anno
 aragon-ai 2.3.22 ; attendre la fin de la conversation nécessite aussi la Voice Application du 24/12/2026 ou plus
 récente. Remettre un appareil comme avant nécessite aragon-ai 2.3.23. Les heures au hasard, les périodes, le comptage
 et les attentes de plus d'une heure nécessitent aragon-ai 2.3.25. Les alarmes sur le téléphone et les e-mails
-nécessitent aragon-ai 2.3.26 et aragon-maestro 2.11.0.
+nécessitent aragon-ai 2.3.26 et aragon-maestro 2.11.0. Les adresses de groupe KNX avec une passerelle qui n'est
+pas entièrement KNX nécessitent aragon-ai 2.3.32 et aragon-maestro 2.15.1.
 
 ## Sommaire
 
@@ -79,6 +80,8 @@ nécessitent aragon-ai 2.3.26 et aragon-maestro 2.11.0.
   passerelle tout-KNX (all-KNX) avec le service KNX d'Aragon. Les routines qui
   s'exécutent à une heure, au lever ou au coucher du soleil, ou sur une phrase
   prononcée fonctionnent avec toutes les passerelles.
+- Pour les routines sur une **adresse de groupe KNX** avec une autre passerelle : une
+  **interface KNX**, configurée sur la page du Maestro sous **Passerelle et appareils**.
 
 ## Créer une routine
 
@@ -234,6 +237,9 @@ qu'au bouton-poussoir ou à l'interrupteur, pas aux commandes vocales, aux
 applications ou aux autres automatisations. Sans cette précision, la routine
 réagit à chaque changement.
 
+Un redémarrage du Maestro n'est pas un changement : si la fenêtre était ouverte avant et
+l'est encore après, « Quand la fenêtre s'ouvre, … » ne s'exécute pas de nouveau.
+
 ### Quand une valeur franchit un seuil
 
 Pour les capteurs et les variateurs : température, luminosité, vent, niveau
@@ -263,6 +269,13 @@ est allumée, … ») : le chat surveille l'appareil lui-même et n'a pas besoin
 d'adresse. Le chat demande l'adresse de groupe et son type de point de données
 (DPT) ; l'installateur les trouve dans le projet ETS. Une adresse marche/arrêt
 nécessite aragon-ai 2.3.8 ou plus récent.
+
+« Reçoit » signifie qu'une valeur est envoyée à l'adresse, même si c'est la même valeur
+qu'avant. Si l'adresse est seulement lue, par exemple avec **Lire la valeur** sur la page
+**Alarmes**, la routine ne s'exécute pas.
+
+Avec une passerelle qui n'est pas entièrement KNX, il faut une interface KNX, voir
+[Ce dont vous avez besoin](#ce-dont-vous-avez-besoin).
 
 ### Sur une phrase prononcée de votre choix
 
@@ -604,7 +617,8 @@ voir
 ### E-mails
 
 Gmail doit être configuré sur la page **Alarmes** du Maestro. Une routine ne peut écrire qu'à
-l'adresse e-mail d'un contact de cette page : voir [Service d'alarme Aragon](alarm-service-user-guide.fr.md).
+l'adresse e-mail d'un contact de cette page, ou à une adresse sous **E-mails des routines** :
+voir [Service d'alarme Aragon](alarm-service-user-guide.fr.md#alarmes-et-e-mails-de-routines).
 
 - « Chaque jour à 6h, envoie un e-mail à anna@example.com avec un rapport sur les
   problèmes du système Aragon. » Vous recevez un court résumé, même sans problème :
@@ -677,6 +691,9 @@ routine.
 - **Rien ne rétablit encore l'appareil**, ou rien ne le retient encore : la
   deuxième des deux routines qui vont ensemble manque encore. Si vous
   enregistrez les deux, tout va bien.
+- **KNX n'est pas connecté** : une routine sur une adresse de groupe ne s'exécute pas avant
+  qu'il le soit. Avec une passerelle qui n'est pas entièrement KNX, configurez d'abord
+  l'interface KNX, voir [Ce dont vous avez besoin](#ce-dont-vous-avez-besoin).
 - **Une Voice Application plus ancienne** : attendre la fin de la conversation
   prend alors toujours la durée maximale. Mettez-la à jour sur la page du
   Maestro.
