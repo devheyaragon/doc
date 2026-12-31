@@ -24,7 +24,7 @@ Il y a deux façons de l'utiliser :
 
 | Domaine | Ce que l'assistant peut voir |
 | ----------- | ------------------------------------------------------------ |
-| État | Le contrôle complet du Maestro : paquets, services, ports, modèles vocaux, l'assistant IA, AI Boost, le service d'alarme, espace disque et mémoire ; l'emplacement réglé sur la page du Maestro |
+| État | Le contrôle complet du Maestro : paquets, services, ports, modèles vocaux, la passerelle, l'assistant IA, AI Boost, le service d'alarme, espace disque et mémoire ; l'emplacement réglé sur la page du Maestro |
 | Erreurs | Avertissements et erreurs dans les journaux de chaque service Aragon, avec le moment de chacun |
 | Changements | Changements de langue, entraînement vocal, réglages d'AI Boost enregistrés, redémarrages (et leur cause), connexions, la dernière mise à jour et ce qu'elle a changé |
 | Performances | Processeur, mémoire, swap et température des dernières heures, et le programme à l'origine d'un pic |

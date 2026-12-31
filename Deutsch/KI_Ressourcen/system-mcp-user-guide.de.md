@@ -25,7 +25,7 @@ Es gibt zwei Wege, ihn zu nutzen:
 
 | Bereich | Was der Assistent sehen kann |
 | ----------- | ------------------------------------------------------------ |
-| Zustand | Die vollständige Zustandsprüfung des Maestro: Pakete, Dienste, Ports, Sprachmodelle, der KI-Assistent, AI Boost, der Alarmdienst, Speicherplatz und Arbeitsspeicher; der Standort, der auf der Maestro-Seite eingestellt ist |
+| Zustand | Die vollständige Zustandsprüfung des Maestro: Pakete, Dienste, Ports, Sprachmodelle, das Gateway, der KI-Assistent, AI Boost, der Alarmdienst, Speicherplatz und Arbeitsspeicher; der Standort, der auf der Maestro-Seite eingestellt ist |
 | Fehler | Warnungen und Fehler in den Protokollen jedes Aragon-Dienstes, jeweils mit dem Zeitpunkt |
 | Änderungen | Sprachwechsel, Sprachtraining, gespeicherte AI-Boost-Einstellungen, Neustarts (und was sie ausgelöst hat), Anmeldungen, das letzte Update und was es geändert hat |
 | Leistung | CPU, Arbeitsspeicher, Auslagerung und Temperatur der letzten Stunden, und welches Programm eine Spitze verursacht hat |

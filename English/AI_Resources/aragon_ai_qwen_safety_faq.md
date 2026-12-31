@@ -2,13 +2,15 @@
 
 **System:** Aragon Maestro | Model: Qwen (via llama.cpp) | Interface: llama-ui + custom MCP servers  
 **Audience:** Clients and end users  
-**Last updated:** June 2026
+**Last updated:** December 2026
 
 ---
 
 ## Overview
 
 This document answers the most common questions clients ask about the AI model used in the Aragon assistant, its safety profile, and the specific measures in place to protect user data and system integrity. It is intended to be honest, transparent, and technically accurate.
+
+> **This FAQ is about the AI on the Maestro itself.** With the option **AI Boost**, voice commands that Aragon does not understand itself and the questions in the Aragon AI Chat go to an AI service in Paris (Scaleway). AI Boost is off until it is switched on with an API key of your own. What is sent: [AI Boost setup guide](cloud-ai-server-setup-guide.md#what-is-sent-to-scaleway).
 
 ---
 
@@ -61,7 +63,7 @@ No AI system is 100% safe — and any vendor making that claim should be challen
 
 **What is guaranteed:**
 
-- User data does not leave the local infrastructure[cite:36][cite:45]
+- User data does not leave the local infrastructure, as long as AI Boost is off[cite:36][cite:45]
 - The model weights do not contain executable code or hidden exfiltration mechanisms — GGUF format (used by llama.cpp) is non-executable weight data[cite:40]
 - Tool access (file system, APIs, shell commands) is controlled exclusively through scoped MCP servers; the system does not expose OS-level commands[cite:31]
 - Model checkpoint integrity is verifiable via SHA-256 hashes matched against official Qwen releases on HuggingFace[cite:34]
@@ -111,7 +113,7 @@ Technical evidence is available on request for each claim:
 
 ## Summary for Clients
 
-The Aragon AI assistant uses Qwen, an open-weight model running entirely on local infrastructure with no external data transmission. The label "unsafe" in AI safety benchmarks refers to content guardrail weaknesses shared by virtually all current LLMs — not to data security or surveillance risks. The local deployment architecture eliminates the primary concerns associated with Chinese-origin models. Verifiable technical evidence for all safety claims is available on request.
+The Aragon AI assistant uses Qwen, an open-weight model running entirely on local infrastructure with no external data transmission, as long as the option AI Boost is off. The label "unsafe" in AI safety benchmarks refers to content guardrail weaknesses shared by virtually all current LLMs — not to data security or surveillance risks. The local deployment architecture eliminates the primary concerns associated with Chinese-origin models. Verifiable technical evidence for all safety claims is available on request.
 
 > **For critical decisions, always apply human judgment. The assistant is a tool, not an authority.**
 

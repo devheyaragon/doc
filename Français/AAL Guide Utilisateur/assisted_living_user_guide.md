@@ -1,6 +1,6 @@
 # Moniteur de maintien à domicile — Guide utilisateur
 
-**Version 1.1 · Août 2026**
+**Version 1.2 · Décembre 2026**
 
 ---
 
@@ -10,9 +10,10 @@ Le Moniteur de maintien à domicile surveille toute inactivité inattendue dans 
 
 La détection d'anomalies nécessite à elle seule au moins **7 jours** de données de capteurs collectées avant de devenir active — une exigence distincte, plus courte, propre à cette fonctionnalité, différente de la fenêtre d'entraînement de 14 jours du modèle de prédiction principal décrite dans ce document. Ne soyez pas surpris que ces deux chiffres diffèrent ; ils répondent à des questions différentes.
 
-Vous interagissez avec le système de deux manières :
+Vous interagissez avec le système de trois manières :
 
 - **L'interface web de suivi (Monitor)** — pour consulter l'état, ajuster les paramètres et gérer le Mode Vacances
+- **La page Alarmes du Maestro** — pour que les alertes URGENCE arrivent sur les téléphones des proches ou des aidants
 - **Node-RED** — pour recevoir les alertes MQTT et agir en conséquence
 
 ---
@@ -66,6 +67,18 @@ Si **les deux** conditions sont réunies simultanément, une alerte est publiée
 Si le silence se prolonge au-delà de **2 heures**, le système vérifie un point supplémentaire avant d'escalader : est-ce qu'**une autre pièce surveillée** a montré une activité réelle au cours des 30 dernières minutes ? Si c'est le cas, le silence prolongé de cette pièce est considéré comme attendu — le résident étant actif ailleurs dans le logement constitue en soi une preuve de sa sécurité — et une alerte de faible gravité `info` est publiée à la place (voir ci-dessous), et non une alerte URGENCE. Ce n'est que si aucune pièce surveillée n'a montré d'activité récente, nulle part, que la gravité passe à **URGENCE**, quel que soit le score de prévision.
 
 Les alertes répétées pour une même pièce — quelle que soit leur gravité — sont limitées à **une par heure** afin d'éviter la saturation. Les alertes URGENCE et `info` sont limitées indépendamment l'une de l'autre, de sorte qu'une série d'alertes `info` retenues ne peut jamais retarder une véritable alerte URGENCE.
+
+---
+
+## Alertes sur le téléphone
+
+Le service d'alarme d'Aragon peut envoyer chaque alerte URGENCE sur les téléphones de 10 personnes au maximum, avec l'application Pushover. Node-RED n'est pas nécessaire pour cela. Pour le configurer : [Service d'alarme Aragon](../Ressources_IA/alarm-service-user-guide.fr.md).
+
+- L'alerte arrive avec la priorité **Haute** : un message avec un son. Sur la page **Alarmes**, sous **Ce qui déclenche une alarme**, vous pouvez régler l'absence sur **Urgence** : l'alerte se répète alors jusqu'à ce que quelqu'un la confirme.
+- Les alertes retenues (`info`) ne sont pas envoyées sur les téléphones.
+- Si Node-RED envoie déjà ces alertes sur les mêmes téléphones, ne gardez qu'une des deux solutions. Sinon, chaque alerte arrive deux fois.
+
+> Le service d'alarme informe vos contacts. Il n'appelle **pas** les secours, les pompiers ou la police.
 
 ---
 
@@ -145,6 +158,7 @@ Le champ `detection_method` indique *pourquoi* l'alerte a été retenue : `exten
 | Le résident part en vacances | Activez le **Mode Vacances** dans l'interface avant son départ |
 | Le résident est de retour | Désactivez le **Mode Vacances** dans l'interface |
 | Trop d'alertes reçues | Vérifiez le paramètre de limitation des alertes (par défaut : 60 min) |
+| Les alertes URGENCE doivent parvenir aux proches ou aux aidants | Configurez le service d'alarme sur la page **Alarmes**, voir « Alertes sur le téléphone » |
 | Aucune alerte ne parvient à Node-RED | Vérifiez le sujet MQTT : `aragon/assisted_living/anomaly` (attention au tiret bas) |
 | Une alerte URGENCE était attendue mais rien n'est arrivé | Consultez l'historique des événements pour une alerte de gravité `info` sur cette pièce — une autre pièce surveillée a probablement montré une activité récente (ou le Mode Vacances était actif) ; consultez le champ `detection_method` de l'alerte pour le savoir |
 | Système tout juste installé | Patientez 7 jours pour que la détection d'anomalies s'active |
@@ -152,5 +166,7 @@ Le champ `detection_method` indique *pourquoi* l'alerte a été retenue : `exten
 ---
 
 *Le système nécessite au moins 7 jours de données de capteurs avant que la détection d'anomalies ne devienne active. (Ceci est distinct de la fenêtre d'entraînement de 14 jours du modèle de prédiction principal, et plus court qu'elle — voir la documentation principale, §4, pour cette distinction.)*
+
+*Version 1.2 — Nouveau : alertes URGENCE sur le téléphone avec le service d'alarme.*
 
 *Version 1.1 — Corrections apportées : sujet MQTT corrigé de `aragon/assistedliving/anomaly` à `aragon/assisted_living/anomaly` dans tout le document (la version précédente n'aurait silencieusement reçu aucune alerte). Exemple de charge utile corrigé — `forecast` → `forecast_probability`, `silent_minutes` → `minutes_silent`, et suppression du champ `vacation_mode` qui n'existe pas (l'état du Mode Vacances est publié séparément, sur son propre sujet, et non intégré à chaque alerte) ; ajout des champs réels (`alert_type`, `threshold_used`, `detection_method`, `timestamp`, `message`) pour correspondre à la charge utile réelle. Ajout de la corroboration d'activité inter-pièces dans l'ensemble du document — une vérification réelle effectuée par le système avant toute escalade vers une alerte URGENCE, non documentée auparavant — y compris son propre type d'alerte retenue de gravité `info`, un nouvel exemple de charge utile, un flux Node-RED mis à jour avec une troisième branche de routage, et un avertissement sur le Mode Vacances corrigé, qui ne laisse plus entendre que l'URGENCE est la seule issue possible d'un silence prolongé non surveillé. Ajout d'un renvoi vers la documentation principale pour le processus d'apprentissage sous-jacent, ainsi qu'une note explicative sur la raison pour laquelle les « 7 jours » de ce guide et les « 14 jours » de la documentation principale sont deux chiffres différents et corrects, et non une contradiction.*

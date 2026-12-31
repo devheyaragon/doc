@@ -2,13 +2,15 @@
 
 **Système :** Aragon Maestro | Modèle : Qwen (via llama.cpp) | Interface : llama-ui + serveurs MCP personnalisés  
 **Audience :** Clients et utilisateurs finaux  
-**Dernière mise à jour :** Juin 2026
+**Dernière mise à jour :** Décembre 2026
 
 ---
 
 ## Présentation
 
 Ce document répond aux questions les plus fréquentes des clients concernant le modèle d'IA utilisé dans l'assistant Aragon, son profil de sécurité, et les mesures spécifiques mises en place pour protéger les données des utilisateurs et l'intégrité du système. Il se veut honnête, transparent et techniquement précis.
+
+> **Cette FAQ concerne l'IA du Maestro lui-même.** Avec l'option **AI Boost**, les commandes vocales qu'Aragon ne comprend pas lui-même et les questions du Chat IA Aragon vont à un service d'IA à Paris (Scaleway). AI Boost est désactivé tant que vous ne l'activez pas avec votre propre clé API. Ce qui est envoyé : [guide d'installation d'AI Boost](cloud-ai-server-setup-guide.fr.md#ce-qui-est-envoyé-à-scaleway).
 
 ---
 
@@ -61,7 +63,7 @@ Aucun système d'IA n'est sûr à 100 % — et tout fournisseur affirmant le con
 
 **Ce qui est garanti :**
 
-- Les données des utilisateurs ne quittent pas l'infrastructure locale[cite:36][cite:45]
+- Les données des utilisateurs ne quittent pas l'infrastructure locale, tant qu'AI Boost est désactivé[cite:36][cite:45]
 - Les poids du modèle ne contiennent pas de code exécutable ni de mécanismes d'exfiltration cachés — le format GGUF (utilisé par llama.cpp) est un format de poids non exécutable[cite:40]
 - L'accès aux outils (système de fichiers, API, commandes shell) est contrôlé exclusivement via des serveurs MCP à périmètre défini ; le système n'expose pas de commandes au niveau OS[cite:31]
 - L'intégrité des checkpoints du modèle est vérifiable via des hachages SHA-256 comparés aux versions officielles Qwen sur HuggingFace[cite:34]
@@ -111,7 +113,7 @@ Des preuves techniques sont disponibles sur demande pour chaque affirmation :
 
 ## Résumé pour les clients
 
-L'assistant Aragon utilise Qwen, un modèle open-weight s'exécutant entièrement sur une infrastructure locale sans transmission de données vers l'extérieur. L'étiquette « unsafe » dans les benchmarks de sécurité IA désigne des faiblesses de garde-fous de contenu partagées par pratiquement tous les LLM actuels — et non des risques liés à la sécurité des données ou à la surveillance. L'architecture de déploiement local élimine les principales préoccupations associées aux modèles d'origine chinoise. Des preuves techniques vérifiables pour toutes les affirmations de sécurité sont disponibles sur demande.
+L'assistant Aragon utilise Qwen, un modèle open-weight s'exécutant entièrement sur une infrastructure locale, sans transmission de données vers l'extérieur tant que l'option AI Boost est désactivée. L'étiquette « unsafe » dans les benchmarks de sécurité IA désigne des faiblesses de garde-fous de contenu partagées par pratiquement tous les LLM actuels — et non des risques liés à la sécurité des données ou à la surveillance. L'architecture de déploiement local élimine les principales préoccupations associées aux modèles d'origine chinoise. Des preuves techniques vérifiables pour toutes les affirmations de sécurité sont disponibles sur demande.
 
 > **Pour toute décision critique, exercez toujours votre jugement humain. L'assistant est un outil, pas une autorité.**
 

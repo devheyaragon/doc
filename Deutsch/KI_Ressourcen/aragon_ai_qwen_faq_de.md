@@ -2,13 +2,15 @@
 
 **System:** Aragon Maestro | Modell: Qwen (via llama.cpp) | Oberfläche: llama-ui + eigene MCP-Server  
 **Zielgruppe:** Kunden und Endnutzer  
-**Stand:** Juni 2026
+**Stand:** Dezember 2026
 
 ---
 
 ## Überblick
 
 Dieses Dokument beantwortet die häufigsten Fragen von Kunden zum verwendeten KI-Modell im Aragon-Assistenten, seinem Sicherheitsprofil und den konkreten Maßnahmen zum Schutz von Nutzerdaten und Systemintegrität. Es ist auf Ehrlichkeit, Transparenz und technische Genauigkeit ausgerichtet.
+
+> **Diese FAQ behandelt die KI auf dem Maestro selbst.** Mit der Option **AI Boost** gehen Sprachbefehle, die Aragon nicht selbst versteht, und die Fragen im Aragon KI-Chat an einen KI-Dienst in Paris (Scaleway). AI Boost ist ausgeschaltet, bis Sie es mit einem eigenen API-Schlüssel einschalten. Was gesendet wird: [Einrichtungsanleitung für AI Boost](cloud-ai-server-setup-guide.de.md#was-an-scaleway-gesendet-wird).
 
 ---
 
@@ -61,7 +63,7 @@ Kein KI-System ist zu 100 % sicher — und jeder Anbieter, der das behauptet, so
 
 **Was garantiert wird:**
 
-- Nutzerdaten verlassen die lokale Infrastruktur nicht[cite:36][cite:45]
+- Nutzerdaten verlassen die lokale Infrastruktur nicht, solange AI Boost ausgeschaltet ist[cite:36][cite:45]
 - Die Modellgewichte enthalten keinen ausführbaren Code oder versteckte Exfiltrations-Mechanismen — das GGUF-Format (verwendet von llama.cpp) ist nicht ausführbares Gewichts-Datenformat[cite:40]
 - Der Zugriff auf Werkzeuge (Dateisystem, APIs, Shell-Befehle) wird ausschließlich über abgegrenzte MCP-Server kontrolliert; das System exponiert keine Befehle auf Betriebssystemebene[cite:31]
 - Die Integrität der Modell-Checkpoints ist über SHA-256-Hashes verifizierbar, abgeglichen mit den offiziellen Qwen-Releases auf HuggingFace[cite:34]
@@ -111,7 +113,7 @@ Technische Nachweise sind auf Anfrage für jede Aussage verfügbar:
 
 ## Zusammenfassung für Kunden
 
-Der Aragon-Assistent verwendet Qwen, ein Open-Weight-Modell, das vollständig auf lokaler Infrastruktur ohne externe Datenübertragung läuft. Die Bezeichnung „unsicher" in KI-Sicherheits-Benchmarks bezieht sich auf Schwächen bei Inhalts-Guardrails, die praktisch alle aktuellen LLMs teilen — nicht auf Datensicherheits- oder Überwachungsrisiken. Die lokale Deployment-Architektur eliminiert die wesentlichen Bedenken gegenüber chinesischen Modellen. Nachprüfbare technische Belege für alle Sicherheitsaussagen sind auf Anfrage erhältlich.
+Der Aragon-Assistent verwendet Qwen, ein Open-Weight-Modell, das vollständig auf lokaler Infrastruktur läuft, ohne externe Datenübertragung, solange die Option AI Boost ausgeschaltet ist. Die Bezeichnung „unsicher" in KI-Sicherheits-Benchmarks bezieht sich auf Schwächen bei Inhalts-Guardrails, die praktisch alle aktuellen LLMs teilen — nicht auf Datensicherheits- oder Überwachungsrisiken. Die lokale Deployment-Architektur eliminiert die wesentlichen Bedenken gegenüber chinesischen Modellen. Nachprüfbare technische Belege für alle Sicherheitsaussagen sind auf Anfrage erhältlich.
 
 > **Für kritische Entscheidungen immer menschliches Urteilsvermögen einsetzen. Der Assistent ist ein Werkzeug, keine Autorität.**
 

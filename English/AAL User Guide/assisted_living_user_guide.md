@@ -1,6 +1,6 @@
 # Assisted Living Monitor — User Guide
 
-**Version 1.1 · August 2026**
+**Version 1.2 · December 2026**
 
 ---
 
@@ -10,9 +10,10 @@ The Assisted Living Monitor watches for unexpected inactivity in the home. It le
 
 Anomaly detection itself requires at least **7 days** of collected sensor data before it becomes active — a separate, smaller requirement specific to this feature, distinct from the main prediction model's own 14-day training window described in that document. Don't be surprised these two numbers differ; they answer different questions.
 
-You interact with the system in two ways:
+You interact with the system in three ways:
 
 - **The Monitor web UI** — to view status, adjust settings, and manage Vacation Mode
+- **The page Alarms of the Maestro** — to get EMERGENCY alerts on the phones of family or carers
 - **Node-RED** — to receive and act on MQTT alerts
 
 ---
@@ -66,6 +67,18 @@ If **both** conditions are met simultaneously, an alert is published to MQTT.
 If silence continues beyond **2 hours**, the system checks one more thing before escalating: has **any other monitored room** shown genuine activity within the last 30 minutes? If so, the extended silence in this one room is treated as expected — the resident being active elsewhere in the home is itself evidence they're safe — and a low-severity `info` alert is published instead (see below), not an EMERGENCY. Only if no monitored room anywhere has shown recent activity does the severity escalate to **EMERGENCY**, regardless of the forecast score.
 
 Repeated alerts for the same room — of either severity — are throttled to **once per hour** to avoid flooding. EMERGENCY and `info` alerts are throttled independently of each other, so a string of held-back `info` alerts can never delay a genuine EMERGENCY.
+
+---
+
+## Alerts on the Phone
+
+Aragon's alarm service can send every EMERGENCY alert to the phones of up to 10 people, through the app Pushover. Node-RED is not needed for this. How to set it up: [Aragon Alarm Service](../AI_Resources/alarm-service-user-guide.md).
+
+- The alert arrives with the priority **High**: one message with sound. On the page **Alarms**, under **What raises an alarm**, you can set absence to **Emergency**: then it repeats until somebody confirms it.
+- Held-back alerts (`info`) are not sent to the phones.
+- If Node-RED already sends these alerts to the same phones, keep only one of the two. Otherwise every alert arrives twice.
+
+> The alarm service informs your contacts. It does **not** call the ambulance, the fire brigade or the police.
 
 ---
 
@@ -141,6 +154,7 @@ Published instead of an EMERGENCY when Vacation Mode or cross-room corroboration
 | Resident going on holiday | Enable **Vacation Mode** in the UI before they leave |
 | Resident returns home | Disable **Vacation Mode** in the UI |
 | Receiving too many alerts | Check alert throttle setting (default: 60 min) |
+| EMERGENCY alerts should reach family or carers | Set up the alarm service on the page **Alarms**, see "Alerts on the Phone" |
 | No alerts arriving in Node-RED | Verify MQTT topic: `aragon/assisted_living/anomaly` (note the underscore) |
 | Expected an EMERGENCY but got nothing | Check Event History for an `info`-severity alert on that room instead — another monitored room likely showed recent activity (or Vacation Mode was on); see `detection_method` in the alert for which |
 | System just installed | Wait 7 days for anomaly detection to activate |
@@ -148,5 +162,7 @@ Published instead of an EMERGENCY when Vacation Mode or cross-room corroboration
 ---
 
 *The system requires at least 7 days of sensor data before anomaly detection becomes active. (This is separate from, and shorter than, the main prediction model's own 14-day training window — see the main documentation, §4, for that distinction.)*
+
+*Version 1.2 — Added: EMERGENCY alerts on the phone through the alarm service.*
 
 *Version 1.1 — Corrections applied: MQTT topic corrected from `aragon/assistedliving/anomaly` to `aragon/assisted_living/anomaly` throughout (previous version would have silently received no alerts at all). Example payload corrected — `forecast` → `forecast_probability`, `silent_minutes` → `minutes_silent`, and the non-existent `vacation_mode` field removed (Vacation Mode state is published separately, on its own topic, not embedded in each alert); real fields (`alert_type`, `threshold_used`, `detection_method`, `timestamp`, `message`) added to match the actual payload. Added cross-room activity corroboration throughout — a real check the system performs before escalating to EMERGENCY, not previously documented — including its own held-back `info`-severity alert type, a new example payload, an updated Node-RED flow with a third routing branch, and a corrected Vacation Mode warning that no longer implies EMERGENCY is the only possible outcome of an unattended extended silence. Added a cross-reference to the main documentation for the underlying learning process, and a clarifying note on why this guide's "7 days" and the main documentation's "14 days" are different, correct figures rather than a contradiction.*

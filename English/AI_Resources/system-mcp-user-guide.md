@@ -24,7 +24,7 @@ There are two ways to use it:
 
 | Area | What the assistant can see |
 | ----------- | ------------------------------------------------------------ |
-| Health | The Maestro's full health check: packages, services, ports, voice models, the AI assistant, AI Boost, the alarm service, disk and memory; the location set on the Maestro page |
+| Health | The Maestro's full health check: packages, services, ports, voice models, the gateway, the AI assistant, AI Boost, the alarm service, disk and memory; the location set on the Maestro page |
 | Errors | Warnings and errors in the logs of each Aragon service, with each time they happened |
 | Changes | Language switches, voice training, AI Boost settings saved, reboots (and what started them), sign-ins, the last update and what it changed |
 | Performance | CPU, memory, swap and temperature over the last hours, and which program caused a peak |
