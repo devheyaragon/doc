@@ -25,6 +25,7 @@ et les attentes de plus d'une heure nécessitent aragon-ai 2.3.25. Les alarmes s
 nécessitent aragon-ai 2.3.26 et aragon-maestro 2.11.0. Les adresses de groupe KNX avec une passerelle qui n'est
 pas entièrement KNX nécessitent aragon-ai 2.3.32 et aragon-maestro 2.15.1. N'importe quelle lumière d'une pièce
 comme déclencheur nécessite aragon-ai 2.3.38 et aragon-maestro 2.16.0.
+Les boutons pour enregistrer nécessitent aragon-ai 2.3.39.
 
 ## Sommaire
 
@@ -97,8 +98,9 @@ comme déclencheur nécessite aragon-ai 2.3.38 et aragon-maestro 2.16.0.
 4. Lisez l'aperçu. Si quelque chose ne va pas, dites-le (« mets plutôt 7h »,
    « seulement en semaine »). Le chat modifie la routine et montre un nouvel
    aperçu.
-5. Quand tout est juste, répondez **oui**, dans n'importe quelle langue
-   (« oui », « yes », « ja », « sí »...). Ce n'est qu'alors que la routine est
+5. Quand tout est juste, cliquez sur **Oui, enregistre-la** au-dessus de la
+   zone de texte, ou répondez **oui**, dans n'importe quelle langue (« oui »,
+   « yes », « ja », « sí »...). Ce n'est qu'alors que la routine est
    enregistrée, et elle est active immédiatement.
 
 Le chat vous montre l'aperçu avant d'enregistrer une routine. Il ne

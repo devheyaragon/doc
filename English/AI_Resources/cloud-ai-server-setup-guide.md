@@ -67,7 +67,9 @@ Open the Maestro page and go to the **AI Boost** section.
    again.
 2. **Language spoken at home:** choose the language most people speak to
    the Maestro and click **Save**. Short commands are then understood much
-   better; other languages still work.
+   better; other languages still work. From aragon-ai 2.3.39, the start
+   page of the Aragon AI Chat is in this language too, if it is one of the
+   16 available ones.
 3. Switch on **Use AI Boost**. After a moment the status shows
    **Ready**.
 4. Optional: **Always use AI Boost.** Turn this on when the

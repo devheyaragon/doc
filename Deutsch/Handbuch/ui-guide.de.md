@@ -225,6 +225,32 @@ Um das Zuhause aus dem Aragon KI-Chat zu steuern, brauchst Du keine dieser
 Einstellungen. Stoppe den Dienst aber nicht: Auch AI Boost und der Chat benutzen
 ihn.
 
+### Die Startseite des KI-Chats
+
+Der Chat beginnt mit Beispielen für Dein Zuhause, mit den Namen Deiner Räume. Das
+Folgende braucht aragon-ai 2.3.39 oder neuer.
+
+- **Beispiele**: Ein Klick setzt eines in das Textfeld. Ändere es, wenn Du
+  möchtest, und sende es dann ab. Die Beispiele passen zu der Schaltfläche, mit
+  der Du den Chat geöffnet hast: Zuhause steuern, Routinen oder eine Prüfung.
+- **Was kannst du?**: zeigt sofort, wobei der Chat Dir helfen kann.
+- **Sprache**: Die Seite benutzt die **Zu Hause gesprochene Sprache** (Seite **AI
+  Boost**), wenn es Arabisch, Dänisch, Deutsch, Englisch, Estnisch, Finnisch,
+  Französisch, Isländisch, Italienisch, Lettisch, Litauisch, Niederländisch,
+  Norwegisch, Polnisch, Schwedisch oder Spanisch ist, sonst die Sprache der
+  Maestro-Seite. Ein Link unter den Beispielen wechselt zur anderen. Schreiben
+  kannst Du immer in Deiner eigenen Sprache, egal was die Seite zeigt.
+- **Gelber Hinweis**: Das Gateway hat keine Adresse oder ist nicht verbunden.
+  **Prüfe meine Installation** setzt diese Frage in das Textfeld.
+- **Schaltflächen für Antworten**: Fragt der Chat nach einem Raum, erscheinen
+  Deine Räume als Schaltflächen über dem Textfeld. Nach der Vorschau einer
+  Routine sind es **Ja, speichern** und **Nein, nicht speichern**. Ein Klick
+  sendet die Antwort sofort.
+
+Ohne AI Boost beantwortet der Chat nur Alltagsfragen, und seine Startseite ist auf
+Deutsch, Englisch oder Französisch. Wenn AI Boost ausgeschaltet wurde, braucht
+der Chat beim Öffnen ein paar Minuten, bis er bereit ist.
+
 ## Automatisierungen
 
 Alles, was von selbst oder auf einen Satz hin geschieht:
@@ -326,6 +352,8 @@ Updates und alles, was den Maestro selbst betrifft:
 | Den Maestro neben einem anderen Gateway mit KNX verbinden | **Gateway und Geräte** → **KNX-Schnittstelle**. |
 | Den Maestro von unterwegs erreichen | **Fernzugriff** → **Fernzugriff aktivieren**. |
 | Das Zuhause per Chat steuern | **Aragon KI-Chat** oben (braucht AI Boost). |
+| Sehen, was der Chat kann | **Aragon KI-Chat** → **Was kannst du?** |
+| Die Startseite des Chats in meiner Sprache | **AI Boost** → **Zu Hause gesprochene Sprache**. |
 | Das Zuhause aus Claude oder ChatGPT steuern | **KI-Assistenten** → **ARAGON CONTROL MCP** und dort die **Einrichtungsanleitung**. |
 | Den Maestro vom Support oder einem KI-Assistenten prüfen lassen | **Fernzugriff** → **FERN-SUPPORT**. |
 | Die Anleitungen finden | **Hilfe** → **Hilfe und Dokumentation**, oder doc.heyaragon.com. |

@@ -222,6 +222,33 @@ Pour commander la maison depuis le Chat IA Aragon, aucun de ces réglages n'est
 nécessaire. N'arrêtez pas le service pour autant : AI Boost et le chat l'utilisent
 aussi.
 
+### La page d'accueil du Chat IA
+
+Le chat s'ouvre avec des exemples pour votre maison, avec les noms de vos pièces.
+Ce qui suit nécessite aragon-ai 2.3.39 ou plus récent.
+
+- **Exemples** : un clic en place un dans la zone de texte. Modifiez-le si vous le
+  souhaitez, puis envoyez-le. Les exemples correspondent au bouton qui a ouvert le
+  chat : commander la maison, routines ou vérification.
+- **Que peux-tu faire ?** : montre tout de suite en quoi le chat peut vous aider.
+- **Langue** : la page utilise la **Langue parlée à la maison** (page **AI
+  Boost**) si c'est l'allemand, l'anglais, l'arabe, le danois, l'espagnol,
+  l'estonien, le finnois, le français, l'islandais, l'italien, le letton, le
+  lituanien, le néerlandais, le norvégien, le polonais ou le suédois, sinon la
+  langue de la page du Maestro. Un lien sous les exemples permet de passer à
+  l'autre. Vous pouvez toujours écrire dans votre langue, quelle que soit celle
+  de la page.
+- **Note jaune** : la passerelle n'a pas d'adresse ou n'est pas connectée.
+  **Vérifie mon installation** place cette demande dans la zone de texte.
+- **Boutons de réponse** : quand le chat demande une pièce, vos pièces
+  apparaissent sous forme de boutons au-dessus de la zone de texte. Après
+  l'aperçu d'une routine, ce sont **Oui, enregistre-la** et **Non, ne
+  l'enregistre pas**. Un clic envoie la réponse tout de suite.
+
+Sans AI Boost, le chat ne répond qu'aux questions du quotidien, et sa page
+d'accueil est en français, en anglais ou en allemand. Une fois AI Boost désactivé,
+le chat a besoin de quelques minutes pour se préparer quand vous l'ouvrez.
+
 ## Automatisations
 
 Tout ce qui se passe tout seul ou en une phrase :
@@ -321,6 +348,8 @@ Les mises à jour, et tout ce qui concerne le Maestro lui-même :
 | Connecter le Maestro à KNX à côté d'une autre passerelle | **Passerelle et appareils** → **Interface KNX**. |
 | Joindre le Maestro à distance | **Accès à distance** → **Activer la connexion à distance**. |
 | Commander la maison par chat | **Chat IA Aragon** en haut (nécessite AI Boost). |
+| Voir ce que le chat peut faire | **Chat IA Aragon** → **Que peux-tu faire ?** |
+| Avoir la page d'accueil du chat dans ma langue | **AI Boost** → **Langue parlée à la maison**. |
 | Commander la maison depuis Claude ou ChatGPT | **Assistants IA** → **ARAGON CONTROL MCP**, et son **Guide d'installation**. |
 | Faire vérifier le Maestro par le support ou un assistant IA | **Accès à distance** → **ASSISTANCE À DISTANCE**. |
 | Trouver les guides | **Aide** → **Aide et documentation**, ou doc.heyaragon.com. |

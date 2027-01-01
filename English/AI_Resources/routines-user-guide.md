@@ -22,7 +22,7 @@ open windows need aragon-ai 2.3.22; waiting until the conversation is over also 
 periods, counting and waits of more than one hour need aragon-ai 2.3.25. Alarms to phones and emails need
 aragon-ai 2.3.26 and aragon-maestro 2.11.0. KNX group addresses with a gateway that is not all-KNX need
 aragon-ai 2.3.32 and aragon-maestro 2.15.1. Any light of a room as a trigger needs aragon-ai 2.3.38 and
-aragon-maestro 2.16.0.
+aragon-maestro 2.16.0. The buttons for saving need aragon-ai 2.3.39.
 
 ## Contents
 
@@ -93,8 +93,9 @@ aragon-maestro 2.16.0.
    does, and any warnings.
 4. Read the preview. If something is not right, say so ("make it 7:00 instead",
    "only on weekdays"). The chat changes the routine and shows a new preview.
-5. When it is right, answer **yes**, in any language ("yes", "ja", "oui",
-   "sí"...). Only then is the routine saved, and it is active at once.
+5. When it is right, click **Yes, save it** above the text box, or answer
+   **yes**, in any language ("yes", "ja", "oui", "sí"...). Only then is the
+   routine saved, and it is active at once.
 
 The chat shows you the preview before it saves a routine. It saves at once
 only if your request already says so, for example "... and save it directly".

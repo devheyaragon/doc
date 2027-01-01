@@ -25,6 +25,7 @@ Zufällige Uhrzeiten, Zeiträume, Zählen und Wartezeiten über eine Stunde brau
 Alarme aufs Smartphone und E-Mails brauchen aragon-ai 2.3.26 und aragon-maestro 2.11.0.
 KNX-Gruppenadressen mit einem Gateway, das nicht all-KNX ist, brauchen aragon-ai 2.3.32 und aragon-maestro 2.15.1.
 Ein beliebiges Licht eines Raums als Auslöser braucht aragon-ai 2.3.38 und aragon-maestro 2.16.0.
+Die Schaltflächen zum Speichern brauchen aragon-ai 2.3.39.
 
 ## Inhalt
 
@@ -96,9 +97,9 @@ Ein beliebiges Licht eines Raums als Auslöser braucht aragon-ai 2.3.38 und arag
 4. Lies die Vorschau. Wenn etwas nicht stimmt, sag es („mach 7 Uhr daraus“,
    „nur an Werktagen“). Der Chat ändert die Routine und zeigt eine neue
    Vorschau.
-5. Wenn alles stimmt, antworte mit **Ja**, in jeder Sprache („ja“, „yes“,
-   „oui“, „sí“ ...). Erst dann wird die Routine gespeichert, und sie ist sofort
-   aktiv.
+5. Wenn alles stimmt, klicke über dem Textfeld auf **Ja, speichern** oder
+   antworte mit **Ja**, in jeder Sprache („ja“, „yes“, „oui“, „sí“ ...). Erst
+   dann wird die Routine gespeichert, und sie ist sofort aktiv.
 
 Der Chat zeigt Dir die Vorschau, bevor er eine Routine speichert. Sofort
 speichert er nur, wenn Deine Anfrage das schon sagt, zum Beispiel „... und

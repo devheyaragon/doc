@@ -77,7 +77,9 @@ alle Rechte Ihres Benutzers.
 2. **Zu Hause gesprochene Sprache:** Wählen Sie die Sprache, in der die
    meisten mit dem Maestro sprechen, und klicken Sie auf **Speichern**.
    Kurze Befehle werden dann viel besser verstanden; andere Sprachen
-   funktionieren weiterhin.
+   funktionieren weiterhin. Ab aragon-ai 2.3.39 ist auch die Startseite
+   des Aragon KI-Chats in dieser Sprache, wenn sie eine der 16 verfügbaren
+   ist.
 3. Schalten Sie **AI Boost verwenden** ein. Nach einem Moment zeigt
    der Status **Bereit**.
 4. Optional: **Immer AI Boost verwenden.** Schalten Sie dies

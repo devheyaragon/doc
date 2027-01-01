@@ -213,6 +213,31 @@ spoken in other languages too.
 To control the home from the Aragon AI Chat, none of these settings are needed.
 Do not stop the service, though: AI Boost and the chat use it too.
 
+### The start page of the AI Chat
+
+The chat opens with examples for your home, with the names of your rooms. What
+follows needs aragon-ai 2.3.39 or later.
+
+- **Examples**: a click puts one in the text box. Change it if you like, then
+  send it. The examples fit the button that opened the chat: control of the
+  home, routines, or a check.
+- **What can you do?**: shows at once what the chat can help you with.
+- **Language**: the page uses the **Language spoken at home** (page **AI
+  Boost**) if it is Arabic, Danish, Dutch, English, Estonian, Finnish, French,
+  German, Icelandic, Italian, Latvian, Lithuanian, Norwegian, Polish, Spanish or
+  Swedish, otherwise the language of the Maestro page. A link under the
+  examples changes to the other one. You can always write in your own language,
+  whatever the page shows.
+- **Yellow note**: the gateway has no address or is not connected. **Check my
+  installation** puts that question in the text box.
+- **Buttons for answers**: when the chat asks for a room, your rooms appear as
+  buttons above the text box. After the preview of a routine, the buttons are
+  **Yes, save it** and **No, do not save it**. A click sends the answer at once.
+
+Without AI Boost the chat answers everyday questions only, and its start page is
+in English, German or French. After AI Boost is switched off, the chat needs a
+few minutes to get ready when you open it.
+
 ## Automations
 
 Everything that happens by itself or with one sentence:
@@ -311,6 +336,8 @@ Updates, and everything about the Maestro itself:
 | Connect the Maestro to KNX next to another gateway | **Gateway and devices** → **KNX interface**. |
 | Reach the Maestro from away | **Remote access** → **Enable Remote Connection**. |
 | Control the home by chat | **Aragon AI Chat** at the top (needs AI Boost). |
+| See what the chat can do | **Aragon AI Chat** → **What can you do?** |
+| Have the chat's start page in my language | **AI Boost** → **Language spoken at home**. |
 | Control the home from Claude or ChatGPT | **AI assistants** → **ARAGON CONTROL MCP**, and its **Setup Guide**. |
 | Let support or an AI assistant check the Maestro | **Remote access** → **REMOTE SUPPORT**. |
 | Find the guides | **Help** → **Help and Documentation**, or doc.heyaragon.com. |
