@@ -95,7 +95,9 @@ Mit einem Gateway, das nicht all-KNX ist, zum Beispiel einem Jung SVS oder einem
 kann der Maestro KNX zusätzlich direkt hören. Dann können
 
 - KNX-Sensoren, zum Beispiel Wassersensoren, [Alarme](#alarme) auslösen und
-- [Routinen](#automatisierungen) auf eine KNX-Gruppenadresse reagieren.
+- [Routinen](#automatisierungen) auf eine KNX-Gruppenadresse reagieren. Routinen, die auf
+  ein Gerät oder auf ein beliebiges Licht eines Raums reagieren, brauchen ein reines
+  KNX-Gateway (all-KNX).
 
 Sprachbefehle laufen weiterhin über Dein Gateway.
 
@@ -229,7 +231,7 @@ Alles, was von selbst oder auf einen Satz hin geschieht:
 
 | Karte | Wofür sie ist |
 | -------------------- | ------------------------------ |
-| **Routinen im KI-Chat** | Der empfohlene Weg, solange AI Boost eingeschaltet ist; nur dann wird die Karte angezeigt. Beschreibe in Deinen eigenen Worten, was wann geschehen soll, zum Beispiel „Schließe bei Sonnenuntergang die Rollläden im Wohnzimmer“. |
+| **Routinen im KI-Chat** | Der empfohlene Weg, solange AI Boost eingeschaltet ist; nur dann wird die Karte angezeigt. Beschreibe in Deinen eigenen Worten, was wann geschehen soll, zum Beispiel „Schließe bei Sonnenuntergang die Rollläden im Wohnzimmer“ oder „Wenn in der Küche ein Licht angeht, spiele dort Musik“. |
 | **SUPER SZENEN** | Guten Morgen, Gute Nacht, Ich bin zu Hause, Ich verlasse das Haus: mehrere Befehle mit einem Satz. |
 | **AUTOMATIONS-REGELN** | Zeitgesteuerte Regeln in normaler Sprache. |
 | **Anwesenheitsüberwachung** | Öffnet die Seite der Anwesenheitsüberwachung. |

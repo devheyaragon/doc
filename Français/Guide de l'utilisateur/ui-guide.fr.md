@@ -96,7 +96,9 @@ le Maestro peut aussi écouter KNX directement. Alors
 
 - des capteurs KNX, par exemple des capteurs d'eau, peuvent déclencher des
   [alarmes](#alarmes), et
-- des [routines](#automatisations) peuvent réagir à une adresse de groupe KNX.
+- des [routines](#automatisations) peuvent réagir à une adresse de groupe KNX. Les routines
+  qui réagissent à un appareil, ou à n'importe quelle lumière d'une pièce, nécessitent une
+  passerelle entièrement KNX (all-KNX).
 
 Les commandes vocales passent toujours par votre passerelle.
 
@@ -226,7 +228,7 @@ Tout ce qui se passe tout seul ou en une phrase :
 
 | Carte | À quoi elle sert |
 | ------------- | ------------------------------ |
-| **Routines dans le Chat IA** | La manière recommandée tant qu'AI Boost est activé ; la carte n'est affichée que dans ce cas. Décrivez avec vos propres mots ce qui doit se passer et quand, par exemple « Au coucher du soleil, ferme les volets du salon ». |
+| **Routines dans le Chat IA** | La manière recommandée tant qu'AI Boost est activé ; la carte n'est affichée que dans ce cas. Décrivez avec vos propres mots ce qui doit se passer et quand, par exemple « Au coucher du soleil, ferme les volets du salon » ou « Quand une lumière s'allume dans la cuisine, mets-y de la musique ». |
 | **SUPER SCENES** | Bonjour, Bonne nuit, Je suis à la maison, Je pars : plusieurs commandes en une phrase. |
 | **RÈGLES D'AUTOMATISATION** | Règles horaires écrites en langage courant. |
 | **Surveillance de présence** | Ouvre la page de surveillance de présence. |

@@ -567,6 +567,8 @@ Sensoren können nur abgefragt werden. Hinterlegt wird neben der Gruppenadresse 
 - **aux**
 …. Sind Geräte oder Funktionen, die nicht auf den Namen Licht hören sollen und dennoch geschaltet werden können. Hier können binäre Datenpunkte als  DPT 1.001 angelegt werden, die über Schaltanweisungen (Ein/Aus) bedient werden. Es kann aber auch ein Umschalten des Datenpunktes ausgeschlossen werden, indem immer nur ein fester Wert (Ein bzw Aus) mit dem Befehl gesendet wird. Der Sprachbefehl erfolgt dann ähnlich einer Szene, die „aktiviert“ wird.
 
+**Tipp: Tragen Sie bei Lichtern und Dimmern immer die Adresse der Rückmeldung ein.** Nur dann bemerkt Aragon jede Änderung, auch durch eine Zentralfunktion oder eine Szene. Die Aragon-Routinen brauchen sie, zum Beispiel für „Wenn in der Küche ein Licht angeht, spiele dort Musik“. Eine Lampe an einer geschalteten Steckdose zählt dort nur mit dem Typ **lights** als Licht, nicht mit **aux**.
+
 ***
 
 <h2 id="svs">SVS by Jung</h2>

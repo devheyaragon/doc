@@ -533,6 +533,8 @@ Sensors can only be queried. In addition to the group address, the DPT type and 
 - **aux**
 …. Are devices or functions that should not respond to the name light and can still be switched. Here, binary data points can be created as DPT 1.001, which are operated via switching instructions (On/Off). However, it is also possible to exclude a switch-over of the data point by always only sending a fixed value (On or Off) with the command. The voice command is then similar to a scene that is "activated".
 
+**Tip: always enter the feedback address of lights and dimmers.** Only then does Aragon notice every change, also one made by a central function or a scene. Aragon Routines need it, for example for "When a light goes on in the kitchen, play music there". A lamp on a switched socket counts as a light there only with the type **lights**, not **aux**.
+
 ***
 
 <h2 id="svs">SVS by Jung</h2>

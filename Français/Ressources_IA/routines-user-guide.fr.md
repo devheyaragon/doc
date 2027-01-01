@@ -23,7 +23,8 @@ aragon-ai 2.3.22 ; attendre la fin de la conversation nécessite aussi la Voice 
 récente. Remettre un appareil comme avant nécessite aragon-ai 2.3.23. Les heures au hasard, les périodes, le comptage
 et les attentes de plus d'une heure nécessitent aragon-ai 2.3.25. Les alarmes sur le téléphone et les e-mails
 nécessitent aragon-ai 2.3.26 et aragon-maestro 2.11.0. Les adresses de groupe KNX avec une passerelle qui n'est
-pas entièrement KNX nécessitent aragon-ai 2.3.32 et aragon-maestro 2.15.1.
+pas entièrement KNX nécessitent aragon-ai 2.3.32 et aragon-maestro 2.15.1. N'importe quelle lumière d'une pièce
+comme déclencheur nécessite aragon-ai 2.3.38 et aragon-maestro 2.16.0.
 
 ## Sommaire
 
@@ -37,6 +38,7 @@ pas entièrement KNX nécessitent aragon-ai 2.3.32 et aragon-maestro 2.15.1.
   - [Pendant une période, ou à une heure au hasard](#pendant-une-période-ou-à-une-heure-au-hasard)
   - [Au lever ou au coucher du soleil, à l'aube, à midi ou au crépuscule](#au-lever-ou-au-coucher-du-soleil-à-laube-à-midi-ou-au-crépuscule)
   - [Quand un appareil change](#quand-un-appareil-change)
+  - [Quand une lumière s'allume ou s'éteint dans une pièce](#quand-une-lumière-sallume-ou-séteint-dans-une-pièce)
   - [Quand une valeur franchit un seuil](#quand-une-valeur-franchit-un-seuil)
   - [Quand une adresse de groupe KNX reçoit une valeur (pour les installateurs)](#quand-une-adresse-de-groupe-knx-reçoit-une-valeur-pour-les-installateurs)
   - [Sur une phrase prononcée de votre choix](#sur-une-phrase-prononcée-de-votre-choix)
@@ -239,6 +241,33 @@ réagit à chaque changement.
 
 Un redémarrage du Maestro n'est pas un changement : si la fenêtre était ouverte avant et
 l'est encore après, « Quand la fenêtre s'ouvre, … » ne s'exécute pas de nouveau.
+
+### Quand une lumière s'allume ou s'éteint dans une pièce
+
+- « Quand une lumière s'allume dans la cuisine, mets-y de la musique. »
+- « Quand toutes les lumières de la cuisine sont éteintes, arrête la musique. »
+- « Quand une lumière s'allume dans le couloir après 23h, dis "Quelqu'un est
+  debout" dans la chambre. »
+
+Vous ne nommez aucune lampe : toutes les lumières et tous les variateurs de la
+pièce comptent, peu importe qui les actionne. Les lumières ajoutées plus tard
+comptent aussi. L'aperçu nomme les lumières trouvées.
+
+- **Une lumière s'allume** : la routine s'exécute une fois, pour la première
+  lumière. Une deuxième lumière ou un variateur réglé autrement ne la relance
+  pas. Elle est de nouveau prête quand toutes les lumières de la pièce sont
+  éteintes.
+- **Toutes les lumières sont éteintes** : la routine s'exécute une fois, quand
+  la dernière lumière s'éteint.
+- « À l'interrupteur » fonctionne ici aussi : seule compte alors une lumière
+  actionnée à la main.
+- Un redémarrage du Maestro alors qu'une lumière est allumée ne lance pas la
+  routine.
+- Une prise ne compte pas comme une lumière, même avec une lampe branchée. L'installateur
+  peut définir cet appareil comme lumière.
+
+Il faut pour cela une passerelle all-KNX. Pour une seule lampe, nommez-la
+(« Quand la lumière Sofa est allumée, … »).
 
 ### Quand une valeur franchit un seuil
 
@@ -556,6 +585,7 @@ faut plus qu'un Maestro habituel.
   30 pour cent. »
 - « Quand la lumière du couloir est allumée, éteins-la de nouveau après 5
   minutes. »
+- « Quand une lumière s'allume dans la cuisine entre 6h et 9h, mets-y la radio. »
 - « Quand la lumière Sofa est allumée la nuit, éteins-la de nouveau après une
   heure. »
 - « Quand la température du salon dépasse 26 degrés, ferme les volets du
@@ -691,7 +721,13 @@ routine.
 - **Rien ne rétablit encore l'appareil**, ou rien ne le retient encore : la
   deuxième des deux routines qui vont ensemble manque encore. Si vous
   enregistrez les deux, tout va bien.
-- **KNX n'est pas connecté** : une routine sur une adresse de groupe ne s'exécute pas avant
+- **Aucune lumière ne signale son état**, ou **les lumières n'indiquent pas si elles sont
+  allumées** : une routine sur n'importe quelle lumière d'une pièce ne peut pas fonctionner ici et
+  n'est pas enregistrée. Il faut une passerelle all-KNX et aragon-maestro 2.16.0 ou plus récent.
+- **Lumières sans adresse d'état** (pour les installateurs) : elles ne sont vues que si elles sont
+  actionnées par leur propre adresse de groupe, pas par une fonction centrale ou une scène.
+  Ajoutez l'adresse d'état à la liste d'appareils KNX.
+- **KNX n'est pas connecté** : une routine sur une adresse de groupe ou sur les lumières d'une pièce ne s'exécute pas avant
   qu'il le soit. Avec une passerelle qui n'est pas entièrement KNX, configurez d'abord
   l'interface KNX, voir [Ce dont vous avez besoin](#ce-dont-vous-avez-besoin).
 - **Une Voice Application plus ancienne** : attendre la fin de la conversation

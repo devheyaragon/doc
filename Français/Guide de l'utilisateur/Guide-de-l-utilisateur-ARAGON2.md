@@ -534,6 +534,8 @@ Les capteurs ne peuvent être interrogés. En plus de l'adresse de groupe, le ty
 - **aux**
 …. Ce sont des appareils ou des fonctions qui ne doivent pas répondre au nom de Lumière et qui peuvent néanmoins être commutés. Ici, des points de données binaires peuvent être créés en tant que DPT 1.001, qui sont commandés par des instructions de commutation (On/Off). Cependant, il est également possible d'exclure une commutation du point de données en envoyant toujours une valeur fixe (On ou Off) avec la commande. La commande vocale est alors similaire à une scène qui est "activée".
 
+**Conseil : indiquez toujours l'adresse de retour des lumières et des variateurs.** C'est seulement ainsi qu'Aragon remarque chaque changement, même par une fonction centrale ou une scène. Les routines d'Aragon en ont besoin, par exemple pour « Quand une lumière s'allume dans la cuisine, mets-y de la musique ». Une lampe branchée sur une prise commandée n'y compte comme lumière qu'avec le type **lights**, pas **aux**.
+
 ***
 
 <h2 id="svs">SVS par Jung</h2>

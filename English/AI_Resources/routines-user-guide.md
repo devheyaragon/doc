@@ -21,7 +21,8 @@ open windows need aragon-ai 2.3.22; waiting until the conversation is over also 
 2026-12-24 or later. Setting a device back to how it was before needs aragon-ai 2.3.23. Random times,
 periods, counting and waits of more than one hour need aragon-ai 2.3.25. Alarms to phones and emails need
 aragon-ai 2.3.26 and aragon-maestro 2.11.0. KNX group addresses with a gateway that is not all-KNX need
-aragon-ai 2.3.32 and aragon-maestro 2.15.1.
+aragon-ai 2.3.32 and aragon-maestro 2.15.1. Any light of a room as a trigger needs aragon-ai 2.3.38 and
+aragon-maestro 2.16.0.
 
 ## Contents
 
@@ -35,6 +36,7 @@ aragon-ai 2.3.32 and aragon-maestro 2.15.1.
   - [For a period, or at a random time](#for-a-period-or-at-a-random-time)
   - [At sunrise, sunset, dawn, noon or dusk](#at-sunrise-sunset-dawn-noon-or-dusk)
   - [When a device changes](#when-a-device-changes)
+  - [When any light in a room goes on or off](#when-any-light-in-a-room-goes-on-or-off)
   - [When a value crosses a level](#when-a-value-crosses-a-level)
   - [When a KNX group address receives a value (for installers)](#when-a-knx-group-address-receives-a-value-for-installers)
   - [On a spoken phrase of your own](#on-a-spoken-phrase-of-your-own)
@@ -223,6 +225,29 @@ the routine reacts to every change.
 
 A restart of the Maestro is not a change: when the window was open before and is still
 open afterwards, "When the window opens, ..." does not run again.
+
+### When any light in a room goes on or off
+
+- "When a light goes on in the kitchen, play music there."
+- "When all lights in the kitchen are off, stop the music."
+- "When a light goes on in the hallway after 23:00, say 'Somebody is up' in the
+  bedroom."
+
+You do not name a lamp: every light and dimmer of the room counts, whoever
+switches it. Lights added to the room later are included. The preview names the
+lights it finds.
+
+- **A light goes on**: the routine runs once, for the first light. A second light
+  or dimming does not run it again. It is ready again when all lights of the
+  room are off.
+- **All lights are off**: the routine runs once, when the last light goes off.
+- "At the wall" works here too: then only a light switched by hand counts.
+- A restart of the Maestro while a light is on does not run the routine.
+- A socket does not count as a light, even with a lamp plugged in. The installer can set
+  the type of that device to light.
+
+This needs an all-KNX gateway. For a single lamp, name it ("When the Sofa light
+is turned on, ...").
 
 ### When a value crosses a level
 
@@ -514,6 +539,8 @@ satellite names. Each example says what it needs, if more than a usual Maestro.
   percent."
 - "When the light in the hallway is turned on, turn it off again after 5
   minutes."
+- "When a light goes on in the kitchen between 6:00 and 9:00, play the radio
+  there."
 - "When the Sofa light is turned on at night, turn it off again after an
   hour."
 - "When the living room temperature goes above 26 degrees, close the shutters
@@ -641,7 +668,13 @@ A change goes through the same preview and "yes" as a new routine.
 - **Nothing sets the device back yet**, or nothing remembers it yet: the second
   of two routines that belong together is still missing. If you save both, all
   is well.
-- **KNX is not connected**: a routine on a group address does not run until it is. With a
+- **No light reports its state**, or **the lights do not say whether they are on**: a routine
+  on any light of a room cannot run here and is not saved. It needs an all-KNX gateway and
+  aragon-maestro 2.16.0 or later.
+- **Lights without a status address** (for installers): they are seen only when they are
+  switched through their own group address, not through a central function or a scene. Add
+  the status address to the KNX device list.
+- **KNX is not connected**: a routine on a group address or on the lights of a room does not run until it is. With a
   gateway that is not all-KNX, set up the KNX interface first, see
   [What you need](#what-you-need).
 - **An older Voice Application**: waiting until the conversation is over then

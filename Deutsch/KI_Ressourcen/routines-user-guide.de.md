@@ -24,6 +24,7 @@ Voice Application vom 24.12.2026 oder neuer. Ein Gerät wieder so einzustellen w
 Zufällige Uhrzeiten, Zeiträume, Zählen und Wartezeiten über eine Stunde brauchen aragon-ai 2.3.25.
 Alarme aufs Smartphone und E-Mails brauchen aragon-ai 2.3.26 und aragon-maestro 2.11.0.
 KNX-Gruppenadressen mit einem Gateway, das nicht all-KNX ist, brauchen aragon-ai 2.3.32 und aragon-maestro 2.15.1.
+Ein beliebiges Licht eines Raums als Auslöser braucht aragon-ai 2.3.38 und aragon-maestro 2.16.0.
 
 ## Inhalt
 
@@ -37,6 +38,7 @@ KNX-Gruppenadressen mit einem Gateway, das nicht all-KNX ist, brauchen aragon-ai
   - [Für einen Zeitraum oder zu einer zufälligen Uhrzeit](#für-einen-zeitraum-oder-zu-einer-zufälligen-uhrzeit)
   - [Bei Sonnenaufgang, Sonnenuntergang, Morgendämmerung, Mittag oder Abenddämmerung](#bei-sonnenaufgang-sonnenuntergang-morgendämmerung-mittag-oder-abenddämmerung)
   - [Wenn sich ein Gerät ändert](#wenn-sich-ein-gerät-ändert)
+  - [Wenn in einem Raum irgendein Licht an- oder ausgeht](#wenn-in-einem-raum-irgendein-licht-an--oder-ausgeht)
   - [Wenn ein Wert eine Schwelle überschreitet](#wenn-ein-wert-eine-schwelle-überschreitet)
   - [Wenn eine KNX-Gruppenadresse einen Wert erhält (für Installateure)](#wenn-eine-knx-gruppenadresse-einen-wert-erhält-für-installateure)
   - [Auf einen eigenen gesprochenen Satz](#auf-einen-eigenen-gesprochenen-satz)
@@ -236,6 +238,30 @@ Ohne diesen Zusatz reagiert die Routine auf jede Änderung.
 
 Ein Neustart des Maestro ist keine Änderung: War das Fenster vorher offen und ist es danach
 noch offen, läuft „Wenn das Fenster geöffnet wird, …“ nicht noch einmal.
+
+### Wenn in einem Raum irgendein Licht an- oder ausgeht
+
+- „Wenn in der Küche ein Licht angeht, spiele dort Musik.“
+- „Wenn in der Küche alle Lichter aus sind, stoppe die Musik.“
+- „Wenn nach 23 Uhr im Flur ein Licht angeht, sag im Schlafzimmer ‚Jemand ist
+  auf‘.“
+
+Du nennst keine Lampe: Jedes Licht und jeder Dimmer des Raums zählt, egal wer
+schaltet. Lichter, die später dazukommen, zählen mit. Die Vorschau nennt die
+Lichter, die sie findet.
+
+- **Ein Licht geht an**: Die Routine läuft einmal, beim ersten Licht. Ein
+  zweites Licht oder Dimmen startet sie nicht noch einmal. Sie ist wieder
+  bereit, wenn alle Lichter des Raums aus sind.
+- **Alle Lichter sind aus**: Die Routine läuft einmal, wenn das letzte Licht
+  ausgeht.
+- „Am Schalter“ geht auch hier: Dann zählt nur ein von Hand geschaltetes Licht.
+- Ein Neustart des Maestro, während ein Licht an ist, startet die Routine nicht.
+- Eine Steckdose zählt nicht als Licht, auch wenn eine Lampe daran hängt. Der Installateur
+  kann dieses Gerät als Licht einrichten.
+
+Das braucht ein all-KNX-Gateway. Für eine einzelne Lampe nenne sie („Wenn das
+Licht Sofa eingeschaltet wird, …“).
 
 ### Wenn ein Wert eine Schwelle überschreitet
 
@@ -552,6 +578,7 @@ mehr als einen üblichen Maestro braucht.
   30 Prozent.“
 - „Wenn das Licht im Flur eingeschaltet wird, schalte es nach 5 Minuten wieder
   aus.“
+- „Wenn zwischen 6 und 9 Uhr in der Küche ein Licht angeht, spiele dort Radio.“
 - „Wenn das Licht Sofa nachts eingeschaltet wird, schalte es nach einer Stunde
   wieder aus.“
 - „Wenn die Temperatur im Wohnzimmer über 26 Grad steigt, schließe die
@@ -689,7 +716,13 @@ Routine.
 - **Noch nichts stellt das Gerät zurück**, oder noch nichts merkt sich den Wert:
   Die zweite von zwei zusammengehörenden Routinen fehlt noch. Speicherst Du
   beide, ist alles in Ordnung.
-- **KNX ist nicht verbunden**: Eine Routine auf eine Gruppenadresse läuft erst, wenn KNX
+- **Kein Licht meldet seinen Zustand** oder **die Lichter sagen nicht, ob sie an sind**: Eine
+  Routine auf ein beliebiges Licht eines Raums kann hier nicht laufen und wird nicht gespeichert.
+  Sie braucht ein all-KNX-Gateway und aragon-maestro 2.16.0 oder neuer.
+- **Lichter ohne Statusadresse** (für Installateure): Sie werden nur gesehen, wenn sie über ihre
+  eigene Gruppenadresse geschaltet werden, nicht über eine Zentralfunktion oder eine Szene. Trage
+  die Statusadresse in die KNX-Geräteliste ein.
+- **KNX ist nicht verbunden**: Eine Routine auf eine Gruppenadresse oder auf die Lichter eines Raums läuft erst, wenn KNX
   verbunden ist. Mit einem Gateway, das nicht all-KNX ist, richte zuerst die
   KNX-Schnittstelle ein, siehe [Was Du brauchst](#was-du-brauchst).
 - **Eine ältere Voice Application**: Das Warten bis zum Ende des Gesprächs

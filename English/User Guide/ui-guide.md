@@ -92,7 +92,8 @@ With a gateway that is not all-KNX, for example a Jung SVS or a Gira X1, the Mae
 can also hear KNX directly. Then
 
 - KNX sensors, such as water sensors, can raise [alarms](#alarms), and
-- [routines](#automations) can react to a KNX group address.
+- [routines](#automations) can react to a KNX group address. Routines that react to a
+  device, or to any light of a room, need an all-KNX gateway.
 
 Voice commands still go through your gateway.
 
@@ -218,7 +219,7 @@ Everything that happens by itself or with one sentence:
 
 | Card | What it is for |
 | ------------- | ------------------------------ |
-| **Routines in the AI Chat** | The recommended way while AI Boost is on; the card is shown only then. Describe in your own words what should happen and when, for example “At sunset, close the shutters in the living room”. |
+| **Routines in the AI Chat** | The recommended way while AI Boost is on; the card is shown only then. Describe in your own words what should happen and when, for example “At sunset, close the shutters in the living room” or “When a light goes on in the kitchen, play music there”. |
 | **SUPER SCENES** | Good Morning, Good Night, I'm home, I'm leaving: several commands with one sentence. |
 | **HOME AUTOMATION RULES** | Timed rules written in plain language. |
 | **Presence Monitoring** | Opens the presence monitoring page. |
